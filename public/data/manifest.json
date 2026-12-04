@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generato_il": "2026-12-04T20:10:51+00:00",
- "build_id": "47415378512",
+ "generato_il": "2026-12-04T23:50:13+00:00",
+ "build_id": "47448775671",
  "fonti": [
   {
    "id": "ghsl-built-s",
@@ -125,6 +125,35 @@
    "stato": "acquisita e validata"
   },
   {
+   "id": "landsat",
+   "nome": "Landsat Collection 2 Level-2, riflettanza di superficie (Landsat 5, 8, 9)",
+   "ente": "NASA / U.S. Geological Survey; distribuzione Microsoft Planetary Computer",
+   "url_pagina": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products",
+   "licenza": "Pubblico dominio (dati USGS)",
+   "attribuzione": "Landsat, cortesia di U.S. Geological Survey",
+   "redistribuibile": true,
+   "url_download": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2",
+   "url_licenza": "https://www.usgs.gov/information-policies-and-instructions/crediting-usgs",
+   "periodo": "scene estive 1984–2026",
+   "note": "Una scena per anno, scelta per minima nuvolosità misurata nel riquadro del Comune.",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
+   "id": "sentinel-2",
+   "nome": "Sentinel-2 Level-2A, riflettanza di superficie",
+   "ente": "Commissione europea / ESA, programma Copernicus; distribuzione Earth Search (Element 84) su AWS",
+   "url_pagina": "https://sentinels.copernicus.eu/web/sentinel/missions/sentinel-2",
+   "licenza": "Copernicus Sentinel Data — accesso libero, pieno e gratuito con attribuzione",
+   "attribuzione": "Contiene dati Copernicus Sentinel modificati [anno]",
+   "redistribuibile": true,
+   "url_download": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
+   "url_licenza": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+   "periodo": "scene estive 2017–2026",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
    "id": "osm",
    "nome": "OpenStreetMap — base cartografica (estratto Protomaps)",
    "ente": "Contributori di OpenStreetMap; build Protomaps",
@@ -140,6 +169,202 @@
   }
  ],
  "layers": [
+  {
+   "id": "landsat",
+   "titolo": "Dal satellite: Landsat",
+   "descrizione": "Immagini reali dei satelliti Landsat (NASA/USGS) a colori naturali, 30 m per pixel: una scena estiva per anno, la più libera da nuvole sul Comune. Stessa resa cromatica per tutti gli anni. Le scene più vecchie sono di Landsat 5, le più recenti di Landsat 8 e 9: sensori diversi, stessa risoluzione; il sensore di ogni anno è indicato nel cartiglio.",
+   "gruppo": "immagini",
+   "tipo": "raster",
+   "fonti": [
+    "landsat"
+   ],
+   "istanti": [
+    {
+     "anno": 1990,
+     "natura": "osservazione",
+     "sorgente": "satellite/landsat_1990.pmtiles",
+     "risoluzione_m": 30,
+     "sensore": "Landsat 5 TM",
+     "data": "1990-06-01",
+     "ora_utc": "09:18",
+     "scena": "LT05_L2SP_192028_19900601_02_T1",
+     "nuvolosita_pct": 0.0,
+     "note": "Scena del 1 giugno 1990, ore 09:18 UTC. Nuvole e ombre nel riquadro: 0,0%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    },
+    {
+     "anno": 1995,
+     "natura": "osservazione",
+     "sorgente": "satellite/landsat_1995.pmtiles",
+     "risoluzione_m": 30,
+     "sensore": "Landsat 5 TM",
+     "data": "1995-08-02",
+     "ora_utc": "09:02",
+     "scena": "LT05_L2SP_192028_19950802_02_T1",
+     "nuvolosita_pct": 1.589,
+     "note": "Scena del 2 agosto 1995, ore 09:02 UTC. Nuvole e ombre nel riquadro: 1,589%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    },
+    {
+     "anno": 2000,
+     "natura": "osservazione",
+     "sorgente": "satellite/landsat_2000.pmtiles",
+     "risoluzione_m": 30,
+     "sensore": "Landsat 5 TM",
+     "data": "2000-08-15",
+     "ora_utc": "09:36",
+     "scena": "LT05_L2SP_192028_20000815_02_T1",
+     "nuvolosita_pct": 0.002,
+     "note": "Scena del 15 agosto 2000, ore 09:36 UTC. Nuvole e ombre nel riquadro: 0,002%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    },
+    {
+     "anno": 2015,
+     "natura": "osservazione",
+     "sorgente": "satellite/landsat_2015.pmtiles",
+     "risoluzione_m": 30,
+     "sensore": "Landsat 8 OLI",
+     "data": "2015-08-09",
+     "ora_utc": "09:58",
+     "scena": "LC08_L2SP_192028_20150809_02_T1",
+     "nuvolosita_pct": 0.015,
+     "note": "Scena del 9 agosto 2015, ore 09:58 UTC. Nuvole e ombre nel riquadro: 0,015%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    },
+    {
+     "anno": 2020,
+     "natura": "osservazione",
+     "sorgente": "satellite/landsat_2020.pmtiles",
+     "risoluzione_m": 30,
+     "sensore": "Landsat 8 OLI",
+     "data": "2020-08-06",
+     "ora_utc": "09:58",
+     "scena": "LC08_L2SP_192028_20200806_02_T1",
+     "nuvolosita_pct": 0.039,
+     "note": "Scena del 6 agosto 2020, ore 09:58 UTC. Nuvole e ombre nel riquadro: 0,039%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    },
+    {
+     "anno": 2025,
+     "natura": "osservazione",
+     "sorgente": "satellite/landsat_2025.pmtiles",
+     "risoluzione_m": 30,
+     "sensore": "Landsat 9 OLI-2",
+     "data": "2025-07-27",
+     "ora_utc": "09:58",
+     "scena": "LC09_L2SP_192028_20250727_02_T1",
+     "nuvolosita_pct": 0.0,
+     "note": "Scena del 27 luglio 2025, ore 09:58 UTC. Nuvole e ombre nel riquadro: 0,0%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    },
+    {
+     "anno": 2026,
+     "natura": "osservazione",
+     "sorgente": "satellite/landsat_2026.pmtiles",
+     "risoluzione_m": 30,
+     "sensore": "Landsat 8 OLI",
+     "data": "2026-07-22",
+     "ora_utc": "09:57",
+     "scena": "LC08_L2SP_192028_20260722_02_T1",
+     "nuvolosita_pct": 0.0,
+     "note": "Scena del 22 luglio 2026, ore 09:57 UTC. Nuvole e ombre nel riquadro: 0,0%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    }
+   ],
+   "legenda": {
+    "tipo": "immagine",
+    "titolo": "Colori naturali"
+   },
+   "confronto_pixel": true,
+   "bounds": [
+    12.17,
+    45.18,
+    12.6,
+    45.58
+   ],
+   "minzoom": 8,
+   "maxzoom": 13,
+   "attribuzione": "Landsat, cortesia di U.S. Geological Survey (pubblico dominio), via Microsoft Planetary Computer"
+  },
+  {
+   "id": "sentinel-2",
+   "titolo": "Dal satellite: Sentinel-2",
+   "descrizione": "Immagini dei satelliti europei Sentinel-2 (programma Copernicus) a colori naturali, 10 m per pixel: tre volte più dettagliate di Landsat, disponibili dal 2015. Una scena estiva per anno.",
+   "gruppo": "immagini",
+   "tipo": "raster",
+   "fonti": [
+    "sentinel-2"
+   ],
+   "istanti": [
+    {
+     "anno": 2017,
+     "natura": "osservazione",
+     "sorgente": "satellite/sentinel-2_2017.pmtiles",
+     "risoluzione_m": 10,
+     "sensore": "Sentinel-2B MSI",
+     "data": "2017-07-08",
+     "ora_utc": "10:11",
+     "scena": "S2B_32TQR_20170708_0_L2A",
+     "nuvolosita_pct": 1.193,
+     "note": "Scena del 8 luglio 2017, ore 10:11 UTC. Nuvole e ombre nel riquadro: 1,193%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    },
+    {
+     "anno": 2020,
+     "natura": "osservazione",
+     "sorgente": "satellite/sentinel-2_2020.pmtiles",
+     "risoluzione_m": 10,
+     "sensore": "Sentinel-2B MSI",
+     "data": "2020-06-22",
+     "ora_utc": "10:18",
+     "scena": "S2B_32TQR_20200622_1_L2A",
+     "nuvolosita_pct": 0.0,
+     "note": "Scena del 22 giugno 2020, ore 10:18 UTC. Nuvole e ombre nel riquadro: 0,0%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    },
+    {
+     "anno": 2023,
+     "natura": "osservazione",
+     "sorgente": "satellite/sentinel-2_2023.pmtiles",
+     "risoluzione_m": 10,
+     "sensore": "Sentinel-2B MSI",
+     "data": "2023-06-17",
+     "ora_utc": "10:18",
+     "scena": "S2B_32TQR_20230617_0_L2A",
+     "nuvolosita_pct": 0.005,
+     "note": "Scena del 17 giugno 2023, ore 10:18 UTC. Nuvole e ombre nel riquadro: 0,005%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    },
+    {
+     "anno": 2025,
+     "natura": "osservazione",
+     "sorgente": "satellite/sentinel-2_2025.pmtiles",
+     "risoluzione_m": 10,
+     "sensore": "Sentinel-2B MSI",
+     "data": "2025-06-26",
+     "ora_utc": "10:18",
+     "scena": "S2B_32TQR_20250626_0_L2A",
+     "nuvolosita_pct": 0.001,
+     "note": "Scena del 26 giugno 2025, ore 10:18 UTC. Nuvole e ombre nel riquadro: 0,001%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    },
+    {
+     "anno": 2026,
+     "natura": "osservazione",
+     "sorgente": "satellite/sentinel-2_2026.pmtiles",
+     "risoluzione_m": 10,
+     "sensore": "Sentinel-2C MSI",
+     "data": "2026-08-05",
+     "ora_utc": "10:18",
+     "scena": "S2C_32TQR_20260805_0_L2A",
+     "nuvolosita_pct": 0.002,
+     "note": "Scena del 5 agosto 2026, ore 10:18 UTC. Nuvole e ombre nel riquadro: 0,002%. Il livello di marea al momento dello scatto non è uniforme tra le date: le differenze di barene e velme possono dipenderne."
+    }
+   ],
+   "legenda": {
+    "tipo": "immagine",
+    "titolo": "Colori naturali"
+   },
+   "confronto_pixel": true,
+   "bounds": [
+    12.17,
+    45.18,
+    12.6,
+    45.58
+   ],
+   "minzoom": 8,
+   "maxzoom": 14,
+   "attribuzione": "Contiene dati Copernicus Sentinel modificati, via Earth Search (Element 84)"
+  },
   {
    "id": "edificato-ghsl",
    "titolo": "Superficie edificata",
