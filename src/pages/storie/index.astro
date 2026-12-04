@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+const PERCORSI = [
+  'La grande espansione di Mestre',
+  'Porto Marghera: nascita e trasformazione di un gigante',
+  'La rinascita di San Giuliano',
+  'Quando Venezia costruiva nuovi quartieri',
+  'I vuoti della città',
+  'Una laguna ridisegnata',
+];
+---
+<Base title="Le storie" description="Percorsi narrativi documentati sulle trasformazioni del Comune di Venezia." corrente="storie">
+  <article class="storie">
+    <h1>Le storie</h1>
+    <p class="intro">
+      Racconti a scorrimento in cui mappa, date e documenti si muovono con il testo. Ogni affermazione rimanda alla
+      sua fonte; nessuna data, superficie o decisione viene ricostruita senza documenti.
+    </p>
+    <p>I percorsi in lavorazione, pubblicati man mano che la ricerca documentale è completa:</p>
+    <ul>{PERCORSI.map((p) => <li>{p}</li>)}</ul>
+  </article>
+</Base>
+<style>
+  .storie { padding: var(--s8) var(--margine) var(--s9); max-width: 52rem; }
+  h1 { font-size: var(--t6); font-variation-settings: 'opsz' 96; margin-bottom: var(--s5); }
+  .intro { font-size: var(--t1); }
+  li { font-family: var(--serif); font-size: var(--t2); font-variation-settings: 'opsz' 40; margin-bottom: var(--s2); color: var(--inchiostro-2); }
+</style>

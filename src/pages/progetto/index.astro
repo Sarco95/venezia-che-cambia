@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GESTORE } from '../../site.config';
+import { getManifest } from '../../lib/data/manifest';
+const m = await getManifest();
+---
+<Base title="Il progetto" description="Che cos'è Venezia che cambia: un atlante civico, indipendente e senza scopo di lucro. Licenze, crediti e privacy." corrente="progetto">
+  <article class="progetto">
+    <h1>Il progetto</h1>
+    <p class="intro">
+      Venezia che cambia è un atlante civico delle trasformazioni del Comune di Venezia: la città costruita, il suolo,
+      le persone, la laguna. Nasce per rendere leggibili dati pubblici che esistono già ma sono sparsi tra enti,
+      formati e documenti tecnici.
+    </p>
+    <p>
+      È un progetto indipendente, apartitico e senza scopo di lucro. Non è un sito del Comune di Venezia, della Regione
+      del Veneto o di altri enti, e non ne rappresenta le posizioni: gli enti citati sono le fonti dei dati, non i
+      promotori del progetto. La consultazione è libera e gratuita, senza registrazione.
+    </p>
+    {GESTORE.nome && <p>Il sito è curato da {GESTORE.nome}{GESTORE.contatto && <>, contattabile a {GESTORE.contatto}</>}.</p>}
+
+    <section id="principi">
+      <h2>Come lavoriamo</h2>
+      <ul>
+        <li>Nessun dato inventato, nessuna fotografia generata, nessuna stima presentata come misura.</li>
+        <li>Ogni mappa dichiara fonte, anno, risoluzione e natura del dato: osservato, interpolato, stimato o proiettato.</li>
+        <li>I dati sono scaricati, verificati e conservati: il sito non smette di funzionare se un servizio esterno cambia.</li>
+        <li>Quando un dato manca, la funzione si disattiva e lo dice.</li>
+      </ul>
+    </section>
+
+    <section id="licenze">
+      <h2>Licenze e crediti</h2>
+      <p>Le licenze sono distinte per tipo di materiale; ciascuna resta quella stabilita dal titolare.</p>
+      <dl class="licenze">
+        <div><dt>Dati</dt><dd>Ogni dataset mantiene la licenza della fonte (CC BY 4.0, IODL 2.0, ODbL…), indicata accanto alla mappa e in <a href="/metodologia/#fonti">Dati e metodologia</a>. Gli elaborati derivati sono distribuiti alle stesse condizioni.</dd></div>
+        <div><dt>Base cartografica</dt><dd>© contributori di OpenStreetMap, dati disponibili con licenza <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL</a>{m?.basemap && <> ({m.basemap.attribuzione})</>}.</dd></div>
+        <div><dt>Caratteri</dt><dd>Bodoni Moda e Source Sans 3; per le etichette della mappa Noto Sans. Tutti con licenza SIL Open Font License 1.1 (<a href="/licenses/OFL-BodoniModa.txt">Bodoni Moda</a>, <a href="/licenses/OFL-SourceSans3.txt">Source Sans 3</a>, <a href="/licenses/OFL-NotoSans-glyphs.txt">Noto Sans</a>).</dd></div>
+        <div><dt>Software di terze parti</dt><dd>MapLibre GL JS (<a href="/licenses/MapLibre-GL-JS.txt">BSD-3-Clause</a>), PMTiles, D3, React, Astro: ciascuno con la propria licenza open source.</dd></div>
+        {GESTORE.licenzaCodice && <div><dt>Codice del sito</dt><dd><a href={GESTORE.licenzaCodice.url} rel="noopener">{GESTORE.licenzaCodice.nome}</a></dd></div>}
+      </dl>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <p>
+        Il sito non usa cookie, non contiene strumenti di analisi o pubblicità e non carica risorse da servizi di terze
+        parti: caratteri, mappe e dati sono serviti direttamente dal sito. Non chiede né conserva dati personali, e le
+        ricerche fatte sulla mappa restano nel browser. Il browser ricorda soltanto, nella propria memoria locale, se
+        l'introduzione della pagina iniziale è già stata vista; il dato non viene trasmesso.
+      </p>
+      <p>
+        Come ogni sito, il servizio di hosting registra nei propri log tecnici gli indirizzi IP delle richieste, per
+        motivi di sicurezza e funzionamento.
+      </p>
+    </section>
+  </article>
+</Base>
+<style>
+  .progetto { padding: var(--s8) var(--margine) var(--s9); max-width: 52rem; }
+  h1 { font-size: var(--t6); font-variation-settings: 'opsz' 96; margin-bottom: var(--s5); }
+  .intro { font-size: var(--t1); }
+  section { margin-top: var(--s8); }
+  h2 { font-size: var(--t4); font-variation-settings: 'opsz' 60; margin-bottom: var(--s4); }
+  ul { padding-left: 1.2rem; }
+  li { margin-bottom: var(--s2); max-width: 62ch; }
+  .licenze > div { display: grid; grid-template-columns: 11rem 1fr; gap: var(--s5); padding: var(--s3) 0; border-bottom: 1px solid var(--riga-carta); }
+  .licenze dt { font-weight: 600; }
+  .licenze dd { margin: 0; }
+  @media (max-width: 48rem) { .licenze > div { grid-template-columns: 1fr; gap: var(--s1); } }
+</style>

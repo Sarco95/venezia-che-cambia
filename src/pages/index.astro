@@ -67,11 +67,19 @@ const NATURA: Record<string, string> = {
     <ol class="domande__elenco">
       {CAPITOLI.map((c) => (
         <li>
-          <a href={`/trasformazioni/${c.slug}/`}>
-            <span class="domande__num num">{c.numero}</span>
-            <span class="domande__titolo">{c.titolo}</span>
-            <span class="domande__domanda">{c.domanda}</span>
-          </a>
+          {c.pronto ? (
+            <a href={`/trasformazioni/${c.slug}/`}>
+              <span class="domande__num num">{c.numero}</span>
+              <span class="domande__titolo">{c.titolo}</span>
+              <span class="domande__domanda">{c.domanda}</span>
+            </a>
+          ) : (
+            <div class="domande__attesa">
+              <span class="domande__num num">{c.numero}</span>
+              <span class="domande__titolo">{c.titolo}<span class="domande__stato">in preparazione</span></span>
+              <span class="domande__domanda">{c.domanda}</span>
+            </div>
+          )}
         </li>
       ))}
     </ol>
@@ -209,7 +217,7 @@ const NATURA: Record<string, string> = {
   .domande__elenco { list-style: none; margin: 0; padding: 0; counter-reset: none; }
   .domande__elenco li { border-top: 1px solid var(--riga); }
   .domande__elenco li:last-child { border-bottom: 1px solid var(--riga); }
-  .domande__elenco a {
+  .domande__elenco a, .domande__attesa {
     display: grid;
     grid-template-columns: 4.5rem minmax(0, 18rem) minmax(0, 1fr);
     gap: var(--s5);
@@ -218,6 +226,8 @@ const NATURA: Record<string, string> = {
     text-decoration: none;
   }
   .domande__elenco a:hover .domande__domanda { color: var(--ocra); }
+  .domande__attesa { color: var(--grafite); }
+  .domande__stato { display: block; font-weight: 400; font-size: var(--t-1); }
   .domande__num { font-family: var(--serif); font-size: var(--t3); color: var(--grafite); }
   .domande__titolo { font-weight: 600; }
   .domande__domanda { font-family: var(--serif); font-size: var(--t2); font-variation-settings: 'opsz' 40; line-height: 1.2; transition: color 0.2s; }
@@ -236,7 +246,7 @@ const NATURA: Record<string, string> = {
     .apertura::after { background: linear-gradient(to top, rgb(21 28 32 / 0.95) 0%, rgb(21 28 32 / 0.6) 55%, rgb(21 28 32 / 0.2) 100%); }
     .apertura__fonte { position: static; text-align: left; padding: 0 var(--margine) var(--s5); }
     .apertura__salta { bottom: auto; top: var(--s4); }
-    .domande__elenco a { grid-template-columns: 2.5rem 1fr; }
+    .domande__elenco a, .domande__attesa { grid-template-columns: 2.5rem 1fr; }
     .domande__domanda { grid-column: 2; }
   }
 </style>

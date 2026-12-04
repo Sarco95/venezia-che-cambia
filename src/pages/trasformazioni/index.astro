@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CAPITOLI } from '../../content/capitoli';
+---
+<Base title="Le trasformazioni" description="Sei capitoli sulle trasformazioni del Comune di Venezia: costruito, suolo, persone, lavoro, laguna, luoghi scomparsi." corrente="trasformazioni">
+  <article class="indice-capitoli">
+    <h1>Le trasformazioni</h1>
+    <p class="intro">Sei domande, ciascuna con le mappe e i dati che permettono di rispondere — e con i limiti di quei dati.</p>
+    <ol>
+      {CAPITOLI.map((c) => (
+        <li class:list={{ attesa: !c.pronto }}>
+          <span class="num n">{c.numero}</span>
+          <div>
+            {c.pronto ? <a href={`/trasformazioni/${c.slug}/`}>{c.titolo}</a> : <span>{c.titolo}</span>}
+            <p>{c.domanda}</p>
+            {!c.pronto && <p class="stato">In preparazione: le fonti necessarie sono in corso di acquisizione e verifica.</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </article>
+</Base>
+<style>
+  .indice-capitoli { padding: var(--s8) var(--margine) var(--s9); max-width: 60rem; }
+  h1 { font-size: var(--t6); font-variation-settings: 'opsz' 96; margin-bottom: var(--s4); }
+  .intro { font-size: var(--t1); }
+  ol { list-style: none; padding: 0; margin: var(--s7) 0 0; }
+  li { display: grid; grid-template-columns: 4rem 1fr; gap: var(--s4); padding: var(--s5) 0; border-top: 1px solid var(--riga-carta); }
+  .n { font-family: var(--serif); font-size: var(--t3); color: var(--inchiostro-2); }
+  li a, li > div > span { font-family: var(--serif); font-size: var(--t3); font-variation-settings: 'opsz' 60; }
+  li p { margin: var(--s2) 0 0; }
+  .attesa { color: var(--inchiostro-2); }
+  .stato { font-size: var(--t-1); }
+</style>

@@ -1,0 +1,165 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getManifest } from '../../lib/data/manifest';
+import { GLOSSARIO } from '../../content/glossario';
+import { formatMetri } from '../../lib/format/numeri';
+
+const m = await getManifest();
+const NATURA: Record<string, string> = { osservazione: 'osservato', interpolazione: 'interpolato', stima: 'stimato', proiezione: 'proiezione', documento: 'documento' };
+---
+<Base title="Dati e metodologia" description="Provenienza, licenze, annualità, risoluzioni, calcoli e limiti di ogni dato pubblicato da Venezia che cambia." corrente="metodologia">
+  <article class="metodo">
+    <h1>Dati e metodologia</h1>
+    <p class="intro">
+      Ogni mappa, grafico e numero del sito viene da una fonte pubblica che si può verificare. Qui sono descritti
+      provenienza, licenze, anni disponibili, precisione, calcoli eseguiti e limiti. Quando un dato non esiste o non
+      si può riutilizzare, il sito non lo sostituisce con stime proprie: la funzione relativa resta disattivata.
+    </p>
+    {m && <p class="num aggiornato">Ultima elaborazione dei dati: {new Date(m.generato_il).toLocaleString('it-IT', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome' })} (build {m.build_id}).</p>}
+
+    <nav class="indice" aria-label="In questa pagina">
+      <a href="#livelli">Livelli della mappa</a>
+      <a href="#fonti">Fonti e licenze</a>
+      <a href="#calcoli">Come sono fatti i calcoli</a>
+      <a href="#escluse">Fonti escluse</a>
+      <a href="#glossario">Glossario</a>
+      <a href="#scarica">Scarica i dati</a>
+    </nav>
+
+    <section id="livelli">
+      <h2>Livelli della mappa</h2>
+      {m?.layers.length ? m.layers.map((l) => (
+        <section class="livello" id={l.id}>
+          <h3>{l.titolo}</h3>
+          <p>{l.descrizione}</p>
+          <dl class="scheda-tecnica">
+            <div><dt>Fonte</dt><dd>{l.fonti.map((f) => m.fonti.find((x) => x.id === f)?.nome ?? f).join('; ')}</dd></div>
+            <div><dt>Anni</dt><dd class="num">{l.istanti.map((i) => `${i.etichetta ?? i.anno} (${NATURA[i.natura]})`).join(', ')}</dd></div>
+            <div><dt>Risoluzione</dt><dd>{[...new Set(l.istanti.map((i) => formatMetri(i.risoluzione_m)))].join(', ')}</dd></div>
+            <div><dt>Confronto prima/dopo</dt><dd>{l.confronto_pixel ? 'consentito: tutte le date sono sulla stessa griglia geografica' : 'non consentito'}</dd></div>
+            <div><dt>Attribuzione</dt><dd>{l.attribuzione}</dd></div>
+          </dl>
+          {l.istanti.some((i) => i.note) && <ul class="note">{l.istanti.filter((i) => i.note).map((i) => <li>{i.etichetta ?? i.anno}: {i.note}</li>)}</ul>}
+        </section>
+      )) : <p>Nessun livello ancora pubblicato.</p>}
+    </section>
+
+    <section id="fonti">
+      <h2>Fonti e licenze</h2>
+      {m?.fonti.length ? (
+        <div class="scorri">
+          <table>
+            <thead><tr><th scope="col">Fonte</th><th scope="col">Ente</th><th scope="col">Periodo</th><th scope="col">Licenza</th><th scope="col">Acquisita</th><th scope="col">Stato</th></tr></thead>
+            <tbody>
+              {m.fonti.map((f) => (
+                <tr id={`fonte-${f.id}`}>
+                  <th scope="row"><a href={f.url_pagina} rel="noopener">{f.nome}</a>{f.versione && <span class="dett"> — {f.versione}</span>}<span class="attr">{f.attribuzione}</span></th>
+                  <td>{f.ente}</td>
+                  <td>{f.periodo ?? ''}</td>
+                  <td>{f.url_licenza ? <a href={f.url_licenza} rel="noopener">{f.licenza}</a> : f.licenza}</td>
+                  <td class="num">{new Date(f.acquisito_il).toLocaleDateString('it-IT')}</td>
+                  <td>{f.stato}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : <p>Nessuna fonte ancora acquisita.</p>}
+      <p>
+        I dati sono copie scaricate, verificate (formato, checksum SHA-256, copertura) e conservate dal progetto: il sito
+        non dipende dal funzionamento dei servizi originali. Le date di acquisizione sono quelle riportate sopra.
+      </p>
+    </section>
+
+    <section id="calcoli">
+      <h2>Come sono fatti i calcoli</h2>
+      <h3>Superfici</h3>
+      <p>
+        Tutte le superfici sono calcolate in una proiezione equivalente (ETRS89-LAEA, EPSG:3035), che conserva le aree.
+        La proiezione Web Mercator usata per mostrare le mappe nel browser deforma le superfici e non viene mai usata
+        per misurare. La superficie del Comune è quella amministrativa dei confini Istat al 1° gennaio 2026 e
+        comprende la laguna: è il denominatore usato per tutte le quote, salvo diversa indicazione.
+      </p>
+      <h3>Superficie edificata (GHSL)</h3>
+      <p>
+        I valori di ciascuna cella da 100 m (metri quadrati edificati) sono sommati entro i confini del Comune e delle
+        municipalità nella proiezione equivalente originale del dato (Mollweide). Le celle attraversate da un confine
+        contano in proporzione alla parte interna (copertura frazionaria esatta). Il controllo di coerenza verifica
+        che la somma delle sei municipalità coincida con il totale comunale. Le epoche 1975, 1990 e 2000 sono
+        osservate; le altre fino al 2020 sono interpolate dalla fonte; 2025 e 2030 sono proiezioni e sono marcate come tali.
+      </p>
+      <h3>Copertura del suolo</h3>
+      <p>
+        I poligoni della Carta di copertura del suolo regionale sono ritagliati sul confine comunale, ricondotti alle
+        cinque classi del primo livello Corine e sommati per classe. Nel 2007 e dal 2021 la carta cambia metodo e
+        legenda: parte delle differenze tra quelle edizioni e le altre può dipendere dal metodo e non dal territorio.
+      </p>
+      <h3>Suolo consumato (ISPRA)</h3>
+      <p>
+        L'edizione 2026 pubblica, per ogni comune, lo stock di suolo consumato del 2025 e i flussi (consumo lordo,
+        ripristino, consumo netto) per ogni periodo dal 2006. Poiché il consumo netto di un periodo è per definizione
+        la variazione dello stock, gli stock degli anni precedenti sono ricavati sottraendo a ritroso i flussi netti
+        della stessa edizione. Non si mescolano edizioni diverse, perché ogni edizione ricalcola l'intera serie.
+      </p>
+      <h3>Riproiezione delle mappe</h3>
+      <p>
+        I raster di classi e quantità sono riproiettati per la visualizzazione con il metodo del vicino più prossimo:
+        nessun valore intermedio viene inventato e nessun dettaglio viene aggiunto oltre la risoluzione originale.
+      </p>
+    </section>
+
+    <section id="escluse">
+      <h2>Fonti escluse e perché</h2>
+      <ul>
+        <li><strong>Ortofoto regionali AGEA (2012–2024) e TerraItaly (2003, 2006–07)</strong>: le condizioni d'uso consentono la sola visualizzazione nel Geoportale regionale e vietano ogni riproduzione.</li>
+        <li><strong>Voli GAI 1954–55, IGM e RAF 1944–45</strong> dell'Aerofototeca regionale: consultabili solo in sede o in anteprima, non riutilizzabili.</li>
+        <li><strong>Immagini di Google Maps e Google Earth</strong>: non redistribuibili.</li>
+      </ul>
+    </section>
+
+    <section id="glossario">
+      <h2>Glossario</h2>
+      <dl class="glossario">
+        {GLOSSARIO.map((g) => <div><dt>{g.termine}</dt><dd>{g.definizione}</dd></div>)}
+      </dl>
+    </section>
+
+    <section id="scarica">
+      <h2>Scarica i dati</h2>
+      <p>I dati elaborati sono disponibili in formati aperti, con le stesse licenze delle fonti da cui derivano:</p>
+      <ul>
+        {m?.indicatori && <li><a href={`/data/${m.indicatori}`} download>Indicatori per territorio (JSON)</a></li>}
+        {m?.territori && <li><a href={`/data/${m.territori}`} download>Confini del Comune e delle municipalità (GeoJSON, semplificati)</a></li>}
+        <li><a href="/data/manifest.json" download>Manifest dei dati: fonti, licenze, livelli e anni (JSON)</a></li>
+      </ul>
+    </section>
+  </article>
+</Base>
+<style>
+  .metodo { padding: var(--s8) var(--margine) var(--s9); max-width: 64rem; }
+  h1 { font-size: var(--t6); font-variation-settings: 'opsz' 96; margin-bottom: var(--s5); }
+  .intro { font-size: var(--t1); }
+  .aggiornato { font-size: var(--t-1); color: var(--inchiostro-2); }
+  .indice { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s6) 0; padding: var(--s4) 0; border-top: 1px solid var(--inchiostro); border-bottom: 1px solid var(--riga-carta); }
+  section { margin-top: var(--s8); }
+  h2 { font-size: var(--t4); font-variation-settings: 'opsz' 60; margin-bottom: var(--s5); }
+  h3 { font-size: var(--t2); font-variation-settings: 'opsz' 40; margin: var(--s6) 0 var(--s3); }
+  .livello { margin-top: var(--s6); border-top: 1px solid var(--riga-carta); padding-top: var(--s4); }
+  .scheda-tecnica { display: grid; gap: var(--s2); margin: var(--s4) 0; font-size: var(--t-1); }
+  .scheda-tecnica > div { display: grid; grid-template-columns: 11rem 1fr; gap: var(--s4); }
+  .scheda-tecnica dt { color: var(--inchiostro-2); }
+  .scheda-tecnica dd { margin: 0; }
+  .note { font-size: var(--t-1); }
+  .scorri { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: var(--t-1); min-width: 48rem; }
+  th, td { text-align: left; vertical-align: top; padding: var(--s3) var(--s4) var(--s3) 0; border-bottom: 1px solid var(--riga-carta); }
+  thead th { font-weight: 600; }
+  .attr { display: block; color: var(--inchiostro-2); font-weight: 400; margin-top: var(--s1); }
+  .dett { font-weight: 400; }
+  .glossario > div { display: grid; grid-template-columns: 14rem 1fr; gap: var(--s5); padding: var(--s3) 0; border-bottom: 1px solid var(--riga-carta); }
+  .glossario dt { font-family: var(--serif); font-size: var(--t1); font-variation-settings: 'opsz' 30; }
+  .glossario dd { margin: 0; max-width: 60ch; }
+  @media (max-width: 48rem) {
+    .scheda-tecnica > div, .glossario > div { grid-template-columns: 1fr; gap: var(--s1); }
+  }
+</style>
