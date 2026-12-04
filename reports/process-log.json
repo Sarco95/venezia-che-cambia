@@ -1,5 +1,5 @@
 {
- "eseguito_il": "2026-12-04T20:04:53.401092+00:00",
+ "eseguito_il": "2026-12-04T20:10:51.153994+00:00",
  "passi": [
   {
    "passo": "confine_comune",
@@ -35,23 +35,73 @@
   },
   {
    "passo": "confini_municipalita",
-   "esito": "avviso",
+   "esito": "ok",
+   "anno": 2011,
+   "quartieri": 12,
+   "composizione": {
+    "m1": [
+     "San Marco-Castello-Sant'Elena-Cannaregio",
+     "Dorsoduro-San Polo-Santa Croce-Giudecca-Sacca-Fisola",
+     "Murano-Sant'Erasmo",
+     "Burano-Mazzorbo-Torcello"
+    ],
+    "m2": [
+     "Lido-Malamocco-Alberoni",
+     "Pellestrina-San Pietro in Volta"
+    ],
+    "m3": [
+     "Favaro Veneto-Campalto"
+    ],
+    "m4": [
+     "Mestre Centro",
+     "Carpenedo-Bissuola"
+    ],
+    "m5": [
+     "Cipressina-Zelarino-Trivignano",
+     "Chirignago-Gazzera"
+    ],
+    "m6": [
+     "Marghera-Catene-Malcontenta"
+    ]
+   }
+  },
+  {
+   "passo": "confini_municipalita",
+   "esito": "ok",
    "anno": "2011",
-   "trovate": 12,
-   "nomi": [
-    "San Marco-Castello-Sant'Elena-Cannaregio",
-    "Mestre Centro",
-    "Cipressina-Zelarino-Trivignano",
-    "Chirignago-Gazzera",
-    "Marghera-Catene-Malcontenta",
-    "Dorsoduro-San Polo-Santa Croce-Giudecca-Sacca-Fisola",
-    "Lido-Malamocco-Alberoni",
-    "Pellestrina-San Pietro in Volta",
-    "Murano-Sant'Erasmo",
-    "Burano-Mazzorbo-Torcello",
-    "Favaro Veneto-Campalto",
-    "Carpenedo-Bissuola"
-   ]
+   "geometrie_valide": true,
+   "sovrapposizioni_m2": 0.0,
+   "lacune_rispetto_al_comune_2026_m2": 2508758.9,
+   "eccedenze_rispetto_al_comune_2026_m2": 8692.0,
+   "copertura_del_comune_pct": 99.3999
+  },
+  {
+   "passo": "confini_municipalita",
+   "esito": "confronto",
+   "m1": {
+    "differenza_simmetrica_m2": 24513.4,
+    "pct_dell_area_2021": 0.0116
+   },
+   "m2": {
+    "differenza_simmetrica_m2": 2510373.8,
+    "pct_dell_area_2021": 3.3182
+   },
+   "m3": {
+    "differenza_simmetrica_m2": 23987.7,
+    "pct_dell_area_2021": 0.0532
+   },
+   "m4": {
+    "differenza_simmetrica_m2": 37592.4,
+    "pct_dell_area_2021": 0.1564
+   },
+   "m5": {
+    "differenza_simmetrica_m2": 36751.8,
+    "pct_dell_area_2021": 0.1405
+   },
+   "m6": {
+    "differenza_simmetrica_m2": 33988.6,
+    "pct_dell_area_2021": 0.0945
+   }
   },
   {
    "passo": "ghsl",
