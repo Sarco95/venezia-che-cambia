@@ -1,0 +1,429 @@
+{
+ "ghsl-age/GHS_AGE_1975052020_GLOBE_R2025A_54009_100_V1_0.zip": {
+  "acquisito_il": "2026-12-04T18:48:04.295960+00:00",
+  "bytes": 693170907,
+  "last_modified": "Thu, 26 Jun 2025 15:04:13 GMT",
+  "sha256": "5f2f1bf970ee48720e3a4e350d9db17ff6445c843942d429c192d2fcfc2c5d2d",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_AGE_GLOBE_R2025A/V1-0/GHS_AGE_1975052020_GLOBE_R2025A_54009_100_V1_0.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:43:44.665493+00:00",
+  "bytes": 29882866,
+  "last_modified": "Tue, 24 Sep 2024 12:36:34 GMT",
+  "sha256": "2b64e8dd711f62b17c67b11a8f1c92b43c18f53bc18659e1320d753d77cce289",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:43:35.927092+00:00",
+  "bytes": 23348688,
+  "last_modified": "Tue, 24 Sep 2024 12:36:34 GMT",
+  "sha256": "d60d1981ef28143acb86c7cf3725b92410fbf0fe1a04c5be31f180ba2ef030c2",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:44:05.498217+00:00",
+  "bytes": 30835936,
+  "last_modified": "Tue, 24 Sep 2024 12:38:29 GMT",
+  "sha256": "46721a8d8117ee181c25bf41e58ec8aeb4b338ab6862a42d875c99a162286936",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:43:55.278059+00:00",
+  "bytes": 24026257,
+  "last_modified": "Tue, 24 Sep 2024 12:38:29 GMT",
+  "sha256": "8bd6eac502c315bfc4f60b7456e87066a7d2677db8870bddae6ddb7a6dddd4b9",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:44:22.326175+00:00",
+  "bytes": 31796003,
+  "last_modified": "Tue, 24 Sep 2024 12:40:25 GMT",
+  "sha256": "22055c707261662340a088b3012050be4af86b5b83413cf894653cb9c96584d4",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:44:13.610028+00:00",
+  "bytes": 24725295,
+  "last_modified": "Tue, 24 Sep 2024 12:40:25 GMT",
+  "sha256": "e7ad26200d406c95590efe30a0442141d3ab61441f38db7aec6fea0a937109ad",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:44:42.501061+00:00",
+  "bytes": 32698350,
+  "last_modified": "Tue, 24 Sep 2024 12:42:24 GMT",
+  "sha256": "334889e70f8ff4ed617770addf7c1f2a9b3ab37777214bd3bee35f884b975b2e",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:44:29.960551+00:00",
+  "bytes": 25381097,
+  "last_modified": "Tue, 24 Sep 2024 12:42:24 GMT",
+  "sha256": "45d7cf66f6600681df4a6ebd886d2a2ead944062d1f6c730fdf994076bb0698d",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:45:06.573028+00:00",
+  "bytes": 33710472,
+  "last_modified": "Tue, 24 Sep 2024 12:44:21 GMT",
+  "sha256": "deb8a0f59deb8c825b10e65df1a73448aa63e659cf1347e5862f4ba2a08b2871",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:44:52.238762+00:00",
+  "bytes": 26071155,
+  "last_modified": "Tue, 24 Sep 2024 12:44:21 GMT",
+  "sha256": "1c57a71d7753267d5dcb5d26d4f4f6b7f619c35b73441e0e880ee0c209e41811",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:45:24.992247+00:00",
+  "bytes": 34623128,
+  "last_modified": "Tue, 24 Sep 2024 12:46:20 GMT",
+  "sha256": "9ae9121f91b51186e6f622d505ff2b30e118b95ae05cbdc2e57d1c0b0b8d1c82",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:45:18.075308+00:00",
+  "bytes": 26710152,
+  "last_modified": "Tue, 24 Sep 2024 12:46:20 GMT",
+  "sha256": "89353d9fb41cfdfaac120700e333217bce2d159679d11ab19795844861bd6bc6",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:45:48.440398+00:00",
+  "bytes": 35593208,
+  "last_modified": "Tue, 24 Sep 2024 12:48:18 GMT",
+  "sha256": "f3848911b3df974926e683a7db5c55067428c29ee9bc57ad897eea18aa7afbe8",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:45:34.274277+00:00",
+  "bytes": 27423977,
+  "last_modified": "Tue, 24 Sep 2024 12:48:19 GMT",
+  "sha256": "f09bec917cb23776043901f6a3faea823fbc94e55871c307141dade91cf06b4e",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:46:11.081426+00:00",
+  "bytes": 36621302,
+  "last_modified": "Tue, 24 Sep 2024 12:50:19 GMT",
+  "sha256": "cca2cddc1e6b0ecdc49a80f004235285b25d3dbe557100c89a0805e2e9c8a39f",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:46:02.635179+00:00",
+  "bytes": 28178921,
+  "last_modified": "Tue, 24 Sep 2024 12:50:19 GMT",
+  "sha256": "e6b71430ce38f3e0457000af48b67f3c423d122f76472ef62fcc0117d122144f",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:46:31.706622+00:00",
+  "bytes": 37660718,
+  "last_modified": "Tue, 24 Sep 2024 12:52:20 GMT",
+  "sha256": "2909d9846f3166c7ebd364e6ac4f732c05caed13da467437e7c66e75c07715ee",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:46:22.663098+00:00",
+  "bytes": 28961139,
+  "last_modified": "Tue, 24 Sep 2024 12:52:20 GMT",
+  "sha256": "7ceec4a87347c351720ceca94ba9815bc0d74cdb6cd3887b6b6278e15d286cf5",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:46:50.336216+00:00",
+  "bytes": 38776181,
+  "last_modified": "Tue, 24 Sep 2024 12:57:25 GMT",
+  "sha256": "16827b9bd58fc028f376f6e27490f84fcddb68d65ab0721f6ad3c9522ef79bd6",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:46:41.727973+00:00",
+  "bytes": 29827066,
+  "last_modified": "Tue, 24 Sep 2024 12:57:25 GMT",
+  "sha256": "be8b88ffb1547118750bad7b441ba7c50ddc5634cb60b4854d807e104bb19570",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:47:09.491670+00:00",
+  "bytes": 39751284,
+  "last_modified": "Tue, 24 Sep 2024 12:59:27 GMT",
+  "sha256": "e0a02014530defad0886309338adceeacb8f93a0760fdc37735e2f0c558ba56b",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:46:59.136675+00:00",
+  "bytes": 30521502,
+  "last_modified": "Tue, 24 Sep 2024 12:59:28 GMT",
+  "sha256": "1f05e3d6913289baa3693c1b97713f7304d1692c2c619deab302d7cb58319fc4",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:47:30.407850+00:00",
+  "bytes": 40731735,
+  "last_modified": "Tue, 24 Sep 2024 13:01:32 GMT",
+  "sha256": "102a1d17661fe3b70caaa59d72e07429dea5c069633295698fd36f4a2263af47",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-built-s/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:47:21.230964+00:00",
+  "bytes": 31221306,
+  "last_modified": "Tue, 24 Sep 2024 13:01:32 GMT",
+  "sha256": "eeb417dbc39950068448877e1cbd681ce497f63d6593d2ff792ffbe0d639679f",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:43:51.982170+00:00",
+  "bytes": 70468057,
+  "last_modified": "Tue, 24 Sep 2024 14:08:49 GMT",
+  "sha256": "85e7de4377209a2a8c6e3e8e6f01bedd81d56511cbf35521cb744151be0d5a93",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E1975_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:43:41.096015+00:00",
+  "bytes": 54836656,
+  "last_modified": "Tue, 24 Sep 2024 14:08:49 GMT",
+  "sha256": "05ab3070281b0e3a90272d8301f042d1806bb9c41fbee022e5c56d3d19acac2b",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E1975_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:44:10.752495+00:00",
+  "bytes": 72681121,
+  "last_modified": "Tue, 24 Sep 2024 14:11:25 GMT",
+  "sha256": "c103664e844c85c2e2af05995a4120174c44de9528f1f022b382f51ea8ba915e",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E1980_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:44:03.121383+00:00",
+  "bytes": 56454124,
+  "last_modified": "Tue, 24 Sep 2024 14:11:25 GMT",
+  "sha256": "9b569fe4641e7c8921e3a8f977e20eba003ca2a91c736c0d87d2e9d01572a48c",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E1980_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:44:27.545637+00:00",
+  "bytes": 75020129,
+  "last_modified": "Tue, 24 Sep 2024 14:14:03 GMT",
+  "sha256": "0cceab956e1b84d6d4f4fbff46d8f5166b6924d2329a1d56a92a0c407fc44c90",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E1985_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:44:18.155632+00:00",
+  "bytes": 58177408,
+  "last_modified": "Tue, 24 Sep 2024 14:14:03 GMT",
+  "sha256": "165b3095b560f4f78933610207a9f057e2d8ca7e35e5734cb874c1e9a55b7ad9",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E1985_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:44:47.289492+00:00",
+  "bytes": 77161810,
+  "last_modified": "Tue, 24 Sep 2024 14:16:43 GMT",
+  "sha256": "37caa03d44c5c94c14fbd8e97a34c53d94fb243d81398b07f15adb453863cac2",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E1990_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:44:34.391328+00:00",
+  "bytes": 59759497,
+  "last_modified": "Tue, 24 Sep 2024 14:16:43 GMT",
+  "sha256": "cc9dd3e63f93ce36c28b453d82f3a3fde47fb46a6a6cd3ae3d47cc98e956dd19",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E1990_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:45:13.283975+00:00",
+  "bytes": 79728055,
+  "last_modified": "Tue, 24 Sep 2024 14:19:24 GMT",
+  "sha256": "2bbf29b541951ea9626198a2b72c7800fdcfe90ea9d2686219eaa26f6511fde0",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E1995_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:44:58.661681+00:00",
+  "bytes": 61482629,
+  "last_modified": "Tue, 24 Sep 2024 14:19:24 GMT",
+  "sha256": "4bc4548260195745a9dae50be151468483318eb43828b23b49295501eb3b458d",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E1995_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:45:31.021458+00:00",
+  "bytes": 82020117,
+  "last_modified": "Tue, 24 Sep 2024 14:22:07 GMT",
+  "sha256": "abc596fe5cbc5f4439fc88d2698a51ab62533910b127c47d4d3a733d983629c7",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2000_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:45:22.169796+00:00",
+  "bytes": 63083976,
+  "last_modified": "Tue, 24 Sep 2024 14:22:07 GMT",
+  "sha256": "f2d0a483b9b28335f1ac26db4f6270d706712b134a6a7f521a2480f2bd8ebf9b",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2000_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:45:59.359875+00:00",
+  "bytes": 84445612,
+  "last_modified": "Tue, 24 Sep 2024 14:24:52 GMT",
+  "sha256": "4565dbf197ddb3ce0c279fb33087a9e2312c6f3124573e7c97e6dcba70782721",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2005_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:45:43.007684+00:00",
+  "bytes": 64819650,
+  "last_modified": "Tue, 24 Sep 2024 14:24:53 GMT",
+  "sha256": "a4425f59cf1dedd55c41c4fc820d2e94fe5672dad82deabefc8057efb8280d90",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2005_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:46:15.630362+00:00",
+  "bytes": 87041652,
+  "last_modified": "Tue, 24 Sep 2024 14:27:40 GMT",
+  "sha256": "6052605d5e6e1ee10a4c7071abf9635ebc47ddd8f8f09640ad98d34e67d872eb",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2010_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:46:07.517760+00:00",
+  "bytes": 66692713,
+  "last_modified": "Tue, 24 Sep 2024 14:27:40 GMT",
+  "sha256": "9aad91e11647b99672ccd9714e827d06012a7fb856143d09ac149d037fe45150",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2010_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:46:38.271051+00:00",
+  "bytes": 89946830,
+  "last_modified": "Tue, 24 Sep 2024 14:30:32 GMT",
+  "sha256": "7c8fd7583eb035b0a641a5890f0e59ea46401670b2b4f68e98bd4644f4f158d6",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2015_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:46:28.226230+00:00",
+  "bytes": 68792044,
+  "last_modified": "Tue, 24 Sep 2024 14:30:33 GMT",
+  "sha256": "2906b798537cbd92c155d9be60d61957618ca1bb494661a0acf2423582db75b7",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2015_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:46:56.515599+00:00",
+  "bytes": 93236511,
+  "last_modified": "Tue, 24 Sep 2024 14:33:28 GMT",
+  "sha256": "c7c769143a672fd2c40a59fc1ede1d397c6cfc5588685d13d0fb0a70be521711",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:46:46.369987+00:00",
+  "bytes": 71238402,
+  "last_modified": "Tue, 24 Sep 2024 14:33:28 GMT",
+  "sha256": "200057fa8efc334e633a94971192c97b2318996b35a84cfe8fe652cdb170ba7a",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:47:18.431270+00:00",
+  "bytes": 95509568,
+  "last_modified": "Tue, 24 Sep 2024 14:36:24 GMT",
+  "sha256": "f3300bb75809189f892d872ce6b0b31b93df47eee10eb5cede5fd6fc887154c5",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:47:05.465211+00:00",
+  "bytes": 72893015,
+  "last_modified": "Tue, 24 Sep 2024 14:36:24 GMT",
+  "sha256": "29f5bcd2aa8d73ebbde7536b6dbebe83a727fce5a85670ef06cdbcac1c314907",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ghsl-pop/GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip": {
+  "acquisito_il": "2026-12-04T18:47:35.552150+00:00",
+  "bytes": 97800624,
+  "last_modified": "Tue, 24 Sep 2024 14:39:22 GMT",
+  "sha256": "88c3333cfd2557078d0864d4512bee6ad4d154bdfceefdbe5d35fd34ac1537fd",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2030_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip"
+ },
+ "ghsl-pop/GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip": {
+  "acquisito_il": "2026-12-04T18:47:27.166523+00:00",
+  "bytes": 74550347,
+  "last_modified": "Tue, 24 Sep 2024 14:39:22 GMT",
+  "sha256": "a253c2fcf22eece9f3dbf34e3d89f1db9bb06638420522d43bb8fb959c12d1d8",
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2030_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip"
+ },
+ "ispra-consumo-suolo-2026/consumo_suolo_2026_dati_principali.xlsx": {
+  "acquisito_il": "2026-12-04T18:48:05.959862+00:00",
+  "bytes": 1725572,
+  "last_modified": "Tue, 27 Oct 2026 07:50:08 GMT",
+  "sha256": "716e884e4249c6585b0d5d869a2dc76fd1c7bb14205a2e54e8d56e867b8cf3bd",
+  "url": "https://www.snpambiente.it/wp-content/uploads/2026/10/consumo_suolo_2026_dati_principali-1.xlsx"
+ },
+ "istat-basi-2021/ASC_21.zip": {
+  "acquisito_il": "2026-12-04T18:49:18.742170+00:00",
+  "bytes": 9389933,
+  "last_modified": "Thu, 14 May 2026 14:16:38 GMT",
+  "sha256": "7c3dfbaab24940b996978ecb237d820ae1da6cfa6b9c05f5d1d40db4170e47b9",
+  "url": "https://www.istat.it/wp-content/uploads/2025/04/ASC_21.zip"
+ },
+ "istat-basi-2021/Comuni_2021.zip": {
+  "acquisito_il": "2026-12-04T18:49:16.517189+00:00",
+  "bytes": 31685704,
+  "last_modified": "Fri, 04 Apr 2025 10:43:06 GMT",
+  "sha256": "ff8021ef7708c7cdb1b899521edd133cf96f0e9c0ddb90f7b7889fc1d5ecfb0d",
+  "url": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Comuni_2021.zip"
+ },
+ "istat-confini/Limiti01012026.zip": {
+  "acquisito_il": "2026-12-04T18:48:11.729225+00:00",
+  "bytes": 98536297,
+  "last_modified": "Fri, 06 Mar 2026 09:47:36 GMT",
+  "sha256": "a9075f8d839dcb2b409099703da7bdd37cc214f8967fa7372b32305875ad046f",
+  "url": "https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip"
+ },
+ "rv-ccs/ccs_2007.zip": {
+  "acquisito_il": "2026-12-04T18:49:26.574668+00:00",
+  "bytes": 17156737,
+  "last_modified": null,
+  "sha256": "a4bcdc3b7d45f7286ba2bc268bc42e7be8ffa44844b3fd41532022037ba9eb01",
+  "url": "https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=rv:c0506111_ccs2007splus_v2&outputFormat=SHAPE-ZIP&srsName=EPSG:4326&bbox=12.17,45.18,12.6,45.58,EPSG:4326"
+ },
+ "rv-ccs/ccs_2012.zip": {
+  "acquisito_il": "2026-12-04T18:49:33.341547+00:00",
+  "bytes": 16445778,
+  "last_modified": null,
+  "sha256": "f0aa567445a4c900555269f3446a42970b2658e7dc90e078ba611248647aa079",
+  "url": "https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=rv:c0506121_ccs2012s&outputFormat=SHAPE-ZIP&srsName=EPSG:4326&bbox=12.17,45.18,12.6,45.58,EPSG:4326"
+ },
+ "rv-ccs/ccs_2015.zip": {
+  "acquisito_il": "2026-12-04T18:49:40.095114+00:00",
+  "bytes": 16624697,
+  "last_modified": null,
+  "sha256": "a5c4496190603d31c17d657552255acf30bef709ce5eeb11277e260d963f8930",
+  "url": "https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=rv:c0506141_ccs2015&outputFormat=SHAPE-ZIP&srsName=EPSG:4326&bbox=12.17,45.18,12.6,45.58,EPSG:4326"
+ },
+ "rv-ccs/ccs_2018.zip": {
+  "acquisito_il": "2026-12-04T18:49:46.335571+00:00",
+  "bytes": 17100807,
+  "last_modified": null,
+  "sha256": "9c4a75130ad3ef523ddd754f0b4a102dcbc044f5fc0265ad0757cee7b3132358",
+  "url": "https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=rv:c0506151_ccs2018&outputFormat=SHAPE-ZIP&srsName=EPSG:4326&bbox=12.17,45.18,12.6,45.58,EPSG:4326"
+ },
+ "rv-ccs/ccs_2020.zip": {
+  "acquisito_il": "2026-12-04T18:49:56.408373+00:00",
+  "bytes": 17174475,
+  "last_modified": null,
+  "sha256": "e89ef5c5bcc3892d1e7a085b499cc5be99220ed1a9defdb2a9dcf8ca88c7c691",
+  "url": "https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=rv:c0506161_ccs2020&outputFormat=SHAPE-ZIP&srsName=EPSG:4326&bbox=12.17,45.18,12.6,45.58,EPSG:4326"
+ },
+ "rv-ccs/ccs_2021.zip": {
+  "acquisito_il": "2026-12-04T18:50:02.850774+00:00",
+  "bytes": 18237197,
+  "last_modified": null,
+  "sha256": "5c366d34edf0179352e1133c6f46daefede7b18423c8d7f946f51b0bc3ffc2d7",
+  "url": "https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=rv:c0506171_ccs2021&outputFormat=SHAPE-ZIP&srsName=EPSG:4326&bbox=12.17,45.18,12.6,45.58,EPSG:4326"
+ },
+ "rv-ccs/ccs_2022.zip": {
+  "acquisito_il": "2026-12-04T18:50:09.063489+00:00",
+  "bytes": 18235037,
+  "last_modified": null,
+  "sha256": "53eda21f8ac05df807e6e022705bae08fe5feadd01f8c3f4c1d31703b5df9401",
+  "url": "https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=rv:c0506181_ccs2022&outputFormat=SHAPE-ZIP&srsName=EPSG:4326&bbox=12.17,45.18,12.6,45.58,EPSG:4326"
+ },
+ "rv-ccs/ccs_2023.zip": {
+  "acquisito_il": "2026-12-04T18:50:15.782215+00:00",
+  "bytes": 18234504,
+  "last_modified": null,
+  "sha256": "9ab60471cb3a5aec7407da64ee426ab32ab0ed66a178ec05b1692ebf16c66237",
+  "url": "https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&typeName=rv:c0506191_ccs2023&outputFormat=SHAPE-ZIP&srsName=EPSG:4326&bbox=12.17,45.18,12.6,45.58,EPSG:4326"
+ }
+}
