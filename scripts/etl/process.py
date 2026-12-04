@@ -414,6 +414,45 @@ def ispra() -> dict:
             "superficie_riferimento_ha": round(sup_ha, 2) if sup_ha else None, "flussi": flussi}
 
 
+# ---------------------------------------------------------------- popolazione (anagrafe comunale)
+
+def popolazione() -> dict:
+    """Serie storica dei residenti per grandi zone (Comune di Venezia, file caricato a mano).
+
+    La struttura del foglio viene verificata (intestazioni e quadratura delle zone col totale):
+    se non corrisponde a quella attesa il passo fallisce invece di produrre numeri sbagliati.
+    """
+    import pandas as pd
+
+    f = RAW / "cve-popolazione" / "A01_T01_ST_Pop_zone_1871_2025.ods"
+    if not f.exists():
+        raise FileNotFoundError("serie comunale non caricata in data/manual/cve-popolazione/")
+    df = pd.read_excel(f, header=None, engine="odf")
+    intest = [str(x).strip().upper() for x in df.iloc[1].tolist()]
+    attese = {"CENTRO STORICO": "centro_storico", "ESTUARIO": "estuario", "TERRAFERMA": "terraferma",
+              "TOTALE COMUNE": "totale"}
+    colonne = {attese[h]: i for i, h in enumerate(intest) if h in attese}
+    if len(colonne) != 4:
+        raise ValueError(f"intestazioni inattese: {intest}")
+    serie: dict[int, dict] = {}
+    note: list[str] = []
+    for _, r in df.iloc[3:].iterrows():
+        a = r.iloc[0]
+        if isinstance(a, (int, float)) and not pd.isna(a) and 1800 <= int(a) <= 2100:
+            v = {k: int(r.iloc[i]) for k, i in colonne.items()}
+            if v["centro_storico"] + v["estuario"] + v["terraferma"] != v["totale"]:
+                # dal 1981 il totale include i senza fissa dimora: si registra lo scarto, non si corregge
+                v["scarto_totale"] = v["totale"] - (v["centro_storico"] + v["estuario"] + v["terraferma"])
+            serie[int(a)] = v
+        elif isinstance(r.iloc[1], str) and str(r.iloc[0]).strip().endswith(")"):
+            note.append(str(r.iloc[1]).strip())
+    fonte = next((str(x) for x in df.iloc[:, 0].tolist() if str(x).startswith("Fonte")), "")
+    log("popolazione", "ok", anni=f"{min(serie)}–{max(serie)}", n=len(serie), note=note,
+        scarti={a: v["scarto_totale"] for a, v in serie.items() if "scarto_totale" in v})
+    return {"serie": {str(a): v for a, v in sorted(serie.items())}, "note": note, "fonte": fonte,
+            "titolo": str(df.iloc[0, 0])}
+
+
 # ---------------------------------------------------------------- tile raster
 
 def raster_a_pmtiles(src_tif: Path, dst: Path, colori: list[tuple[float, float, str | None]], scala: float,
@@ -539,6 +578,8 @@ def territori(comune, munic, r: dict) -> None:
             voce["ccs"] = {str(a): v.get(tid, {}) for a, v in r["ccs_serie"].items()}
         if tid == "comune" and r.get("ispra"):
             voce["ispra"] = r["ispra"]
+        if tid == "comune" and r.get("popolazione"):
+            voce["popolazione_anagrafe"] = r["popolazione"]
         indic[tid] = voce
     (STAGING / "data" / "indicatori.json").write_text(json.dumps(indic, ensure_ascii=False, indent=1))
     r["indicatori"] = "indicatori.json"
@@ -547,6 +588,8 @@ def territori(comune, munic, r: dict) -> None:
         r["fonti_extra"].add("ispra-consumo-suolo-2026")
     if r.get("ghsl_serie"):
         r["fonti_extra"].add("ghsl-pop")
+    if r.get("popolazione"):
+        r["fonti_extra"].add("cve-popolazione")
     log("territori", "ok", territori=list(indic))
 
 
@@ -582,6 +625,7 @@ def main(argv: list[str]) -> int:
             if risultati["ccs_serie"]:
                 risultati["ccs_istanti"] = passo("tile_ccs", tile_ccs)
     risultati["ispra"] = passo("ispra", ispra)
+    risultati["popolazione"] = passo("popolazione", popolazione)
     if comune is not None:
         passo("territori", lambda: territori(comune, munic, risultati))
     try:

@@ -115,6 +115,7 @@ for (const percorso of [
   '/metodologia/',
   '/progetto/',
   '/trasformazioni/la-citta-costruita/',
+  '/trasformazioni/la-citta-delle-persone/',
 ]) {
   test(`accessibilità ${percorso}`, async ({ page }) => {
     await page.goto(percorso);

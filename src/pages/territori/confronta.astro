@@ -47,7 +47,7 @@ const voci = ind ? Object.entries(ind).map(([id, v]) => ({ id, nome: v.nome })) 
             </select>
           </label>
         </form>
-        <div class="scorri">
+        <div class="scorri" tabindex="0" role="region" aria-label="Tabella scorrevole">
           <table id="tabella-confronto" aria-live="polite"></table>
         </div>
         <p class="nota">

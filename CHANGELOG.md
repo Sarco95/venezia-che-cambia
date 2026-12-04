@@ -16,4 +16,5 @@ Prima versione funzionante, non ancora pubblicata.
   (8 edizioni); riproduzione 20/60 s, velocità, loop, tastiera; confronto a tendina e affiancato;
   URL condivisibili; base cartografica e glifi self-hosted.
 - Capitoli 01 e 02, schede delle municipalità, confronto tra territori, Dati e metodologia, Il progetto.
-- Test: 21 unitari, 9 pipeline, 28 end-to-end con axe; CI su GitHub Actions.
+- Capitolo 03 con la serie anagrafica 1871–2025 caricata dalla proprietaria.
+- Test: 21 unitari, 9 pipeline, 30 end-to-end con axe; CI su GitHub Actions.

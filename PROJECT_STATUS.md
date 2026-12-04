@@ -24,13 +24,14 @@ le storie, le immagini per la macchina del tempo e le informazioni del gestore.
 - [x] Layer: superficie edificata 1975–2030, epoca del costruito, copertura del suolo 2007–2023
 - [x] Base OSM self-hosted, confini Comune e municipalità sulla mappa
 - [x] Homepage, atlante (timeline, cartiglio, graduazioni, confronto, condivisione), capitoli 01–02,
-      schede municipalità, confronto territori, metodologia, progetto
+      capitolo 03 (popolazione 1871–2025), schede municipalità, confronto territori, metodologia, progetto
 - [x] Test (unitari, pipeline, e2e, axe), CI, Lighthouse, tre cicli di revisione visiva
 
 ## Da fare (in ordine di priorità)
-1. **Serie demografiche comunali**: attendere il caricamento manuale degli ODS in
-   `data/manual/cve-popolazione/`, poi scrivere il passo `popolazione()` in process.py
-   (verificare separatori e denominazioni; anagrafe ≠ censimento) e il capitolo 03.
+1. **Serie demografiche comunali**: ODS caricati; elaborata la serie per grandi zone 1871–2025
+   (capitolo 03). Da elaborare: quartieri 1997–2025 (con la legenda municipalità/quartieri),
+   località 2001–2025, classi d'età, famiglie; poi schede per quartiere senza attribuire dati di
+   municipalità ai quartieri.
 2. **Macchina del tempo per immagini**: Landsat C2 L2 da Planetary Computer (STAC anonimo + token SAS),
    un composito estivo senza nuvole per anno disponibile dal 1984, 30 m, true color; Sentinel-2 L2A
    (Earth Search) dal 2015 a 10 m. Documentare nuvolosità e date reali delle scene.
@@ -46,7 +47,6 @@ le storie, le immagini per la macchina del tempo e le informazioni del gestore.
 9. Test mancanti (TEST_REPORT.md) e regressione visiva.
 
 ## Bloccanti che richiedono la proprietaria
-- Caricare gli ODS del Comune (istruzioni in README.md).
 - Nome/contatto del gestore e licenza del codice (DEPLOYMENT.md).
 - Eventuale account Copernicus (CORINE/Urban Atlas/HRL): solo se lo si desidera.
 

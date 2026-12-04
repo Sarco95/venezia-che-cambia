@@ -46,7 +46,12 @@ const proiez = validi.filter(
 );
 const tickY = y.ticks(4);
 const anni = validi.map((p) => p.anno);
-const tickX = anni.length <= 8 ? anni : anni.filter((_, i) => i % 2 === 0 || i === anni.length - 1);
+// con molti anni, tacche dell'asse sulla scala (decenni); con pochi, gli anni documentati
+const tickX =
+  anni.length <= 8
+    ? anni
+    : x.ticks(Math.min(10, Math.max(4, Math.floor(W / 80)))).map((t) => Math.round(t));
+const raggio = validi.length > 30 ? 1.8 : 4;
 const NATURA: Record<string, string> = {
   osservazione: 'osservato',
   interpolazione: 'interpolato',
@@ -81,7 +86,7 @@ const NATURA: Record<string, string> = {
       <circle
         cx={x(p.anno)}
         cy={y(p.valore)}
-        r="4"
+        r={raggio}
         class:list={['punto', `punto--${p.natura ?? 'osservazione'}`]}
       />
     ))}

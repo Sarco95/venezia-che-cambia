@@ -18,7 +18,8 @@ pagine HTML), dimensione confrontata con `Content-Length`, SHA-256 registrato in
 | Stato | Fonti |
 |---|---|
 | Acquisita e validata | GHS-BUILT-S, GHS-POP, GHS-AGE, ISPRA 2026, CCS 2007–2023, Istat confini 2026, Istat ASC 2021, OSM/Protomaps |
-| Disponibile ma non ancora acquisita | Serie demografiche Comune (anti-bot: caricamento manuale), Landsat (Planetary Computer), Sentinel-2 (Earth Search), fotogrammi Aerofototeca 1978–2013, sezioni censuarie Istat 2021 di Venezia (scaricate, non elaborate) |
+| Acquisita con limitazioni | Serie demografiche Comune (6 ODS caricati a mano dalla proprietaria il 4/12/2026; elaborata la serie per grandi zone 1871–2025, le altre da elaborare) |
+| Disponibile ma non ancora acquisita | Landsat (Planetary Computer), Sentinel-2 (Earth Search), fotogrammi Aerofototeca 1978–2013, sezioni censuarie Istat 2021 di Venezia (scaricate, non elaborate) |
 | Consultabile ma non redistribuibile | Ortofoto AGEA/TerraItaly, voli GAI/IGM/RAF |
 | Non raggiungibile | dati.venezia.it, portale urbanistica comunale, Atlante della Laguna (CNR-ISMAR), mappe raster ISPRA (sinanet) |
 | Licenza non verificata | CCS anni diversi dal 2012 (IODL 2.0 dichiarata in generale dall'IDT2 e nei metadati 2012) |
@@ -30,6 +31,7 @@ pagine HTML), dimensione confrontata con `Content-Length`, SHA-256 registrato in
 - GHSL: per ogni epoca, somma delle municipalità = totale comunale (tolleranza 0,1%).
 - ISPRA: gli stock ricostruiti rispettano esattamente i flussi netti pubblicati (test `tests/etl`).
 - CCS: tutte le classi di 1° livello riconosciute (1–5), nessun poligono senza classe.
+- Popolazione per zone: centro storico + estuario + terraferma = totale in tutti gli 82 anni.
 - Manifest: tutte le fonti dei layer redistribuibili, anni in ordine, file presenti, PMTiles validi.
 
 ## Valori principali (Comune)
@@ -45,7 +47,6 @@ pagine HTML), dimensione confrontata con `Content-Length`, SHA-256 registrato in
 - Superficie comunale: 418,03 km² (Istat 2026, EPSG:3035) contro 416,78 km² implicita in ISPRA.
   Differenza dello 0,3%, attribuibile a confini e proiezioni diverse; percentuali ISPRA riportate
   come pubblicate.
-- GHS-POP (303.129 nel 1975, 262.433 nel 2020) è un modello di disaggregazione, non un
-  conteggio: va confrontato con la serie anagrafica comunale appena sarà caricata, prima di
-  usarlo in qualunque testo. Finché il confronto non è fatto, il sito non lo mostra come
-  popolazione.
+- GHS-POP contro anagrafe comunale: 1975 → 303.129 stimati contro 364.550 residenti (−16,8%);
+  2020 → 262.433 contro 256.146 (+2,5%). La stima modellistica sottovaluta fortemente la
+  popolazione degli anni Settanta: il sito non usa GHS-POP come popolazione, solo l'anagrafe.

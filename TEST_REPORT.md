@@ -9,8 +9,8 @@ WebGL software (SwiftShader). Dati reali pubblicati dal run 47404120507.
 | Tipi | `astro check`, TypeScript 5.9 `strictest` | 0 errori, 0 avvisi |
 | Unitari | Vitest: timeline, stato/URL, formattazione, manifest, confronto | 21/21 |
 | Pipeline | pytest: path traversal, HTML al posto di ZIP/CSV, natura GHSL, coerenza manifest, somme municipalità, coerenza stock/flussi ISPRA | 9/9 |
-| End-to-end | Playwright, desktop 1440×900 e mobile 390×844 | 28/28 |
-| Accessibilità | axe-core (WCAG 2.0/2.1/2.2 A e AA) su 6 pagine × 2 viewport | 0 violazioni |
+| End-to-end | Playwright, desktop 1440×900 e mobile 390×844 | 30/30 (anche in CI su GitHub) |
+| Accessibilità | axe-core (WCAG 2.0/2.1/2.2 A e AA) su 7 pagine × 2 viewport | 0 violazioni |
 | Sicurezza dipendenze | `npm audit` | 0 vulnerabilità |
 
 ## Coperto dai test e2e

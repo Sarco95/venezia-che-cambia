@@ -14,6 +14,14 @@ export interface Ispra {
   flussi: { voce: string; da: number; a: number; ettari: number }[];
 }
 
+export interface PopolazioneAnagrafe {
+  /** anno → residenti per grande zona (al 31 dicembre; 1871–1936 di fonte censuaria) */
+  serie: Record<string, { centro_storico: number; estuario: number; terraferma: number; totale: number }>;
+  note: string[];
+  fonte: string;
+  titolo: string;
+}
+
 export interface Territorio {
   nome: string;
   tipo: 'comune' | 'municipalita';
@@ -23,6 +31,7 @@ export interface Territorio {
   /** anno → classe di 1° livello → ettari */
   ccs?: Record<string, Record<string, number>>;
   ispra?: Ispra;
+  popolazione_anagrafe?: PopolazioneAnagrafe;
 }
 
 export type Indicatori = Record<string, Territorio>;

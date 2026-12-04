@@ -32,8 +32,8 @@ export const CAPITOLI: Capitolo[] = [
     slug: 'la-citta-delle-persone',
     titolo: 'La città delle persone',
     domanda: 'Come è cambiata la popolazione rispetto alla città costruita?',
-    layers: [],
-    pronto: false,
+    layers: ['edificato-ghsl'],
+    pronto: true,
   },
   {
     numero: '04',

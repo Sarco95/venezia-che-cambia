@@ -11,6 +11,7 @@ import {
   formatIntero,
   formatPercentuale,
   formatPuntiPercentuali,
+  formatVariazione,
   variazionePercentuale,
 } from '../../lib/format/numeri';
 
@@ -61,6 +62,33 @@ const ispraAnni = ispra
       .map(Number)
       .sort((a, b) => a - b)
   : [];
+
+// capitolo 03
+const pop = comune?.popolazione_anagrafe;
+const popAnni = pop
+  ? Object.keys(pop.serie)
+      .map(Number)
+      .sort((a, b) => a - b)
+  : [];
+const P = (a: number) => pop?.serie[String(a)];
+const popMax = popAnni.reduce(
+  (best, a) => ((P(a)?.totale ?? 0) > (P(best)?.totale ?? 0) ? a : best),
+  popAnni[0] ?? 0,
+);
+const popUltimo = popAnni[popAnni.length - 1] ?? 0;
+const csMax = popAnni.reduce(
+  (best, a) => ((P(a)?.centro_storico ?? 0) > (P(best)?.centro_storico ?? 0) ? a : best),
+  popAnni[0] ?? 0,
+);
+const ZONE = [
+  { k: 'centro_storico', nome: 'Centro storico' },
+  { k: 'estuario', nome: 'Estuario (isole e litorali)' },
+  { k: 'terraferma', nome: 'Terraferma' },
+] as const;
+// popolazione ed edificato nelle sole epoche GHSL osservate
+const confrontoOss = oss
+  .filter((x) => P(x.anno))
+  .map((x) => ({ anno: x.anno, ed: x.edificato_m2, res: P(x.anno)!.totale }));
 ---
 
 <Base title={c.titolo} description={c.domanda} corrente="trasformazioni">
@@ -98,7 +126,7 @@ const ispraAnni = ispra
           La crescita non è distribuita in modo uniforme tra le sei municipalità ({g0.anno}–
           {g1.anno}, epoche osservate):
         </p>
-        <div class="scorri">
+        <div class="scorri" tabindex="0" role="region" aria-label="Tabella scorrevole">
           <table>
             <thead>
               <tr>
@@ -216,6 +244,127 @@ const ispraAnni = ispra
       </div>
     )}
 
+    {c.slug === 'la-citta-delle-persone' && pop && popAnni.length > 0 && (
+      <div class="corpo">
+        <p>
+          Secondo l'anagrafe comunale i residenti del Comune erano{' '}
+          <strong class="num">{formatIntero(P(popAnni[0]!)?.totale)}</strong> nel {popAnni[0]},
+          hanno raggiunto il massimo di{' '}
+          <strong class="num">{formatIntero(P(popMax)?.totale)}</strong> nel {popMax} e sono
+          <strong class="num"> {formatIntero(P(popUltimo)?.totale)}</strong> nel {popUltimo}. Il
+          centro storico, che contava il massimo di {formatIntero(P(csMax)?.centro_storico)}{' '}
+          residenti nel {csMax}, ne ha {formatIntero(P(popUltimo)?.centro_storico)} nel {popUltimo};
+          la terraferma è passata da {formatIntero(P(popAnni[0]!)?.terraferma)} a{' '}
+          {formatIntero(P(popUltimo)?.terraferma)}.
+        </p>
+        <Serie
+          id="cap3-tot"
+          titolo="Residenti nel Comune di Venezia"
+          unita="residenti"
+          formato={(v) => formatIntero(v)}
+          punti={popAnni.map((a) => ({
+            anno: a,
+            valore: P(a)?.totale ?? NaN,
+            natura: 'osservazione',
+          }))}
+          fonte={`${pop.fonte}. Dal 1871 al 1936 dati censuari, poi anagrafici; gli anni prima del 1951 sono solo quelli dei censimenti.`}
+        />
+        <h2>Tre città in una</h2>
+        <div class="multipli">
+          {ZONE.map((z) => (
+            <Serie
+              id={`cap3-${z.k}`}
+              titolo={z.nome}
+              unita="residenti"
+              formato={(v) => formatIntero(v)}
+              punti={popAnni.map((a) => ({
+                anno: a,
+                valore: P(a)?.[z.k] ?? NaN,
+                natura: 'osservazione',
+              }))}
+              fonte="Comune di Venezia, anagrafe."
+            />
+          ))}
+        </div>
+        <p class="avvertenza">
+          Il calo dell'estuario nel 1999 non è un esodo: dal 2 aprile 1999 Cavallino-Treporti è un
+          comune autonomo e i suoi residenti escono dalla serie. Note della fonte:{' '}
+          {pop.note.join(' ')}
+        </p>
+        {confrontoOss.length > 1 && (
+          <>
+            <h2>Più città costruita, meno residenti</h2>
+            <p>
+              Nelle epoche in cui la superficie edificata è osservata da satellite, i due andamenti
+              si possono mettere a confronto senza interpolazioni. Sono due grandezze diverse e
+              vanno lette separatamente:
+            </p>
+            <div class="scorri" tabindex="0" role="region" aria-label="Tabella scorrevole">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Anno</th>
+                    <th scope="col">Residenti (anagrafe)</th>
+                    <th scope="col">Superficie edificata (GHSL)</th>
+                    <th scope="col">Edificato per residente</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {confrontoOss.map((r) => (
+                    <tr>
+                      <th scope="row">{r.anno}</th>
+                      <td class="num">{formatIntero(r.res)}</td>
+                      <td class="num">{formatEttari(r.ed)}</td>
+                      <td class="num">{formatDecimale(r.ed / r.res, 1)} m²</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Tra il {confrontoOss[0]!.anno} e il {confrontoOss[confrontoOss.length - 1]!.anno} la
+              variazione dei residenti è{' '}
+              {formatVariazione(
+                variazionePercentuale(
+                  confrontoOss[0]!.res,
+                  confrontoOss[confrontoOss.length - 1]!.res,
+                ),
+                1,
+              )}
+              %, quella della superficie edificata{' '}
+              {formatVariazione(
+                variazionePercentuale(
+                  confrontoOss[0]!.ed,
+                  confrontoOss[confrontoOss.length - 1]!.ed,
+                ),
+                1,
+              )}
+              %.
+            </p>
+          </>
+        )}
+        <h2>Leggere bene questi numeri</h2>
+        <ul class="limiti">
+          <li>
+            Sono residenti iscritti all'anagrafe, non presenze: non comprendono turisti, pendolari e
+            studenti fuori sede.
+          </li>
+          <li>
+            La popolazione anagrafica può differire da quella dei censimenti Istat per tempi di
+            registrazione e revisioni.
+          </li>
+          <li>
+            La fonte non precisa se le zone dei primi decenni seguano i confini attuali: i confronti
+            di lungo periodo, soprattutto per la terraferma, vanno fatti con cautela.
+          </li>
+          <li>
+            Il rapporto tra edificato e residenti è un indicatore grezzo: la superficie edificata
+            comprende industria, porto e servizi.
+          </li>
+        </ul>
+      </div>
+    )}
+
     {layersCap.length > 0 && (
       <aside class="vai">
         <h2>Sulla mappa</h2>
@@ -288,6 +437,19 @@ const ispraAnni = ispra
   }
   td.num {
     text-align: right;
+  }
+  .multipli {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--s5);
+  }
+  .multipli :global(figure) {
+    margin: 0 !important;
+  }
+  .avvertenza {
+    font-size: var(--t-1);
+    border-left: 2px solid var(--ocra);
+    padding-left: var(--s3);
   }
   .limiti li {
     margin-bottom: var(--s3);

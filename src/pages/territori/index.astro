@@ -23,7 +23,7 @@ const munic = voci.filter(([, v]) => v.tipo === 'municipalita');
     </p>
     {munic.length > 0 ? (
       <>
-        <div class="scorri">
+        <div class="scorri" tabindex="0" role="region" aria-label="Tabella scorrevole">
           <table class="elenco">
             <caption>Le municipalità al censimento permanente 2021</caption>
             <thead>

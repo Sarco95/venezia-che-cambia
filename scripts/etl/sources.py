@@ -147,7 +147,7 @@ FONTI: list[dict] = [
         "unita": "residenti al 31 dicembre",
         "redistribuibile": True,
         "natura": "osservazione",
-        "note": "Popolazione anagrafica, non censuaria.",
+        "note": "Popolazione anagrafica, non censuaria (1871–1936 di fonte censuaria). File caricati a mano: il sito comunale blocca i download automatici.",
     },
     {
         "id": "istat-confini",
