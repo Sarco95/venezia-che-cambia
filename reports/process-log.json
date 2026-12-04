@@ -1,5 +1,5 @@
 {
- "eseguito_il": "2026-12-04T19:58:35.787106+00:00",
+ "eseguito_il": "2026-12-04T20:04:53.401092+00:00",
  "passi": [
   {
    "passo": "confine_comune",
@@ -35,9 +35,23 @@
   },
   {
    "passo": "confini_municipalita",
-   "esito": "errore",
-   "errore": "2011: attese 6 municipalità, trovate 0",
-   "traccia": "Traceback (most recent call last):\n  File \"/home/runner/work/venezia-che-cambia/venezia-che-cambia/scripts/etl/process.py\", line 648, in passo\n    return f()\n           ^^^\n  File \"/home/runner/work/venezia-che-cambia/venezia-che-cambia/scripts/etl/process.py\", line 733, in <lambda>\n    risultati[\"confini_meta\"] = passo(\"confini_municipalita\", lambda: confini_municipalita(comune, munic))\n                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/venezia-che-cambia/venezia-che-cambia/scripts/etl/process.py\", line 139, in confini_municipalita\n    raise ValueError(f\"{anno}: attese 6 municipalità, trovate {len(g)}\")\nValueError: 2011: attese 6 municipalità, trovate 0\n"
+   "esito": "avviso",
+   "anno": "2011",
+   "trovate": 12,
+   "nomi": [
+    "San Marco-Castello-Sant'Elena-Cannaregio",
+    "Mestre Centro",
+    "Cipressina-Zelarino-Trivignano",
+    "Chirignago-Gazzera",
+    "Marghera-Catene-Malcontenta",
+    "Dorsoduro-San Polo-Santa Croce-Giudecca-Sacca-Fisola",
+    "Lido-Malamocco-Alberoni",
+    "Pellestrina-San Pietro in Volta",
+    "Murano-Sant'Erasmo",
+    "Burano-Mazzorbo-Torcello",
+    "Favaro Veneto-Campalto",
+    "Carpenedo-Bissuola"
+   ]
   },
   {
    "passo": "ghsl",
