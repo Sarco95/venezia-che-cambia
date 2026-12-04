@@ -34,6 +34,20 @@ pagine HTML), dimensione confrontata con `Content-Length`, SHA-256 registrato in
 - Popolazione per zone: centro storico + estuario + terraferma = totale in tutti gli 82 anni.
 - Manifest: tutte le fonti dei layer redistribuibili, anni in ordine, file presenti, PMTiles validi.
 
+## Confini delle municipalità (`public/data/confini/`)
+| Controllo | 2021 (Istat ASC liv. 1) | 2011 (12 quartieri Istat aggregati) |
+|---|---|---|
+| Geometrie valide | sì | sì |
+| Sovrapposizioni | 0 m² | 0 m² |
+| Lacune rispetto al confine comunale 2026 | 0 m² | 2,51 km² |
+| Copertura del Comune | 100% | 99,40% |
+
+Confronto 2011–2021 (differenza simmetrica): m1 0,01%, m3 0,05%, m4 0,16%, m5 0,14%,
+m6 0,09%, **m2 Lido-Pellestrina 3,32% (2,51 km²)**, che coincide con la lacuna del 2011 rispetto
+al confine attuale; la causa (linea di costa o confine a mare) non è documentata dalla fonte.
+Versione web: scarto d'area massimo 0,039%. Il servizio ArcGIS del Comune (fonte primaria
+indicata dalla proprietaria) ha risposto 403: non usato.
+
 ## Valori principali (Comune)
 | Indicatore | Valore | Fonte |
 |---|---|---|

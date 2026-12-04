@@ -30,7 +30,8 @@ le storie, le immagini per la macchina del tempo e le informazioni del gestore.
 
 ## Da fare (in ordine di priorità)
 1. **Serie demografiche comunali**: ODS caricati; elaborata la serie per grandi zone 1871–2025
-   (capitolo 03). Da elaborare: quartieri 1997–2025 (con la legenda municipalità/quartieri),
+   (capitolo 03). Da elaborare: quartieri 1997–2025 — ora collegabili ai 12 poligoni Istat 2011
+   (`public/data/confini/quartieri_venezia_2011.geojson`) tramite la legenda comunale —,
    località 2001–2025, classi d'età, famiglie; poi schede per quartiere senza attribuire dati di
    municipalità ai quartieri.
 2. **Macchina del tempo per immagini**: Landsat C2 L2 da Planetary Computer (STAC anonimo + token SAS),

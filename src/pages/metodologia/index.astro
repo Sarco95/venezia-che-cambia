@@ -3,6 +3,25 @@ import Base from '../../layouts/Base.astro';
 import { getManifest } from '../../lib/data/manifest';
 import { GLOSSARIO } from '../../content/glossario';
 import { formatMetri } from '../../lib/format/numeri';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+const FILE_CONFINI = [
+  [
+    'confini/municipalita_venezia_2021.geojson',
+    'Municipalità 2021, alta precisione (GeoJSON, Istat)',
+  ],
+  [
+    'confini/municipalita_venezia_2011.geojson',
+    'Municipalità 2011 ricostruite dai quartieri Istat 2011 (GeoJSON)',
+  ],
+  ['confini/quartieri_venezia_2011.geojson', 'Quartieri 1997–2005 secondo Istat 2011 (GeoJSON)'],
+  [
+    'confini/municipalita_venezia_web.geojson',
+    'Municipalità 2021 semplificate per il web (GeoJSON)',
+  ],
+  ['confini/municipalita_venezia_metadata.json', 'Metadati e controlli dei confini (JSON)'],
+].filter(([f]) => existsSync(join(process.cwd(), 'public', 'data', f!)));
 
 const m = await getManifest();
 const NATURA: Record<string, string> = {
@@ -257,6 +276,13 @@ const NATURA: Record<string, string> = {
             </a>
           </li>
         )}
+        {FILE_CONFINI.map(([f, t]) => (
+          <li>
+            <a href={`/data/${f}`} download>
+              {t}
+            </a>
+          </li>
+        ))}
         <li>
           <a href="/data/manifest.json" download>
             Manifest dei dati: fonti, licenze, livelli e anni (JSON)
