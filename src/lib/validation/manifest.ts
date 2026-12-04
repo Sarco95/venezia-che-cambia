@@ -75,6 +75,12 @@ export const Istante = z.object({
   /** dimensione della cella per i raster; assente per i dati vettoriali */
   risoluzione_m: z.number().positive().optional(),
   note: z.string().optional(),
+  /** immagini satellitari: sensore, data e ora reali dello scatto */
+  sensore: z.string().optional(),
+  data: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  ora_utc: z.string().optional(),
+  scena: z.string().optional(),
+  nuvolosita_pct: z.number().optional(),
 });
 export type Istante = z.infer<typeof Istante>;
 

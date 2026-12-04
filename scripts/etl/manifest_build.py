@@ -103,6 +103,13 @@ def scrivi_manifest(r: dict, log) -> None:
         })
         usate.add("rv-ccs")
 
+    if r.get("satellite"):
+        from satellite import layers_manifest
+
+        for l in layers_manifest(r["satellite"]["istanti"]):
+            layers.insert(0, l)  # le immagini aprono l'elenco: sono la macchina del tempo
+            usate.update(l["fonti"])
+
     for extra in r.get("layers_extra", []):
         layers.append(extra)
         usate.update(extra["fonti"])

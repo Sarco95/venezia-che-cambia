@@ -808,6 +808,9 @@ def main(argv: list[str]) -> int:
             risultati["ccs_serie"] = passo("ccs", lambda: ccs(comune, munic))
             if risultati["ccs_serie"]:
                 risultati["ccs_istanti"] = passo("tile_ccs", tile_ccs)
+    sat = passo("satellite", lambda: __import__("satellite").main(log))
+    if sat:
+        risultati["satellite"] = sat
     risultati["ispra"] = passo("ispra", ispra)
     risultati["popolazione"] = passo("popolazione", popolazione)
     if comune is not None:

@@ -57,6 +57,15 @@ jobs:
           key: raw-${{ hashFiles('scripts/etl/datasets.py') }}
           restore-keys: raw-
 
+      - name: Cache delle finestre satellitari e della selezione delle scene
+        uses: actions/cache@v4
+        with:
+          path: |
+            data/raw/satellite
+            data/manifests/satellite-scenes.json
+          key: sat-${{ github.run_id }}
+          restore-keys: sat-
+
       - name: File caricati a mano (fonti protette da anti-bot)
         run: |
           mkdir -p data/raw
@@ -95,6 +104,7 @@ jobs:
           rm -rf /tmp/rep/reports /tmp/rep/work && mkdir -p /tmp/rep/reports /tmp/rep/work
           cp -r data/validation/. /tmp/rep/reports/ 2>/dev/null || true
           cp data/manifests/downloads.json /tmp/rep/reports/ 2>/dev/null || true
+          cp data/manifests/satellite-scenes.json /tmp/rep/reports/ 2>/dev/null || true
           # estratti di lavoro ritagliati sul Comune (piccoli) per lo sviluppo
           if [ -d data/processed ]; then find data/processed -type f -size -40M -exec cp --parents {} /tmp/rep/work/ \; ; fi
           cd /tmp/rep
