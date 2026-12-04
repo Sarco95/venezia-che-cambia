@@ -13,175 +13,175 @@
   - `GHS_AGE_1975052020_GLOBE_R2025A_54009_100_V1_0.tif.lyr` (8,192 byte)
   - `GHS_AGE_1975052020_GLOBE_R2025A_54009_100_V1_0.tif.ovr` (266,465,224 byte)
   - `GHS_AGE_R2025.pdf` (3,279,926 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-age/GHS_AGE_1975052020_GLOBE_R2025A_54009_100_V1_0.zip/GHS_AGE_1975052020_GLOBE_R2025A_54009_100_V1_0.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 360820×180000, 1 bande, uint8, nodata=255.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-18041000.0, -9000000.0, 18041000.0, 9000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 29,882,866 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (30,291,634 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 23,348,688 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (23,240,908 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 30,835,936 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (31,368,257 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 24,026,257 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (24,001,432 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 31,796,003 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (32,441,672 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 24,725,295 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (24,779,563 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 32,698,350 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (33,453,581 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 25,381,097 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (25,514,649 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 33,710,472 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (34,616,885 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 26,071,155 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (26,303,784 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 34,623,128 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (35,665,523 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 26,710,152 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (27,038,658 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 35,593,208 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (36,770,665 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 27,423,977 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (27,846,757 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 36,621,302 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (37,918,979 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 28,178,921 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (28,698,202 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 37,660,718 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (39,084,144 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 28,961,139 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (29,576,572 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 38,776,181 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (40,322,717 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 29,827,066 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (30,546,415 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 39,751,284 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (41,351,940 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 30,521,502 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (31,279,698 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 40,731,735 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (42,378,958 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-built-s/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 31,221,306 byte
 - archivio: 2 file
   - `GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (32,012,745 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-built-s/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_BUILT_S_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, uint16, nodata=65535.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 70,468,057 byte
@@ -189,7 +189,7 @@
   - `GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (71,776,910 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 54,836,656 byte
@@ -197,7 +197,7 @@
   - `GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (55,243,632 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 72,681,121 byte
@@ -205,7 +205,7 @@
   - `GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (74,099,025 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 56,454,124 byte
@@ -213,7 +213,7 @@
   - `GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (56,930,133 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E1980_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 75,020,129 byte
@@ -221,7 +221,7 @@
   - `GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (76,522,477 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 58,177,408 byte
@@ -229,7 +229,7 @@
   - `GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (58,712,125 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E1985_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 77,161,810 byte
@@ -237,7 +237,7 @@
   - `GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (78,730,668 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 59,759,497 byte
@@ -245,7 +245,7 @@
   - `GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (60,339,535 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E1990_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 79,728,055 byte
@@ -253,7 +253,7 @@
   - `GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (81,392,692 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 61,482,629 byte
@@ -261,7 +261,7 @@
   - `GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (62,123,002 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E1995_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 82,020,117 byte
@@ -269,7 +269,7 @@
   - `GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (83,765,441 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 63,083,976 byte
@@ -277,7 +277,7 @@
   - `GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (63,781,201 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E2000_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 84,445,612 byte
@@ -285,7 +285,7 @@
   - `GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (86,274,699 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 64,819,650 byte
@@ -293,7 +293,7 @@
   - `GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (65,577,242 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E2005_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 87,041,652 byte
@@ -301,7 +301,7 @@
   - `GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (88,937,185 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 66,692,713 byte
@@ -309,7 +309,7 @@
   - `GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (67,500,632 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E2010_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 89,946,830 byte
@@ -317,7 +317,7 @@
   - `GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (91,907,764 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 68,792,044 byte
@@ -325,7 +325,7 @@
   - `GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (69,639,431 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E2015_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 93,236,511 byte
@@ -333,7 +333,7 @@
   - `GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (95,259,829 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 71,238,402 byte
@@ -341,7 +341,7 @@
   - `GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (72,128,166 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 95,509,568 byte
@@ -349,7 +349,7 @@
   - `GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (97,539,697 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 72,893,015 byte
@@ -357,7 +357,7 @@
   - `GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (73,778,857 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip`
 - dimensione: 97,800,624 byte
@@ -365,7 +365,7 @@
   - `GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif` (99,833,358 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.zip/GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C19.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (-41000.0, 5000000.0, 959000.0, 6000000.0)
 
 ## `ghsl-pop/GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip`
 - dimensione: 74,550,347 byte
@@ -373,7 +373,7 @@
   - `GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif` (75,432,254 byte)
   - `GHSL_Data_Package_2023_light.pdf` (1,513,933 byte)
   - `GHS_POP_GLOBE_R2023A_input_metadata.xlsx` (137,963 byte)
-- **errore di lettura**: RasterioIOError: '/vsizip/home/runner/work/venezia-che-cambia/venezia-che-cambia/data/raw/ghsl-pop/GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip/GHS_POP_E2030_GLOBE_R2023A_54009_100_V1_0_R4_C20.tif' does not exist in the file system, and is not recognized as a supported dataset name.
+- raster 10000×10000, 1 bande, float64, nodata=-200.0, CRS `ESRI:54009`, risoluzione (100.0, 100.0), bounds (959000.0, 5000000.0, 1959000.0, 6000000.0)
 
 ## `ispra-consumo-suolo-2026/consumo_suolo_2026_dati_principali.xlsx`
 - dimensione: 1,725,572 byte

@@ -5,7 +5,7 @@
   "esito": "ok",
   "bytes": 23348688,
   "sha256": "d60d1981ef28143acb86c7cf3725b92410fbf0fe1a04c5be31f180ba2ef030c2",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -13,7 +13,7 @@
   "esito": "ok",
   "bytes": 54836656,
   "sha256": "05ab3070281b0e3a90272d8301f042d1806bb9c41fbee022e5c56d3d19acac2b",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -21,7 +21,7 @@
   "esito": "ok",
   "bytes": 29882866,
   "sha256": "2b64e8dd711f62b17c67b11a8f1c92b43c18f53bc18659e1320d753d77cce289",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -29,7 +29,7 @@
   "esito": "ok",
   "bytes": 70468057,
   "sha256": "85e7de4377209a2a8c6e3e8e6f01bedd81d56511cbf35521cb744151be0d5a93",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -37,7 +37,7 @@
   "esito": "ok",
   "bytes": 24026257,
   "sha256": "8bd6eac502c315bfc4f60b7456e87066a7d2677db8870bddae6ddb7a6dddd4b9",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -45,7 +45,7 @@
   "esito": "ok",
   "bytes": 56454124,
   "sha256": "9b569fe4641e7c8921e3a8f977e20eba003ca2a91c736c0d87d2e9d01572a48c",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -53,7 +53,7 @@
   "esito": "ok",
   "bytes": 30835936,
   "sha256": "46721a8d8117ee181c25bf41e58ec8aeb4b338ab6862a42d875c99a162286936",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -61,7 +61,7 @@
   "esito": "ok",
   "bytes": 72681121,
   "sha256": "c103664e844c85c2e2af05995a4120174c44de9528f1f022b382f51ea8ba915e",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -69,7 +69,7 @@
   "esito": "ok",
   "bytes": 24725295,
   "sha256": "e7ad26200d406c95590efe30a0442141d3ab61441f38db7aec6fea0a937109ad",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -77,7 +77,7 @@
   "esito": "ok",
   "bytes": 58177408,
   "sha256": "165b3095b560f4f78933610207a9f057e2d8ca7e35e5734cb874c1e9a55b7ad9",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -85,7 +85,7 @@
   "esito": "ok",
   "bytes": 31796003,
   "sha256": "22055c707261662340a088b3012050be4af86b5b83413cf894653cb9c96584d4",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -93,7 +93,7 @@
   "esito": "ok",
   "bytes": 75020129,
   "sha256": "0cceab956e1b84d6d4f4fbff46d8f5166b6924d2329a1d56a92a0c407fc44c90",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -101,7 +101,7 @@
   "esito": "ok",
   "bytes": 25381097,
   "sha256": "45d7cf66f6600681df4a6ebd886d2a2ead944062d1f6c730fdf994076bb0698d",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -109,7 +109,7 @@
   "esito": "ok",
   "bytes": 59759497,
   "sha256": "cc9dd3e63f93ce36c28b453d82f3a3fde47fb46a6a6cd3ae3d47cc98e956dd19",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -117,7 +117,7 @@
   "esito": "ok",
   "bytes": 32698350,
   "sha256": "334889e70f8ff4ed617770addf7c1f2a9b3ab37777214bd3bee35f884b975b2e",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -125,7 +125,7 @@
   "esito": "ok",
   "bytes": 77161810,
   "sha256": "37caa03d44c5c94c14fbd8e97a34c53d94fb243d81398b07f15adb453863cac2",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -133,7 +133,7 @@
   "esito": "ok",
   "bytes": 26071155,
   "sha256": "1c57a71d7753267d5dcb5d26d4f4f6b7f619c35b73441e0e880ee0c209e41811",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -141,7 +141,7 @@
   "esito": "ok",
   "bytes": 61482629,
   "sha256": "4bc4548260195745a9dae50be151468483318eb43828b23b49295501eb3b458d",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -149,7 +149,7 @@
   "esito": "ok",
   "bytes": 33710472,
   "sha256": "deb8a0f59deb8c825b10e65df1a73448aa63e659cf1347e5862f4ba2a08b2871",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -157,7 +157,7 @@
   "esito": "ok",
   "bytes": 79728055,
   "sha256": "2bbf29b541951ea9626198a2b72c7800fdcfe90ea9d2686219eaa26f6511fde0",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -165,7 +165,7 @@
   "esito": "ok",
   "bytes": 26710152,
   "sha256": "89353d9fb41cfdfaac120700e333217bce2d159679d11ab19795844861bd6bc6",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -173,7 +173,7 @@
   "esito": "ok",
   "bytes": 63083976,
   "sha256": "f2d0a483b9b28335f1ac26db4f6270d706712b134a6a7f521a2480f2bd8ebf9b",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -181,7 +181,7 @@
   "esito": "ok",
   "bytes": 34623128,
   "sha256": "9ae9121f91b51186e6f622d505ff2b30e118b95ae05cbdc2e57d1c0b0b8d1c82",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -189,7 +189,7 @@
   "esito": "ok",
   "bytes": 82020117,
   "sha256": "abc596fe5cbc5f4439fc88d2698a51ab62533910b127c47d4d3a733d983629c7",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -197,7 +197,7 @@
   "esito": "ok",
   "bytes": 27423977,
   "sha256": "f09bec917cb23776043901f6a3faea823fbc94e55871c307141dade91cf06b4e",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -205,7 +205,7 @@
   "esito": "ok",
   "bytes": 64819650,
   "sha256": "a4425f59cf1dedd55c41c4fc820d2e94fe5672dad82deabefc8057efb8280d90",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -213,7 +213,7 @@
   "esito": "ok",
   "bytes": 35593208,
   "sha256": "f3848911b3df974926e683a7db5c55067428c29ee9bc57ad897eea18aa7afbe8",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -221,7 +221,7 @@
   "esito": "ok",
   "bytes": 84445612,
   "sha256": "4565dbf197ddb3ce0c279fb33087a9e2312c6f3124573e7c97e6dcba70782721",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -229,7 +229,7 @@
   "esito": "ok",
   "bytes": 28178921,
   "sha256": "e6b71430ce38f3e0457000af48b67f3c423d122f76472ef62fcc0117d122144f",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -237,7 +237,7 @@
   "esito": "ok",
   "bytes": 66692713,
   "sha256": "9aad91e11647b99672ccd9714e827d06012a7fb856143d09ac149d037fe45150",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -245,7 +245,7 @@
   "esito": "ok",
   "bytes": 36621302,
   "sha256": "cca2cddc1e6b0ecdc49a80f004235285b25d3dbe557100c89a0805e2e9c8a39f",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -253,7 +253,7 @@
   "esito": "ok",
   "bytes": 87041652,
   "sha256": "6052605d5e6e1ee10a4c7071abf9635ebc47ddd8f8f09640ad98d34e67d872eb",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -261,7 +261,7 @@
   "esito": "ok",
   "bytes": 28961139,
   "sha256": "7ceec4a87347c351720ceca94ba9815bc0d74cdb6cd3887b6b6278e15d286cf5",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -269,7 +269,7 @@
   "esito": "ok",
   "bytes": 68792044,
   "sha256": "2906b798537cbd92c155d9be60d61957618ca1bb494661a0acf2423582db75b7",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -277,7 +277,7 @@
   "esito": "ok",
   "bytes": 37660718,
   "sha256": "2909d9846f3166c7ebd364e6ac4f732c05caed13da467437e7c66e75c07715ee",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -285,7 +285,7 @@
   "esito": "ok",
   "bytes": 89946830,
   "sha256": "7c8fd7583eb035b0a641a5890f0e59ea46401670b2b4f68e98bd4644f4f158d6",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -293,7 +293,7 @@
   "esito": "ok",
   "bytes": 29827066,
   "sha256": "be8b88ffb1547118750bad7b441ba7c50ddc5634cb60b4854d807e104bb19570",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -301,7 +301,7 @@
   "esito": "ok",
   "bytes": 71238402,
   "sha256": "200057fa8efc334e633a94971192c97b2318996b35a84cfe8fe652cdb170ba7a",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -309,7 +309,7 @@
   "esito": "ok",
   "bytes": 38776181,
   "sha256": "16827b9bd58fc028f376f6e27490f84fcddb68d65ab0721f6ad3c9522ef79bd6",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -317,7 +317,7 @@
   "esito": "ok",
   "bytes": 93236511,
   "sha256": "c7c769143a672fd2c40a59fc1ede1d397c6cfc5588685d13d0fb0a70be521711",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -325,7 +325,7 @@
   "esito": "ok",
   "bytes": 30521502,
   "sha256": "1f05e3d6913289baa3693c1b97713f7304d1692c2c619deab302d7cb58319fc4",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -333,7 +333,7 @@
   "esito": "ok",
   "bytes": 72893015,
   "sha256": "29f5bcd2aa8d73ebbde7536b6dbebe83a727fce5a85670ef06cdbcac1c314907",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -341,7 +341,7 @@
   "esito": "ok",
   "bytes": 39751284,
   "sha256": "e0a02014530defad0886309338adceeacb8f93a0760fdc37735e2f0c558ba56b",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -349,7 +349,7 @@
   "esito": "ok",
   "bytes": 95509568,
   "sha256": "f3300bb75809189f892d872ce6b0b31b93df47eee10eb5cede5fd6fc887154c5",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -357,7 +357,7 @@
   "esito": "ok",
   "bytes": 31221306,
   "sha256": "eeb417dbc39950068448877e1cbd681ce497f63d6593d2ff792ffbe0d639679f",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -365,7 +365,7 @@
   "esito": "ok",
   "bytes": 74550347,
   "sha256": "a253c2fcf22eece9f3dbf34e3d89f1db9bb06638420522d43bb8fb959c12d1d8",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-built-s",
@@ -373,7 +373,7 @@
   "esito": "ok",
   "bytes": 40731735,
   "sha256": "102a1d17661fe3b70caaa59d72e07429dea5c069633295698fd36f4a2263af47",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-pop",
@@ -381,7 +381,7 @@
   "esito": "ok",
   "bytes": 97800624,
   "sha256": "88c3333cfd2557078d0864d4512bee6ad4d154bdfceefdbe5d35fd34ac1537fd",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ghsl-age",
@@ -389,7 +389,7 @@
   "esito": "ok",
   "bytes": 693170907,
   "sha256": "5f2f1bf970ee48720e3a4e350d9db17ff6445c843942d429c192d2fcfc2c5d2d",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "ispra-consumo-suolo-2026",
@@ -397,7 +397,7 @@
   "esito": "ok",
   "bytes": 1725572,
   "sha256": "716e884e4249c6585b0d5d869a2dc76fd1c7bb14205a2e54e8d56e867b8cf3bd",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "istat-confini",
@@ -405,7 +405,7 @@
   "esito": "ok",
   "bytes": 98536297,
   "sha256": "a9075f8d839dcb2b409099703da7bdd37cc214f8967fa7372b32305875ad046f",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "istat-basi-2021",
@@ -413,7 +413,7 @@
   "esito": "ok",
   "bytes": 31685704,
   "sha256": "ff8021ef7708c7cdb1b899521edd133cf96f0e9c0ddb90f7b7889fc1d5ecfb0d",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "istat-basi-2021",
@@ -421,7 +421,7 @@
   "esito": "ok",
   "bytes": 9389933,
   "sha256": "7c3dfbaab24940b996978ecb237d820ae1da6cfa6b9c05f5d1d40db4170e47b9",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "rv-ccs",
@@ -429,7 +429,7 @@
   "esito": "ok",
   "bytes": 17156737,
   "sha256": "a4bcdc3b7d45f7286ba2bc268bc42e7be8ffa44844b3fd41532022037ba9eb01",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "rv-ccs",
@@ -437,7 +437,7 @@
   "esito": "ok",
   "bytes": 16445778,
   "sha256": "f0aa567445a4c900555269f3446a42970b2658e7dc90e078ba611248647aa079",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "rv-ccs",
@@ -445,7 +445,7 @@
   "esito": "ok",
   "bytes": 16624697,
   "sha256": "a5c4496190603d31c17d657552255acf30bef709ce5eeb11277e260d963f8930",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "rv-ccs",
@@ -453,7 +453,7 @@
   "esito": "ok",
   "bytes": 17100807,
   "sha256": "9c4a75130ad3ef523ddd754f0b4a102dcbc044f5fc0265ad0757cee7b3132358",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "rv-ccs",
@@ -461,7 +461,7 @@
   "esito": "ok",
   "bytes": 17174475,
   "sha256": "e89ef5c5bcc3892d1e7a085b499cc5be99220ed1a9defdb2a9dcf8ca88c7c691",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "rv-ccs",
@@ -469,7 +469,7 @@
   "esito": "ok",
   "bytes": 18237197,
   "sha256": "5c366d34edf0179352e1133c6f46daefede7b18423c8d7f946f51b0bc3ffc2d7",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "rv-ccs",
@@ -477,7 +477,7 @@
   "esito": "ok",
   "bytes": 18235037,
   "sha256": "53eda21f8ac05df807e6e022705bae08fe5feadd01f8c3f4c1d31703b5df9401",
-  "cache": false
+  "cache": true
  },
  {
   "fonte": "rv-ccs",
@@ -485,6 +485,6 @@
   "esito": "ok",
   "bytes": 18234504,
   "sha256": "9ab60471cb3a5aec7407da64ee426ab32ab0ed66a178ec05b1692ebf16c66237",
-  "cache": false
+  "cache": true
  }
 ]
