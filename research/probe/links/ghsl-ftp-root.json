@@ -1,0 +1,254 @@
+[
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/?C=N;O=D",
+  "text": "Name"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/?C=M;O=A",
+  "text": "Last modified"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/?C=S;O=A",
+  "text": "Size"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/?C=D;O=A",
+  "text": "Description"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/",
+  "text": "Parent Directory"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/EMC_BUILT_GLOBE_R2025A/",
+  "text": "EMC_BUILT_GLOBE_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/ESM_BUILT_VHR2015_Europe_R2019/",
+  "text": "ESM_BUILT_VHR2015_Europe_R2019/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_AGE_GLOBE_R2025A/",
+  "text": "GHS_AGE_GLOBE_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_C_GLOBE_R2022A/",
+  "text": "GHS_BUILT_C_GLOBE_R2022A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_C_GLOBE_R2023A/",
+  "text": "GHS_BUILT_C_GLOBE_R2023A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_H_ARCTIC_R2025A/",
+  "text": "GHS_BUILT_H_ARCTIC_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_H_GLOBE_R2022A/",
+  "text": "GHS_BUILT_H_GLOBE_R2022A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_H_GLOBE_R2023A/",
+  "text": "GHS_BUILT_H_GLOBE_R2023A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_LAU2STAT_EUROPE_R2022A/",
+  "text": "GHS_BUILT_LAU2STAT_EUROPE_R2022A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_LAUSTAT_EUROPE_R2023A/",
+  "text": "GHS_BUILT_LAUSTAT_EUROPE_R2023A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_LDSMTCNFD_GLOBE_R2015B/",
+  "text": "GHS_BUILT_LDSMTCNFD_GLOBE_R2015B/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_LDSMTDM_GLOBE_R2015B/",
+  "text": "GHS_BUILT_LDSMTDM_GLOBE_R2015B/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_LDSMTIDC_GLOBE_R2018A/",
+  "text": "GHS_BUILT_LDSMTIDC_GLOBE_R2018A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_LDSMT_GLOBE_R2015B/",
+  "text": "GHS_BUILT_LDSMT_GLOBE_R2015B/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_LDSMT_GLOBE_R2018A/",
+  "text": "GHS_BUILT_LDSMT_GLOBE_R2018A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S1NODSM_GLOBE_R2018A/",
+  "text": "GHS_BUILT_S1NODSM_GLOBE_R2018A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S2comp2018_GLOBE_R2020A/",
+  "text": "GHS_BUILT_S2comp2018_GLOBE_R2020A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_ARCTIC_R2025A/",
+  "text": "GHS_BUILT_S_ARCTIC_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2022A/",
+  "text": "GHS_BUILT_S_GLOBE_R2022A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/",
+  "text": "GHS_BUILT_S_GLOBE_R2023A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_V_ARCTIC_R2025A/",
+  "text": "GHS_BUILT_V_ARCTIC_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_V_GLOBE_R2022A/",
+  "text": "GHS_BUILT_V_GLOBE_R2022A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_V_GLOBE_R2023A/",
+  "text": "GHS_BUILT_V_GLOBE_R2023A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUSS_ARCTIC_R2025A/",
+  "text": "GHS_BUSS_ARCTIC_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_COUNTRY_STATS_MT_GLOBE_R2024A/",
+  "text": "GHS_COUNTRY_STATS_MT_GLOBE_R2024A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_DUC_GLOBE_R2022A/",
+  "text": "GHS_DUC_GLOBE_R2022A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_DUC_GLOBE_R2023A/",
+  "text": "GHS_DUC_GLOBE_R2023A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_FUA_UCDB2015_GLOBE_R2019A/",
+  "text": "GHS_FUA_UCDB2015_GLOBE_R2019A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_LAND_GLOBE_R2022A/",
+  "text": "GHS_LAND_GLOBE_R2022A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_OBAT_GLOBE_R2024A/",
+  "text": "GHS_OBAT_GLOBE_R2024A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_ARCTIC_R2025A/",
+  "text": "GHS_POP_ARCTIC_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_EUROSTAT_EUROPE_R2016A/",
+  "text": "GHS_POP_EUROSTAT_EUROPE_R2016A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2022A/",
+  "text": "GHS_POP_GLOBE_R2022A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/",
+  "text": "GHS_POP_GLOBE_R2023A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GPW4_GLOBE_R2015A/",
+  "text": "GHS_POP_GPW4_GLOBE_R2015A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_MT_GLOBE_R2019A/",
+  "text": "GHS_POP_MT_GLOBE_R2019A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SDATA_GLOBE_R2022A/",
+  "text": "GHS_SDATA_GLOBE_R2022A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SDATA_GLOBE_R2023A/",
+  "text": "GHS_SDATA_GLOBE_R2023A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SDGSAT1/",
+  "text": "GHS_SDGSAT1/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SMOD_ARCTIC_R2025A/",
+  "text": "GHS_SMOD_ARCTIC_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SMOD_GLOBE_R2022A/",
+  "text": "GHS_SMOD_GLOBE_R2022A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SMOD_GLOBE_R2023A/",
+  "text": "GHS_SMOD_GLOBE_R2023A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SMOD_POP_GLOBE_R2016A/",
+  "text": "GHS_SMOD_POP_GLOBE_R2016A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SMOD_POP_GLOBE_R2019A/",
+  "text": "GHS_SMOD_POP_GLOBE_R2019A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SPAS_R2026/",
+  "text": "GHS_SPAS_R2026/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_STAT_DUCMT_GLOBE_R2019A/",
+  "text": "GHS_STAT_DUCMT_GLOBE_R2019A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_STAT_UCDB2015MT_GLOBE_R2019A/",
+  "text": "GHS_STAT_UCDB2015MT_GLOBE_R2019A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_UCDB_GLOBE_R2024A/",
+  "text": "GHS_UCDB_GLOBE_R2024A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_WUP_BUILT_S_GLOBE_R2025A/",
+  "text": "GHS_WUP_BUILT_S_GLOBE_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_WUP_COUNTRY_STATS_GLOBE_R2025A/",
+  "text": "GHS_WUP_COUNTRY_STATS_GLOBE_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_WUP_DEGURBA_GLOBE_R2025A/",
+  "text": "GHS_WUP_DEGURBA_GLOBE_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_WUP_DUC_GLOBE_R2025A/",
+  "text": "GHS_WUP_DUC_GLOBE_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_WUP_MTUC_GLOBE_R2025A/",
+  "text": "GHS_WUP_MTUC_GLOBE_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_WUP_POP_GLOBE_R2025A/",
+  "text": "GHS_WUP_POP_GLOBE_R2025A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_composite_S2_L1C_2017-2018_GLOBE_R2020A/",
+  "text": "GHS_composite_S2_L1C_2017-2018_GLOBE_R2020A/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/copyright.txt",
+  "text": "copyright.txt"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/old_metadata_versions/",
+  "text": "old_metadata_versions/"
+ },
+ {
+  "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/open_urban_typologies/",
+  "text": "open_urban_typologies/"
+ }
+]

@@ -1,0 +1,54 @@
+[
+ {
+  "url": "https://human-settlement.emergency.copernicus.eu/index.php",
+  "text": "Home"
+ },
+ {
+  "url": "https://human-settlement.emergency.copernicus.eu/GHSLDataTools.php",
+  "text": "We generate data and tools"
+ },
+ {
+  "url": "https://human-settlement.emergency.copernicus.eu/GHSLWeGenerateData.php",
+  "text": "High-quality open data for global insight"
+ },
+ {
+  "url": "https://human-settlement.emergency.copernicus.eu/datasets.php",
+  "text": "GHSL Datasets information"
+ },
+ {
+  "url": "https://atmosphere.copernicus.eu/",
+  "text": "Atmosphere"
+ },
+ {
+  "url": "https://marine.copernicus.eu/",
+  "text": "Marine"
+ },
+ {
+  "url": "https://land.copernicus.eu/en",
+  "text": "Land"
+ },
+ {
+  "url": "https://www.copernicus.eu/en/copernicus-services/security",
+  "text": "Security"
+ },
+ {
+  "url": "https://climate.copernicus.eu/",
+  "text": "Climate Change"
+ },
+ {
+  "url": "https://emergency.copernicus.eu/",
+  "text": "Emergency"
+ },
+ {
+  "url": "https://commission.europa.eu/legal-notice_en",
+  "text": "Legal and copyright"
+ },
+ {
+  "url": "https://commission.europa.eu/cookies-policy_en",
+  "text": "Cookies"
+ },
+ {
+  "url": "https://human-settlement.emergency.copernicus.eu/documents/Privacy_Statement_CEMS_16Jan2026.pdf",
+  "text": "Data protection notice"
+ }
+]

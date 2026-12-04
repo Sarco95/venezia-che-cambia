@@ -1,0 +1,805 @@
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html>
+
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge"/>
+    <!-- richieste da bootstrap 4 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" integrity="sha384-gfdkjb5BdAXd+lj+gudLWI+BXq4IuLW5IT+brZEZsLFm++aCMlF1V92rMkPaX4PP" crossorigin="anonymous">
+	
+  <!--[if IE 7]>
+  	<script type="text/javascript" src="/sites/all/modules/spodata/metadata//js/json2.min.js"></script> 
+  <![endif]-->
+  <!--[if IE 8]> 
+  	<script type="text/javascript" src="/sites/all/modules/spodata/metadata//js/json2.min.js"></script>
+  <![endif]-->
+  
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="alternate" type="application/rss+xml" title="Open Data Veneto RSS" href="https://dati.veneto.it/rss.xml" />
+<link rel="shortcut icon" href="https://dati.veneto.it/sites/default/files/logo-od-veneto.png" type="image/png" />
+<meta name="generator" content="Drupal 7 (http://drupal.org)" />
+<link rel="canonical" href="https://dati.veneto.it/" />
+<link rel="shortlink" href="https://dati.veneto.it/" />
+  
+    <title>Open Data Veneto |</title>
+  
+  
+  <style type="text/css" media="all">
+@import url("https://dati.veneto.it/modules/system/system.base.css?s1y7fu");
+@import url("https://dati.veneto.it/modules/system/system.menus.css?s1y7fu");
+@import url("https://dati.veneto.it/modules/system/system.messages.css?s1y7fu");
+@import url("https://dati.veneto.it/modules/system/system.theme.css?s1y7fu");
+</style>
+<style type="text/css" media="all">
+@import url("https://dati.veneto.it/modules/comment/comment.css?s1y7fu");
+@import url("https://dati.veneto.it/modules/field/theme/field.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/modules/filebrowser/css/filebrowser_style.css?s1y7fu");
+@import url("https://dati.veneto.it/modules/node/node.css?s1y7fu");
+@import url("https://dati.veneto.it/modules/search/search.css?s1y7fu");
+@import url("https://dati.veneto.it/modules/user/user.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/modules/views/css/views.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/modules/ckeditor/css/ckeditor.css?s1y7fu");
+</style>
+<style type="text/css" media="all">
+@import url("https://dati.veneto.it/sites/all/modules/spodata/metadata/style/spodata_jqtheme/jquery.ui.all.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/modules/spodata/metadata/style/spodata_jqtheme/jquery.ui.dialog.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/modules/spodata/metadata/style/spodata_jqtheme/jquery-ui-1.8.18.custom.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/modules/ctools/css/ctools.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/modules/fivestar/css/fivestar.css?s1y7fu");
+</style>
+<style type="text/css" media="all">
+@import url("https://dati.veneto.it/sites/all/themes/spod_bootstrap/vendor/bootstrap-4.1.1-dist/css/bootstrap.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/themes/spod_bootstrap/vendor/bootstrap-italia/css/bootstrap-italia.min.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/themes/spod_bootstrap/vendor/bootstrap-italia/css/italia-icon-font.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/themes/spod_bootstrap/css/catalog-search.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/themes/spod_bootstrap/css/main.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/themes/spod_bootstrap/css/glyphicons.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/themes/spod_bootstrap/css/glyphicons-social.css?s1y7fu");
+@import url("https://dati.veneto.it/sites/all/themes/spod_veneto/css/custom.css?s1y7fu");
+</style>
+  
+</head>
+<body class="html front not-logged-in no-sidebars page-node i18n-it" >
+	<script type="text/javascript">
+	(function(document) { document.getElementsByTagName('body')[0].className =  
+			  document.getElementsByTagName('body')[0].className.replace(' noscript', '');
+    })(document);
+	</script>
+
+  <!--
+  <div id="skip-link">
+    <a href="#main-content" class="element-invisible element-focusable">< ?php print t('Skip to main content'); ?></a>
+  </div>-->
+    
+<div id="page-wrapper"><div id="page">
+
+    
+<header id="header" class="Header bg-white">
+
+    <div class="container">
+
+    <div class="Header-languages">
+      <div id="language" class="language">  </div>
+    </div>
+  
+    <div class="Header-navbar">
+        <div>
+                          <div class="Header-logo Header-owner" aria-hidden="true">
+                <a href="/" title="Home" tabindex="-1">
+                  <img src="https://dati.veneto.it/sites/default/files/logo-od-veneto_0.png" alt="Home" >
+                </a>
+              </div>
+            
+                           <div class="Header-title">
+
+                                    <h1 class="Header-titleLink">
+                        <a href="/" title="Home" rel="home"><span>Open Data Veneto</span>
+
+                        
+                        </a>
+                    </h1>
+                
+              </div> <!-- /#name-and-slogan -->
+                  </div>
+
+        <!-- Header-navbar -->
+                    <div id="main-menu" class="navigation">
+                <nav class="navbar navbar-expand-lg">
+                    <button class="custom-navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMainMenu" aria-controls="navbarMainMenu" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="it-list"></span>
+                    </button>
+                    <div class="navbar-collapsable" id="navbarMainMenu">
+                        <div class="close-div">
+                            <button class="btn close-menu" type="button"><span class="it-close"></span>close
+                            </button>
+                        </div>
+                        <div class="menu-wrapper">
+                        <!-- TODO: aggiungere classe "nav-item" agli elementi li e "nav-link" agli elementi a del menu tramite hook -->
+
+                        <h2 class="element-invisible">Menu principale</h2><ul id="main-menu-links" class="navbar-nav mr-auto"><li class="menu-1775 first"><a href="/content/documenti">DOCUMENTI</a></li>
+<li class="menu-195"><a href="/catalog" title="">CATALOGO</a></li>
+<li class="menu-1661"><a href="/content/sviluppatori" title="Area Sviluppatori">SVILUPPATORI</a></li>
+<li class="menu-1517"><a href="https://opendataveneto.regione.veneto.it/i-prodotti" title="App Open Data">APP</a></li>
+<li class="menu-1662 last"><a href="/content/faq">FAQ</a></li>
+</ul>
+                    </div></div>
+                </nav>
+            </div> <!-- /#main-menu -->
+        
+    </div>
+</div></header>
+
+  
+          <div id="featured" class="section clearfix">
+            <div class="container pt-3">
+                  <div class="region region-featured">
+    <div id="block-metadata-metadata-summary" class="block block-metadata">
+
+    
+  <div class="content">
+    
+  <h1>Open Data Veneto</h1>
+<p>Il Portale per il conferimento e la libera consultazione<br>dei dati della Regione Veneto</p>
+<h2><span class="viewport-countup value in-viewport" data-count-up="" data-start-val="0" data-end-val="6835" data-duration="2">6835</span> dataset</h2>
+  </div>
+</div>
+<div id="block-metadata-search-data" class="block block-metadata">
+
+    
+  <div class="content">
+    <div id='search-bar'>
+								<form action='/catalog/' method='get' role='search' aria-labelledby='main-search-label'>
+								<div>
+									<label for='main-search-bar' id='main-search-label'>Cerca dato</label>
+									<div id='text-search-container'>
+										<input id='main-search-bar' name='keys' type='text' autocomplete="Cerca dato" placeholder='Ricerca dataset'  aria-label='Ricerca dataset' />
+										<input id='main-search-button' type='submit' value='CERCA' />
+									</div>
+								</div>
+								</form>
+								</div>  </div>
+</div>
+  </div>
+            </div>
+        </div> <!-- /.section, /#featured -->
+  
+    <div id="main-wrapper" class="clearfix"><div id="main" class="clearfix">
+
+                            <div id="catalog_shortcut" class="fondo-red clearfix">
+                    <div class="container">
+                          <div class="region region-catalog-shortcut">
+    <div id="block-block-3" class="block block-block">
+
+    
+  <div class="content">
+    <div class="categories">
+<div class="row">
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/agricoltura-pesca-silvicoltura-e-prodotti-alimentari" title="visualizza nel catalogo i dati relativi a AGRICOLTURA, PESCA, SILVICOLTURA E PRODOTTI ALIMENTARI" alt="visualizza nel catalogo i dati relativi a AGRICOLTURA, PESCA, SILVICOLTURA E PRODOTTI ALIMENTARI">
+<p>
+          <i class="glyphicons glyphicons-field"></i><br /><br />AGRICOLTURA, PESCA, SILVICOLTURA E PRODOTTI ALIMENTARI
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/agricoltura-pesca-silvicoltura-e-prodotti-alimentari" title="visualizza nel catalogo i dati relativi a AGRICOLTURA, PESCA, SILVICOLTURA E PRODOTTI ALIMENTARI" alt="visualizza nel catalogo i dati relativi a AGRICOLTURA, PESCA, SILVICOLTURA E PRODOTTI ALIMENTARI"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/ambiente" title="visualizza nel catalogo i dati relativi a AMBIENTE" alt="visualizza nel catalogo i dati relativi a AMBIENTE">
+<p>
+          <i class="glyphicons glyphicons-flower"></i><br /><br />AMBIENTE
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/ambiente" title="visualizza nel catalogo i dati relativi a AMBIENTE" alt="visualizza nel catalogo i dati relativi a AMBIENTE"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/economia-e-finanza" title="visualizza nel catalogo i dati relativi a ECONOMIA E FINANZA" alt="visualizza nel catalogo i dati relativi a ECONOMIA E FINANZA">
+<p>
+          <i class="glyphicons glyphicons-stats"></i><br /><br />ECONOMIA E FINANZA
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/economia-e-finanza" title="visualizza nel catalogo i dati relativi a ECONOMIA E FINANZA" alt="visualizza nel catalogo i dati relativi a ECONOMIA E FINANZA"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/energia" title="visualizza nel catalogo i dati relativi a ENERGIA" alt="visualizza nel catalogo i dati relativi a ENERGIA">
+<p>
+          <i class="glyphicons glyphicons-electrical-plug"></i><br /><br />ENERGIA
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/energia" title="visualizza nel catalogo i dati relativi a ENERGIA" alt="visualizza nel catalogo i dati relativi a ENERGIA"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/giustizia-sistema-giuridico-e-sicurezza-pubblica" title="visualizza nel catalogo i dati relativi a GIUSTIZIA, SISTEMA GIURIDICO E SICUREZZA PUBBLICA" alt="visualizza nel catalogo i dati relativi a GIUSTIZIA, SISTEMA GIURIDICO E SICUREZZA PUBBLICA">
+<p>
+          <i class="glyphicons glyphicons-scale-classic"></i><br /><br />GIUSTIZIA, SISTEMA GIURIDICO E SICUREZZA PUBBLICA
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/giustizia-sistema-giuridico-e-sicurezza-pubblica" title="visualizza nel catalogo i dati relativi a GIUSTIZIA, SISTEMA GIURIDICO E SICUREZZA PUBBLICA" alt="visualizza nel catalogo i dati relativi a GIUSTIZIA, SISTEMA GIURIDICO E SICUREZZA PUBBLICA"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/governo-e-settore-pubblico" title="visualizza nel catalogo i dati relativi a GOVERNO E SETTORE PUBBLICO" alt="visualizza nel catalogo i dati relativi a GOVERNO E SETTORE PUBBLICO">
+<p>
+          <i class="glyphicons glyphicons-government"></i><br /><br />GOVERNO E SETTORE PUBBLICO
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/governo-e-settore-pubblico" title="visualizza nel catalogo i dati relativi a GOVERNO E SETTORE PUBBLICO" alt="visualizza nel catalogo i dati relativi a GOVERNO E SETTORE PUBBLICO"></a>
+      </p>
+</div>
+</div>
+<div class="row">
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/istruzione-cultura-e-sport" title="visualizza nel catalogo i dati relativi a ISTRUZIONE, CULTURA E SPORT" alt="visualizza nel catalogo i dati relativi a ISTRUZIONE, CULTURA E SPORT">
+<p>
+          <i class="glyphicons glyphicons-book-open"></i><br /><br />ISTRUZIONE, CULTURA E SPORT
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/istruzione-cultura-e-sport" title="visualizza nel catalogo i dati relativi a ISTRUZIONE, CULTURA E SPORT" alt="visualizza nel catalogo i dati relativi a ISTRUZIONE, CULTURA E SPORT"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/popolazione-e-società" title="visualizza nel catalogo i dati relativi a POPOLAZIONE E SOCIETÀ" alt="visualizza nel catalogo i dati relativi a POPOLAZIONE E SOCIETÀ">
+<p>
+          <i class="glyphicons glyphicons-family"></i><br /><br />POPOLAZIONE E SOCIETÀ
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/popolazione-e-società" title="visualizza nel catalogo i dati relativi a POPOLAZIONE E SOCIETÀ" alt="visualizza nel catalogo i dati relativi a POPOLAZIONE E SOCIETÀ"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/regioni-e-città" title="visualizza nel catalogo i dati relativi a REGIONI E CITTÀ" alt="visualizza nel catalogo i dati relativi a REGIONI E CITTÀ">
+<p>
+          <i class="glyphicons glyphicons-mixed-buildings"></i><br /><br />REGIONI E CITTÀ
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/regioni-e-città" title="visualizza nel catalogo i dati relativi a REGIONI E CITTÀ" alt="visualizza nel catalogo i dati relativi a REGIONI E CITTÀ"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/salute" title="visualizza nel catalogo i dati relativi a SALUTE" alt="visualizza nel catalogo i dati relativi a SALUTE">
+<p>
+          <i class="glyphicons glyphicons-heartbeat"></i><br /><br />SALUTE
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/salute" title="visualizza nel catalogo i dati relativi a SALUTE" alt="visualizza nel catalogo i dati relativi a SALUTE"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/scienza-e-tecnologia" title="visualizza nel catalogo i dati relativi a SCIENZA E TECNOLOGIA" alt="visualizza nel catalogo i dati relativi a SCIENZA E TECNOLOGIA">
+<p>
+          <i class="glyphicons glyphicons-lab"></i><br /><br />SCIENZA E TECNOLOGIA
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/scienza-e-tecnologia" title="visualizza nel catalogo i dati relativi a SCIENZA E TECNOLOGIA" alt="visualizza nel catalogo i dati relativi a SCIENZA E TECNOLOGIA"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/tematiche-internazionali" title="visualizza nel catalogo i dati relativi a TEMATICHE INTERNAZIONALI" alt="visualizza nel catalogo i dati relativi a TEMATICHE INTERNAZIONALI">
+<p>
+          <i class="glyphicons glyphicons-globe-af"></i><br /><br />TEMATICHE INTERNAZIONALI
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/tematiche-internazionali" title="visualizza nel catalogo i dati relativi a TEMATICHE INTERNAZIONALI" alt="visualizza nel catalogo i dati relativi a TEMATICHE INTERNAZIONALI"></a>
+      </p>
+</div>
+</div>
+<div class="row">
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/trasporti" title="visualizza nel catalogo i dati relativi a TRASPORTI" alt="visualizza nel catalogo i dati relativi a TRASPORTI">
+<p>
+          <i class="glyphicons glyphicons-transport"></i><br /><br />TRASPORTI
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/trasporti" title="visualizza nel catalogo i dati relativi a TRASPORTI" alt="visualizza nel catalogo i dati relativi a TRASPORTI"></a>
+      </p>
+</div>
+<div class="category col-md-2 col-sm-4 text-center">
+      <a href="/tema/altro" title="visualizza nel catalogo i dati relativi a ALTRO" alt="visualizza nel catalogo i dati relativi a ALTRO">
+<p>
+          <i class="glyphicons glyphicons-file"></i><br /><br />ALTRO
+        </p>
+<p>      </p></a>
+<p>
+        <a href="/tema/altro" title="visualizza nel catalogo i dati relativi a ALTRO" alt="visualizza nel catalogo i dati relativi a ALTRO"></a>
+      </p>
+</div>
+</div>
+</div>
+  </div>
+</div>
+  </div>
+                    </div>
+                    <div class="bottom-dx"></div>
+                </div> <!-- /.section, /#catalog_shortcut -->
+
+            
+        <div class="container">
+            
+            <div class="row">
+
+                
+                <div id="content" class="col-lg p-1"><div class="section">
+                                    <a id="main-content"></a>
+                                                                                            <div class="tabs">
+                                          </div>
+                                                                          <div class="region region-content">
+    <div id="block-system-main" class="block block-system">
+
+    
+  <div class="content">
+    <div id="node-1937" class="node node-blog node-promoted node-teaser clearfix" about="/content/lo-steering-committee-di-marsiglia-accelera-sui-data-hub" typeof="sioc:Post sioct:BlogPost">
+
+        <h2>
+      <a href="/content/lo-steering-committee-di-marsiglia-accelera-sui-data-hub">Progetto DEAS</a>
+    </h2>
+    <span property="dc:title" content="Progetto DEAS" class="rdf-meta element-hidden"></span><span property="sioc:num_replies" content="0" datatype="xsd:integer" class="rdf-meta element-hidden"></span>
+      <div class="meta submitted">
+        <div class="user-picture">
+    <img typeof="foaf:Image" src="https://dati.veneto.it/sites/default/files/styles/thumbnail/public/pictures/picture-36-1538381106.jpg?itok=4YOVtVg6" alt="Ritratto di gianluigi-cogo" title="Ritratto di gianluigi-cogo" />  </div>
+      <span property="dc:date dc:created" content="2019-03-19T12:59:30+01:00" datatype="xsd:dateTime" rel="sioc:has_creator">Inviato da <span class="username" xml:lang="" about="/users/gianluigi-cogo" typeof="sioc:UserAccount" property="foaf:name" datatype="">gianluigi-cogo</span> il Mar, 03/19/2019 - 12:59</span>    </div>
+  
+  <div class="content clearfix">
+    <div class="field field-name-body field-type-text-with-summary field-label-hidden"><div class="field-items"><div class="field-item even" property="content:encoded"><p>Il progetto Interreg Alpin Space Deas ha l'obbiettivo di sfruttare i dati aperti per per promuovere lo sviluppo di nuovi prodotti e servizi sulla mobilità, l'ambiente e il settore del turismo, utilizzando API (Application Program Interface) che consentano di interagire direttamente con i fornitori di dati aperti dell'area territoriale in cui si concretizza il progetto.</p></div></div></div>  </div>
+
+      <div class="link-wrapper">
+      <ul class="links inline"><li class="node-readmore first"><a href="/content/lo-steering-committee-di-marsiglia-accelera-sui-data-hub" rel="tag" title="Progetto DEAS">Leggi tutto<span class="element-invisible"> su Progetto DEAS</span></a></li>
+<li class="blog_usernames_blog"><a href="/blogs/gianluigi-cogo" title="Leggi gli ultimi post del blog di gianluigi-cogo">Blog di gianluigi-cogo</a></li>
+<li class="comment_forbidden last"><span><a href="/user/login?destination=node/1937%23comment-form">Accedi</a> o <a href="/user/register?destination=node/1937%23comment-form">registrati</a> per inserire commenti.</span></li>
+</ul>    </div>
+  
+  
+</div>
+<div id="node-1835" class="node node-blog node-promoted node-teaser clearfix" about="/content/steering-committee-odeon-barcellona" typeof="sioc:Post sioct:BlogPost">
+
+        <h2>
+      <a href="/content/steering-committee-odeon-barcellona">Steering Committee Odeon a Barcellona</a>
+    </h2>
+    <span property="dc:title" content="Steering Committee Odeon a Barcellona" class="rdf-meta element-hidden"></span><span property="sioc:num_replies" content="0" datatype="xsd:integer" class="rdf-meta element-hidden"></span>
+      <div class="meta submitted">
+            <span property="dc:date dc:created" content="2018-10-07T19:16:41+02:00" datatype="xsd:dateTime" rel="sioc:has_creator">Inviato da <span class="username" xml:lang="" about="/users/manola-tegon" typeof="sioc:UserAccount" property="foaf:name" datatype="">manola-tegon</span> il Dom, 10/07/2018 - 19:16</span>    </div>
+  
+  <div class="content clearfix">
+    <div class="field field-name-body field-type-text-with-summary field-label-hidden"><div class="field-items"><div class="field-item even" property="content:encoded"><p><img alt="" src="/sites/default/files/images/odeonbarcellona600_0.jpg" /></p>
+<p>Si è svolto a Barcellona dal 3 al 5 Ottobre il secondo Steering Committee del progetto Odeon, incentrato sulle attività del Wp3 che porteranno alla costituzione dei Data Hub in ogni paese aderente a livello nazionale e/o regionale.</p>
+<p>E' stato costituite anche l'Advisory Board che dovrà monitorare le attività del Wp3 e lo stesso è costituito dai partner associati. Per la Regione Veneto il partner associato è la Regione Autonoma Sardegna.</p></div></div></div>  </div>
+
+      <div class="link-wrapper">
+      <ul class="links inline"><li class="node-readmore first"><a href="/content/steering-committee-odeon-barcellona" rel="tag" title="Steering Committee Odeon a Barcellona">Leggi tutto<span class="element-invisible"> su Steering Committee Odeon a Barcellona</span></a></li>
+<li class="blog_usernames_blog"><a href="/blogs/manola-tegon" title="Leggi gli ultimi post del blog di manola-tegon">Blog di manola-tegon</a></li>
+<li class="comment_forbidden last"><span><a href="/user/login?destination=node/1835%23comment-form">Accedi</a> o <a href="/user/register?destination=node/1835%23comment-form">registrati</a> per inserire commenti.</span></li>
+</ul>    </div>
+  
+  
+</div>
+<div id="node-1834" class="node node-blog node-promoted node-teaser clearfix" about="/content/regione-veneto-lead-partner-del-progetto-odeon" typeof="sioc:Post sioct:BlogPost">
+
+        <h2>
+      <a href="/content/regione-veneto-lead-partner-del-progetto-odeon">Regione Veneto Lead Partner del Progetto Odeon</a>
+    </h2>
+    <span property="dc:title" content="Regione Veneto Lead Partner del Progetto Odeon" class="rdf-meta element-hidden"></span><span property="sioc:num_replies" content="0" datatype="xsd:integer" class="rdf-meta element-hidden"></span>
+      <div class="meta submitted">
+            <span property="dc:date dc:created" content="2018-10-01T10:25:21+02:00" datatype="xsd:dateTime" rel="sioc:has_creator">Inviato da <span class="username" xml:lang="" about="/users/manola-tegon" typeof="sioc:UserAccount" property="foaf:name" datatype="">manola-tegon</span> il Lun, 10/01/2018 - 10:25</span>    </div>
+  
+  <div class="content clearfix">
+    <div class="field field-name-body field-type-text-with-summary field-label-hidden"><div class="field-items"><div class="field-item even" property="content:encoded"><p><img alt="" src="/sites/default/files/images/Open_Data_stickers600.jpg" /></p>
+<p>Riconoscimento europeo per la Regione del Veneto nel campo dei Big Data e dell’Innovazione Aperta.</p></div></div></div>  </div>
+
+      <div class="link-wrapper">
+      <ul class="links inline"><li class="node-readmore first"><a href="/content/regione-veneto-lead-partner-del-progetto-odeon" rel="tag" title="Regione Veneto Lead Partner del Progetto Odeon">Leggi tutto<span class="element-invisible"> su Regione Veneto Lead Partner del Progetto Odeon</span></a></li>
+<li class="blog_usernames_blog"><a href="/blogs/manola-tegon" title="Leggi gli ultimi post del blog di manola-tegon">Blog di manola-tegon</a></li>
+<li class="comment_forbidden last"><span><a href="/user/login?destination=node/1834%23comment-form">Accedi</a> o <a href="/user/register?destination=node/1834%23comment-form">registrati</a> per inserire commenti.</span></li>
+</ul>    </div>
+  
+  
+</div>
+  </div>
+</div>
+  </div>
+                  <a href="/rss.xml" class="feed-icon" title="Abbonamento a Open Data Veneto RSS"><img typeof="foaf:Image" src="https://dati.veneto.it/misc/feed.png" width="16" height="16" alt="Abbonamento a Open Data Veneto RSS" /></a>
+                </div></div> <!-- /.section, /#content -->
+
+                
+             </div>
+
+         </div></div></div> <!-- /#main, /#main-wrapper -->
+
+    
+    
+            <!-- Link region col-3 -->
+        <div id="lr3-wrapper">
+            <div id="lr3" class="clearfix">
+                <div class="container">
+                    <div class="row">
+                                                    <div class="lr3-block col-md-4 p-4">
+                                  <div class="region region-lr3-first">
+    <div id="block-block-20" class="block block-block">
+
+    
+  <div class="content">
+    <div class="card-LR mt-5">
+<div class="top-image-container"><img alt="" src="/sites/default/files/images/adv-metodologia.png" /></div>
+<h5 class="card-title">LA METODOLOGIA</h5>
+<div class="card-description">Presentazione della metodologia di Open Innovation per la gestione dei progetti di Open Government Data in Regione Veneto</div>
+<div class="card-links">
+<div class="right-link"><a href="https://opendataveneto.regione.veneto.it/la-metodologia">Vai alla pagina</a></div>
+</div>
+</div>
+  </div>
+</div>
+<div id="block-block-25" class="block block-block">
+
+    
+  <div class="content">
+    <div class="card-LR mt-5">
+<div class="top-image-container"><img alt="" src="/sites/default/files/images/progetto-homer.png" /></div>
+<h5 class="card-title">PROGETTO HOMER</h5>
+<div class="card-description">L'esperienza di Regione Veneto nel progetto Homer</div>
+<div class="card-links">
+<div class="right-link"><a href="https://opendataveneto.regione.veneto.it/progetti-europei/progetto-homer">Vai alla pagina</a></div>
+</div>
+</div>
+  </div>
+</div>
+<div id="block-block-26" class="block block-block">
+
+    
+  <div class="content">
+    <div class="card-LR mt-5">
+<div class="top-image-container">
+<hr /><img alt="" src="/sites/default/files/Climate_CRICES_Logo_Standard_medium.png" style="width: 311px; height: 132px;" /></div>
+<h5 class="card-title">CLIMATE_CRICES</h5>
+<div class="card-description">
+<p>Increasing Climate Change Resilience in Central Europe</p>
+<p>Progetto EU - Programma Central Europe</p>
+</div>
+<div class="card-links">
+<div class="right-link"><a href="https://dati.veneto.it/content/increasing_climate_change_resilience_central_europe#">Vai alla pagina</a></div>
+</div>
+</div>
+<!--break-->  </div>
+</div>
+  </div>
+                            </div>
+                                                                            <div class="lr3-block col-md-4 p-4">
+                                  <div class="region region-lr3-second">
+    <div id="block-block-21" class="block block-block">
+
+    
+  <div class="content">
+    <div class="card-LR mt-5">
+<div class="top-image-container"><img alt="" src="/sites/default/files/images/open-data-news.jpg" /></div>
+<h5 class="card-title">OPEN DATA NEWS</h5>
+<div class="card-description">Le ultime notizie nel mondo degli Open Data</div>
+<div class="card-links">
+<div class="right-link"><a href="https://opendataveneto.regione.veneto.it/">Vai alla pagina</a></div>
+</div>
+</div>
+  </div>
+</div>
+<div id="block-block-24" class="block block-block">
+
+    
+  <div class="content">
+    <div class="card-LR mt-5">
+<div class="top-image-container"><img alt="" src="/sites/default/files/images/progetto-odeon.jpg" /></div>
+<h5 class="card-title">PROGETTO ODEON</h5>
+<div class="card-description">Il ruolo di Regione Veneto nel progetto ODEON</div>
+<div class="card-links">
+<div class="right-link"><a href="https://opendataveneto.regione.veneto.it/progetti-europei/progetto-odeon">Vai alla pagina</a></div>
+</div>
+</div>
+  </div>
+</div>
+  </div>
+                            </div>
+                                                                            <div class="lr3-block col-md-4 p-4">
+                                  <div class="region region-lr3-third">
+    <div id="block-block-22" class="block block-block">
+
+    
+  <div class="content">
+    <div class="card-LR mt-5">
+<div class="top-image-container"><img alt="" src="/sites/default/files/images/innovation-lab.jpg" /></div>
+<h5 class="card-title">INNOVATION LAB</h5>
+<div class="card-description">Innovation Lab del Veneto</div>
+<div class="card-links">
+<div class="right-link"><a href="https://innovationlab.regione.veneto.it">Vai alla pagina</a></div>
+</div>
+</div>
+  </div>
+</div>
+<div id="block-block-23" class="block block-block">
+
+    
+  <div class="content">
+    <div class="card-LR mt-5">
+<div class="top-image-container"><img alt="" src="/sites/default/files/images/progetto-deas.png" /></div>
+<h5 class="card-title">PROGETTO DEAS</h5>
+<div class="card-description">Il ruolo di Regione Veneto nel progetto DEAS</div>
+<div class="card-links">
+<div class="right-link"><a href="https://opendataveneto.regione.veneto.it/progetti-europei/progetto-deas">Vai alla pagina</a></div>
+</div>
+</div>
+  </div>
+</div>
+  </div>
+                            </div>
+                                            </div>
+                </div>
+            </div>
+        </div> <!-- /#lr4, /#lr4-wrapper -->
+    
+
+        <div id="triptych-wrapper" class="fondo-grigio">
+        <div class="top-dx"></div>
+        <div id="triptych" class="clearfix">
+            <div class="container">
+                <div class="row">
+                                          <div class="triptych-block col-md p-4">
+                              <div class="region region-triptych-first">
+    <div id="block-metadata-metadata-statistics" class="block block-metadata">
+
+    
+  <div class="content">
+    <div class="tabs-wrapper mt-4 mb-4">
+    <div class="container">
+        <nav>
+            <div class="nav nav-tabs nav-fill flex-column flex-lg-row" id="nav-data-tab" role="tablist">
+
+            
+                <a data-toggle="tab" role="tab" class="nav-item nav-link active" id="most-viewed-tab" href="#most-viewed" aria-controls="most-viewed">Open Data pi&uacute; visti</a>
+
+                        
+                <a data-toggle="tab" role="tab" class="nav-item nav-link" id="most-downloaded-tab" href="#most-downloaded" aria-controls="most-downloaded">Open Data pi&uacute; scaricati</a>
+
+                                    
+                <a data-toggle="tab" role="tab" class="nav-item nav-link" id="last-update-tab" href="#last-update" aria-controls="last-update">Ultimi aggiornamenti</a>
+
+                        </div>
+        </nav>
+
+        <div class="tab-content" id="nav-tabContent">
+                        <div class="tab-pane show active" role="tabpanel" id="most-viewed" aria-labelledby="most-viewed-tab">
+                <ol class="counter-list">
+                                                                                                    <li>
+                        <div class="count-wrap">
+                            <div class="title-container">
+                                <strong class="title">
+                                    <a class="ellipsis" href="/opendata/stranieri_residenti_per_quartiere_maschi_e_femmine_anno_2016">
+                                        Stranieri residenti nel Comune di Treviso per quartiere, maschi e femmine -...                                    </a>
+                                </strong>
+                            </div>
+                            <div class="viewport-countup value" data-count-up="" data-start-val="0" data-end-val="56791" data-duration="2">
+                                56791                            </div>
+                            <p>visualizzazioni</p>
+                        </div>
+                    </li>
+                                                                                                                        <li>
+                        <div class="count-wrap">
+                            <div class="title-container">
+                                <strong class="title">
+                                    <a class="ellipsis" href="/opendata/affluenza_servizi_Demografici_Settembre_2019">
+                                        Affluenza servizi demografici - Settembre 2019 - Comune di Mira                                    </a>
+                                </strong>
+                            </div>
+                            <div class="viewport-countup value" data-count-up="" data-start-val="0" data-end-val="42077" data-duration="2">
+                                42077                            </div>
+                            <p>visualizzazioni</p>
+                        </div>
+                    </li>
+                                                                                                                        <li>
+                        <div class="count-wrap">
+                            <div class="title-container">
+                                <strong class="title">
+                                    <a class="ellipsis" href="/opendata/elenco_strutture_ricettive_del_veneto">
+                                        Elenco delle Strutture Ricettive Turistiche della Regione Veneto ...                                    </a>
+                                </strong>
+                            </div>
+                            <div class="viewport-countup value" data-count-up="" data-start-val="0" data-end-val="29680" data-duration="2">
+                                29680                            </div>
+                            <p>visualizzazioni</p>
+                        </div>
+                    </li>
+                                                                                                                                                                                                    </ol>
+            </div>
+                                    <div class="tab-pane" role="tabpanel" id="most-downloaded" aria-labelledby="most-downloaded-tab">
+                <ol class="counter-list">
+                                                                                                    <li>
+                        <div class="count-wrap">
+                            <div class="title-container">
+                                <strong class="title">
+                                    <a class="ellipsis" href="/opendata/Elenco_delle_Strutture_Ricettive_Turistiche_della_Regione_Veneto_aggiornamento_quotidiano_">
+                                        Elenco delle Strutture Ricettive Turistiche della Regione Veneto ...                                    </a>
+                                </strong>
+                            </div>
+                            <div class="viewport-countup value" >
+                                4926                            </div>
+                            <p>download</p>
+                        </div>
+                    </li>
+                                                                                                                        <li>
+                        <div class="count-wrap">
+                            <div class="title-container">
+                                <strong class="title">
+                                    <a class="ellipsis" href="/opendata/elenco_strutture_ricettive_del_veneto">
+                                        Elenco delle Strutture Ricettive Turistiche della Regione Veneto ...                                    </a>
+                                </strong>
+                            </div>
+                            <div class="viewport-countup value" >
+                                4333                            </div>
+                            <p>download</p>
+                        </div>
+                    </li>
+                                                                                                                        <li>
+                        <div class="count-wrap">
+                            <div class="title-container">
+                                <strong class="title">
+                                    <a class="ellipsis" href="/opendata/Elenco_degli_Edifici_Scolastici_della_Regione_Veneto_Istruzione_Pubblica_e_Privata_">
+                                        Elenco degli Edifici Scolastici della Regione Veneto                                    </a>
+                                </strong>
+                            </div>
+                            <div class="viewport-countup value" >
+                                1059                            </div>
+                            <p>download</p>
+                        </div>
+                    </li>
+                                                                                                                                                                                                    </ol>
+            </div>
+                                                <div class="tab-pane" role="tabpanel" id="last-update" aria-labelledby="last-update-tab">
+                    <ol class="counter-list">
+                                                                                                                                            <li>
+                                    <div class="count-wrap">
+                                        <div class="title-container">
+                                            <strong class="title">
+                                                <a class="ellipsis" href="/opendata/33033_concorsi">
+                                                    Concorsi - Comune di Lusiana Conco                                                </a>
+                                            </strong>
+                                        </div>                                       
+                                        <p>Aggiornato al: <br></p>
+                                         <div class="viewport-countup  value" >
+                                            04/12/2026                                        </div>
+                                    </div>
+                                </li>
+                                                                                                                                                                            <li>
+                                    <div class="count-wrap">
+                                        <div class="title-container">
+                                            <strong class="title">
+                                                <a class="ellipsis" href="/opendata/7355_altri_oneri">
+                                                    Conto annuale: Altri oneri che concorrono a formare il costo del lavoro -...                                                </a>
+                                            </strong>
+                                        </div>                                       
+                                        <p>Aggiornato al: <br></p>
+                                         <div class="viewport-countup  value" >
+                                            04/12/2026                                        </div>
+                                    </div>
+                                </li>
+                                                                                                                                                                            <li>
+                                    <div class="count-wrap">
+                                        <div class="title-container">
+                                            <strong class="title">
+                                                <a class="ellipsis" href="/opendata/7355_voci_accessorie">
+                                                    Conto annuale: Indennità e compensi accessori corrisposti al personale in...                                                </a>
+                                            </strong>
+                                        </div>                                       
+                                        <p>Aggiornato al: <br></p>
+                                         <div class="viewport-countup  value" >
+                                            04/12/2026                                        </div>
+                                    </div>
+                                </li>
+                                                                                                                                                                                                                                                                    </ol>
+                </div>
+                    </div>
+    </div>
+</div>
+
+  </div>
+</div>
+  </div>
+                        </div>
+                                                                      </div>
+            </div>
+        </div>
+    </div> <!-- /#triptych, /#triptych-wrapper -->
+    
+
+    
+    
+<footer class="Footer"  id="page-footer-main">
+    <div id="footer-wrapper" class="footer-wrapper">
+
+    
+    
+          <div id="footer" class="footerLinks clearfix">
+          <div class="container">
+                <div class="region region-footer">
+    <div id="block-menu-menu-menu-pie-di-pagina" class="block block-menu">
+
+    
+  <div class="content">
+    <ul class="menu"><li class="first leaf"><a href="/content/chi-siamo" title="">Chi siamo</a></li>
+<li class="leaf"><a href="/content/note-legali" title="">Note legali</a></li>
+<li class="leaf"><a href="/content/privacy" title="">Privacy</a></li>
+<li class="leaf"><a href="https://form.agid.gov.it/view/6ef86ef0-63de-11f0-ac94-b98de1781a70" title="Dichiarazione di accessibilità">Dichiarazione di accessibilità</a></li>
+<li class="last leaf"><a href="/user" title="">Area riservata</a></li>
+</ul>  </div>
+</div>
+  </div>
+          </div>
+      </div> <!-- /#footer -->
+    
+    </div>
+
+</footer><!-- /.section, /#footer-wrapper -->
+
+</div></div> <!-- /#page, /#page-wrapper -->
+<script type="text/javascript">(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = "//connect.facebook.net/it_IT/all.js#xfbml=1";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));
+
+</script>    <script type="text/javascript" src="https://dati.veneto.it/sites/all/modules/spodata/metadata/js/jquery-1.7.1.min.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/modules/spodata/metadata/js/drupal_core/jquery.form.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/misc/jquery-extend-3.4.0.js?v=1.4.4"></script>
+<script type="text/javascript" src="https://dati.veneto.it/misc/jquery-html-prefilter-3.5.0-backport.js?v=1.4.4"></script>
+<script type="text/javascript" src="https://dati.veneto.it/misc/jquery.once.js?v=1.2"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/modules/spodata/metadata/js/ui/jquery.ui.core.min.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/misc/drupal.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/modules/spodata/metadata/js/drupal_core/file.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/libraries/jquery/jquery-3.3.1.min.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/modules/jqmulti/js/switch.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/default/files/languages/it_KF8L907RJ7_U3xQrkq8RH1pyrUYGaE3laOrommVnCTw.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/modules/google_analytics/googleanalytics.js?s1y7fu"></script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+(function(i,s,o,g,r,a,m){i["GoogleAnalyticsObject"]=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,"script","//www.google-analytics.com/analytics.js","ga");ga("create", "UA-194699608-1", {"cookieDomain":"auto"});ga("set", "anonymizeIp", true);ga("send", "pageview");
+//--><!]]>
+</script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/themes/spod_bootstrap/js/popper.min.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/themes/spod_bootstrap/vendor/bootstrap-italia/js/bootstrap-italia.min.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/themes/spod_veneto/js/jquery.main.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/modules/spodata/metadata/js/metadata.search.widget.js?s1y7fu"></script>
+<script type="text/javascript" src="https://dati.veneto.it/sites/all/themes/statportal/js/page.js?s1y7fu"></script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+jQuery.extend(Drupal.settings, {"basePath":"\/","pathPrefix":"","ajaxPageState":{"theme":"spod_veneto","theme_token":"vG-tfYGcTqNQ5VctTMCaMIXmzvI19YFRuhruQ8JDo6M","js":{"misc\/jquery.js":1,"misc\/jquery.form.js":1,"misc\/jquery-extend-3.4.0.js":1,"misc\/jquery-html-prefilter-3.5.0-backport.js":1,"misc\/jquery.once.js":1,"sites\/all\/modules\/spodata\/metadata\/js\/ui\/jquery.ui.core.min.js":1,"misc\/drupal.js":1,"modules\/file\/file.js":1,"sites\/all\/libraries\/jquery\/jquery-3.3.1.min.js":1,"sites\/all\/modules\/jqmulti\/js\/switch.js":1,"public:\/\/languages\/it_KF8L907RJ7_U3xQrkq8RH1pyrUYGaE3laOrommVnCTw.js":1,"sites\/all\/modules\/google_analytics\/googleanalytics.js":1,"0":1,"sites\/all\/themes\/spod_bootstrap\/js\/popper.min.js":1,"sites\/all\/themes\/spod_bootstrap\/vendor\/bootstrap-italia\/js\/bootstrap-italia.min.js":1,"sites\/all\/themes\/spod_veneto\/js\/jquery.main.js":1,"sites\/all\/modules\/spodata\/metadata\/js\/metadata.search.widget.js":1,"sites\/all\/themes\/statportal\/js\/page.js":1},"css":{"modules\/system\/system.base.css":1,"modules\/system\/system.menus.css":1,"modules\/system\/system.messages.css":1,"modules\/system\/system.theme.css":1,"modules\/comment\/comment.css":1,"modules\/field\/theme\/field.css":1,"sites\/all\/modules\/filebrowser\/css\/filebrowser_style.css":1,"modules\/node\/node.css":1,"modules\/search\/search.css":1,"modules\/user\/user.css":1,"sites\/all\/modules\/views\/css\/views.css":1,"sites\/all\/modules\/ckeditor\/css\/ckeditor.css":1,"sites\/all\/modules\/spodata\/metadata\/style\/spodata_jqtheme\/jquery.ui.all.css":1,"sites\/all\/modules\/spodata\/metadata\/style\/spodata_jqtheme\/jquery.ui.dialog.css":1,"sites\/all\/modules\/spodata\/metadata\/style\/spodata_jqtheme\/jquery-ui-1.8.18.custom.css":1,"sites\/all\/modules\/ctools\/css\/ctools.css":1,"sites\/all\/modules\/fivestar\/css\/fivestar.css":1,"sites\/all\/themes\/spod_bootstrap\/vendor\/bootstrap-4.1.1-dist\/css\/bootstrap.css":1,"sites\/all\/themes\/spod_bootstrap\/vendor\/bootstrap-italia\/css\/bootstrap-italia.min.css":1,"sites\/all\/themes\/spod_bootstrap\/vendor\/bootstrap-italia\/css\/italia-icon-font.css":1,"sites\/all\/themes\/spod_bootstrap\/css\/catalog-search.css":1,"sites\/all\/themes\/spod_bootstrap\/css\/main.css":1,"sites\/all\/themes\/spod_bootstrap\/css\/glyphicons.css":1,"sites\/all\/themes\/spod_bootstrap\/css\/glyphicons-social.css":1,"sites\/all\/themes\/spod_veneto\/css\/custom.css":1}},"currentUser":0,"directDownload":true,"googleanalytics":{"trackOutbound":1,"trackMailto":1,"trackDownload":1,"trackDownloadExtensions":"7z|aac|arc|arj|asf|asx|avi|bin|csv|doc(x|m)?|dot(x|m)?|exe|flv|gif|gz|gzip|hqx|jar|jpe?g|js|mp(2|3|4|e?g)|mov(ie)?|msi|msp|pdf|phps|png|ppt(x|m)?|pot(x|m)?|pps(x|m)?|ppam|sld(x|m)?|thmx|qtm?|ra(m|r)?|sea|sit|tar|tgz|torrent|txt|wav|wma|wmv|wpd|xls(x|m|b)?|xlt(x|m)|xlam|xml|z|zip"}});
+//--><!]]>
+</script>
+
+    <script type="text/javascript">
+    jQuery( window ).scroll(function() { console.log(window.pageYOffset);
+        if (window.pageYOffset >= 29) { jQuery( "body" ).addClass("fixed-header"); }
+        else { jQuery( "body" ).removeClass("fixed-header");
+        };
+    })
+    </script>
+</body>
+</html>

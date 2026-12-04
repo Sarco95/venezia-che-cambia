@@ -1,0 +1,850 @@
+[
+ {
+  "url": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/#top-menu",
+  "text": "Vai al menù della testata"
+ },
+ {
+  "url": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/#main-menu",
+  "text": "Vai al menù principale"
+ },
+ {
+  "url": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/#main-content",
+  "text": "Vai al contenuto principale"
+ },
+ {
+  "url": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/#side-navigation",
+  "text": "Vai al menù laterale"
+ },
+ {
+  "url": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/#page-content",
+  "text": "Vai al contenuto di pagina"
+ },
+ {
+  "url": "https://www.istat.it/en",
+  "text": "English Homepage"
+ },
+ {
+  "url": "https://www.istat.it/",
+  "text": "Home"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/rispondenti/informazioni-sulle-rilevazioni/",
+  "text": "Informazioni sulle rilevazioni"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/",
+  "text": "Attività e servizi per tipo di utenti"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/tutti/",
+  "text": "Per tutti"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/tutti/sportelli-sul-territorio/",
+  "text": "Sportelli sul territorio"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/tutti/european-data-support/",
+  "text": "European data support"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/tutti/biblioteca/",
+  "text": "Biblioteca"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/tutti/archivio-storico/",
+  "text": "Archivio storico"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/",
+  "text": "Giornalisti"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/appuntamenti/",
+  "text": "Appuntamenti"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/embargo/",
+  "text": "Embargo"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/articoli-e-interviste/",
+  "text": "Articoli e interviste"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/istat-in-breve/",
+  "text": "Istat in breve"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/giornalisti/storia/",
+  "text": "Storia"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/rispondenti/",
+  "text": "Rispondenti"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/rispondenti/informazioni-sulle-rilevazioni/",
+  "text": "Informazioni sulle rilevazioni e questionari"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/rispondenti/elenco-soggetti-esterni-trattamento-dati/",
+  "text": "Elenco soggetti esterni trattamento dati"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/rispondenti/sanzioni-amministrative/",
+  "text": "Sanzioni amministrative"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/ricercatori/",
+  "text": "Ricercatori"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/ricercatori/eventi-segnalati-dalle-societa-scientifiche/",
+  "text": "Eventi segnalati dalle società scientifiche"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/ricercatori/laboratorio-adele/",
+  "text": "Laboratorio ADELE"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/ricercatori/promozione-della-ricerca/",
+  "text": "Promozione della ricerca"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/studenti-e-docenti/",
+  "text": "Studenti e docenti"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/studenti-e-docenti/progetto-emos/",
+  "text": "Master EMOS"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/studenti-e-docenti/statistica-e-cittadinanza/",
+  "text": "Statistica e Cittadinanza"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/studenti-e-docenti/formazione-per-docenti/",
+  "text": "Formazione per docenti"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/studenti-e-docenti/progetti-per-le-scuole/",
+  "text": "Progetti per le scuole"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/studenti-e-docenti/pacchetti-didattici/",
+  "text": "Pacchetti didattici"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/studenti-e-docenti/competizioni-e-premi/",
+  "text": "Competizioni e premi"
+ },
+ {
+  "url": "https://www.istat.it/attivita-e-servizi-per-tipo-di-utenti/enti-del-sistan/",
+  "text": "Enti del Sistan"
+ },
+ {
+  "url": "https://www.istat.it/",
+  "text": "English"
+ },
+ {
+  "url": "https://www.istat.it/en",
+  "text": "HomePage"
+ },
+ {
+  "url": "https://www.istat.it/en",
+  "text": "SWITCH TO ENGLISH"
+ },
+ {
+  "url": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/",
+  "text": "RIMANI SU ITALIANO"
+ },
+ {
+  "url": "https://www.istat.it/en",
+  "text": "SWITCH TO ENGLISH"
+ },
+ {
+  "url": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/",
+  "text": "RIMANI SU ITALIANO"
+ },
+ {
+  "url": "https://www.istat.it/",
+  "text": ""
+ },
+ {
+  "url": "https://www.istat.it/?s=",
+  "text": ""
+ },
+ {
+  "url": "https://www.istat.it/ai-search/?q=",
+  "text": ""
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/",
+  "text": "Statistiche per temi"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/popolazione/",
+  "text": "Popolazione"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/popolazione/popolazione-e-famiglie/",
+  "text": "Popolazione e Famiglie"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/popolazione/condizioni-economiche-delle-famiglie/",
+  "text": "Condizioni economiche delle famiglie"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/popolazione/vita-quotidiana-e-opinioni-dei-cittadini/",
+  "text": "Vita quotidiana e opinioni dei cittadini"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/societa-e-istituzioni/",
+  "text": "Società e Istituzioni"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/societa-e-istituzioni/cultura-comunicazione-viaggi/",
+  "text": "Cultura, comunicazione e viaggi"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/societa-e-istituzioni/salute-e-sanita/",
+  "text": "Salute e Sanità"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/societa-e-istituzioni/assistenza-e-previdenza/",
+  "text": "Assistenza e previdenza"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/societa-e-istituzioni/giustizia-e-sicurezza/",
+  "text": "Giustizia e sicurezza"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/societa-e-istituzioni/pubbliche-amministrazioni-e-istituzioni-private/",
+  "text": "Pubbliche amministrazioni e istituzioni private"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/istruzione-e-lavoro/",
+  "text": "Istruzione e Lavoro"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/istruzione-e-lavoro/istruzione-e-formazione/",
+  "text": "Istruzione e Formazione"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/istruzione-e-lavoro/lavoro-e-retribuzioni/",
+  "text": "Lavoro e retribuzioni"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/economia/",
+  "text": "Economia"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/economia/conti-nazionali/",
+  "text": "Conti nazionali"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/economia/imprese/",
+  "text": "Imprese"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/economia/industria-e-costruzioni/",
+  "text": "Industria e costruzioni"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/economia/servizi/",
+  "text": "Servizi"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/economia/agricoltura/",
+  "text": "Agricoltura"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/economia/prezzi/",
+  "text": "Prezzi"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/economia/commercio-estero/",
+  "text": "Commercio estero"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/ambiente-e-territorio/",
+  "text": "Ambiente e Territorio"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/ambiente-e-territorio/ambiente-ed-energia/",
+  "text": "Ambiente ed energia"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/ambiente-e-territorio/territorio-e-cartografia/",
+  "text": "Territorio e cartografia"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/censimenti/",
+  "text": "Censimenti"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/censimenti/agricoltura/",
+  "text": "Agricoltura"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/censimenti/popolazione-e-abitazioni/",
+  "text": "Popolazione e abitazioni"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/censimenti/imprese/",
+  "text": "Imprese"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/censimenti/istituzioni-pubbliche/",
+  "text": "Istituzioni pubbliche"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/censimenti/istituzioni-non-profit/",
+  "text": "Istituzioni non profit"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/censimenti/censimenti-storici/",
+  "text": "Censimenti storici"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/focus/",
+  "text": "Focus"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/focus/violenza-sulle-donne/",
+  "text": "Violenza sulle donne"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/focus/benessere-e-sostenibilita/",
+  "text": "Benessere e sostenibilità"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/focus/dati-alla-mano/",
+  "text": "Dati alla mano"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/focus/statistiche-territoriali-per-le-politiche-di-sviluppo/",
+  "text": "Statistiche territoriali per le politiche di sviluppo"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/focus/congiuntura/",
+  "text": "Congiuntura"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/focus/informazioni-territoriali-e-cartografiche/",
+  "text": "Informazioni territoriali e cartografiche"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/focus/la-poverta-educativa/",
+  "text": "La povertà educativa"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/statistiche-a-z-parole-chiave/",
+  "text": "Statistiche A-Z"
+ },
+ {
+  "url": "https://www.istat.it/dati/",
+  "text": "Dati"
+ },
+ {
+  "url": "https://www.istat.it/dati/banche-dati/",
+  "text": "Banche Dati"
+ },
+ {
+  "url": "https://www.istat.it/dati/microdati/",
+  "text": "Microdati"
+ },
+ {
+  "url": "https://www.istat.it/dati/microdati/ad-uso-pubblico/",
+  "text": "Ad uso pubblico"
+ },
+ {
+  "url": "https://www.istat.it/dati/microdati/standard/",
+  "text": "Standard"
+ },
+ {
+  "url": "https://www.istat.it/dati/microdati/per-la-ricerca-mfr/",
+  "text": "Per la ricerca (MFR)"
+ },
+ {
+  "url": "https://www.istat.it/dati/microdati/per-il-sistan/",
+  "text": "Per il Sistan"
+ },
+ {
+  "url": "https://www.istat.it/dati/microdati/laboratorio-adele/",
+  "text": "Laboratorio ADELE"
+ },
+ {
+  "url": "https://www.istat.it/dati/microdati/file-integrati/",
+  "text": "File integrati"
+ },
+ {
+  "url": "https://www.istat.it/dati/microdati/normativa/",
+  "text": "Normativa"
+ },
+ {
+  "url": "https://www.istat.it/dati/tavole-di-dati/",
+  "text": "Tavole di dati"
+ },
+ {
+  "url": "https://www.istat.it/dati/infografiche-e-grafici/",
+  "text": "Infografiche e grafici"
+ },
+ {
+  "url": "https://www.istat.it/dati/infografiche-e-grafici/infografiche/",
+  "text": "Infografiche"
+ },
+ {
+  "url": "https://www.istat.it/dati/infografiche-e-grafici/grafici-interattivi/",
+  "text": "Grafici interattivi"
+ },
+ {
+  "url": "https://www.istat.it/dati/infografiche-e-grafici/dashboard/",
+  "text": "Dashboard"
+ },
+ {
+  "url": "https://www.istat.it/dati/infografiche-e-grafici/rappresentazioni-cartografiche/",
+  "text": "Rappresentazioni cartografiche"
+ },
+ {
+  "url": "https://www.istat.it/dati/calcolatori/",
+  "text": "Calcolatori"
+ },
+ {
+  "url": "https://www.istat.it/dati/calcolatori/contanomi/",
+  "text": "Conta nomi"
+ },
+ {
+  "url": "https://www.istat.it/dati/calcolatori/rivalutazioni/",
+  "text": "Rivalutazioni"
+ },
+ {
+  "url": "https://www.istat.it/dati/calcolatori/soglia-di-poverta/",
+  "text": "Soglia di povertà"
+ },
+ {
+  "url": "https://www.istat.it/dati/calcolatori/matrimoni-in-italia/",
+  "text": "Matrimoni in Italia"
+ },
+ {
+  "url": "https://www.istat.it/dati/statistiche-smart-da-big-data/",
+  "text": "Statistiche Smart da Big Data"
+ },
+ {
+  "url": "https://www.istat.it/dati/open-data/",
+  "text": "Open Data"
+ },
+ {
+  "url": "https://www.istat.it/dati/open-data/high-value-datasets/",
+  "text": "High value datasets"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/",
+  "text": "Comunicati e Analisi"
+ },
+ {
+  "url": "https://www.istat.it/?s=&filter_category%5B%5D=4078&filter_category%5B%5D=4085&filter_category%5B%5D=4094&filter_category%5B%5D=4101&from=&to=",
+  "text": "Cerca comunicati e analisi"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/comunicati-stampa/",
+  "text": "Comunicati stampa"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/pubblicazioni/",
+  "text": "Pubblicazioni"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/pubblicazioni/rivista-di-statistica-ufficiale/",
+  "text": "Rivista di statistica ufficiale"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/pubblicazioni/istat-working-papers/",
+  "text": "Istat working papers"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/audizioni-e-contributi-al-parlamento/",
+  "text": "Audizioni e contributi al Parlamento"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/statistiche-sperimentali/",
+  "text": "Statistiche sperimentali"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/statistiche-sperimentali/classificazioni-non-standard/",
+  "text": "Classificazioni non standard"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/statistiche-sperimentali/nuovi-indicatori/",
+  "text": "Nuovi indicatori"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/statistiche-sperimentali/analisi-e-quadri-interpretativi/",
+  "text": "Analisi e quadri interpretativi"
+ },
+ {
+  "url": "https://www.istat.it/comunicati-e-analisi/statistiche-sperimentali/sperimentazioni-su-big-data/",
+  "text": "Sperimentazioni su big data"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/",
+  "text": "Classificazioni e Strumenti"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/classificazioni/",
+  "text": "Classificazioni"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/strumenti-per-la-qualita/",
+  "text": "Strumenti per la qualità"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/strumenti-per-la-qualita/linee-guida/",
+  "text": "Linee guida"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/strumenti-per-la-qualita/sistema-informativo-per-la-qualita-siqual/",
+  "text": "Sistema informativo per la qualità (SIQual)"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/strumenti-per-la-qualita/schede-standard-di-qualita/",
+  "text": "Schede standard di qualità"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/strumenti-per-la-qualita/strumenti-per-la-qualita-nel-sistan/",
+  "text": "Strumenti per la qualità nel Sistan"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/metodi-e-software-del-processo-statistico/",
+  "text": "Metodi e software del processo statistico"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/metodi-e-software-del-processo-statistico/fase-di-progettazione/",
+  "text": "Fase di progettazione"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/metodi-e-software-del-processo-statistico/fase-di-raccolta/",
+  "text": "Fase di raccolta"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/metodi-e-software-del-processo-statistico/fase-di-elaborazione/",
+  "text": "Fase di elaborazione"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/metodi-e-software-del-processo-statistico/fase-di-analisi/",
+  "text": "Fase di analisi"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/software-di-analisi-online/",
+  "text": "Software di analisi online"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/ontologie/",
+  "text": "Ontologie"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/web-services-sdmx/",
+  "text": "Web Services SDMX"
+ },
+ {
+  "url": "https://www.istat.it/classificazioni-e-strumenti/schema-il-catalogo-nazionale-della-semantica-dei-dati/",
+  "text": "Schema: il Catalogo nazionale della semantica dei dati"
+ },
+ {
+  "url": "https://www.istat.it/listituto/",
+  "text": "L’Istituto"
+ },
+ {
+  "url": "https://www.istat.it/listituto/organizzazione/",
+  "text": "Organizzazione"
+ },
+ {
+  "url": "https://www.istat.it/listituto/organizzazione/organigramma/",
+  "text": "Organigramma"
+ },
+ {
+  "url": "https://www.istat.it/listituto/organizzazione/normativa/",
+  "text": "Normativa"
+ },
+ {
+  "url": "https://www.istat.it/listituto/organizzazione/comitato-unico-di-garanzia/",
+  "text": "Comitato unico di garanzia"
+ },
+ {
+  "url": "https://www.istat.it/listituto/presidente/",
+  "text": "Presidente"
+ },
+ {
+  "url": "https://www.istat.it/listituto/presidente/articoli-e-interviste/",
+  "text": "Articoli e interviste"
+ },
+ {
+  "url": "https://www.istat.it/listituto/presidente/interventi-e-presentazioni/",
+  "text": "Interventi e presentazioni"
+ },
+ {
+  "url": "https://www.istat.it/listituto/presidente/presidenti-dal-1926/",
+  "text": "Presidenti dal 1926"
+ },
+ {
+  "url": "https://www.istat.it/listituto/uffici-territoriali/",
+  "text": "Uffici Territoriali"
+ },
+ {
+  "url": "https://www.istat.it/listituto/attivita/",
+  "text": "Attività"
+ },
+ {
+  "url": "https://www.istat.it/listituto/attivita/lintelligenza-artificiale-e-listat/",
+  "text": "Intelligenza Artificiale e innovazione statistica"
+ },
+ {
+  "url": "https://www.istat.it/listituto/attivita/rilevazioni-ed-elaborazioni/",
+  "text": "Rilevazioni ed elaborazioni"
+ },
+ {
+  "url": "https://www.istat.it/listituto/attivita/ricerca/",
+  "text": "Ricerca"
+ },
+ {
+  "url": "https://www.istat.it/listituto/attivita/qualita/",
+  "text": "Qualità"
+ },
+ {
+  "url": "https://www.istat.it/listituto/attivita/peer-review-2021-2023/",
+  "text": "Peer review 2021-2023"
+ },
+ {
+  "url": "https://www.istat.it/listituto/attivita/istat-100-contiamo-litalia-contiamo-per-il-futuro/",
+  "text": "Istat 100"
+ },
+ {
+  "url": "https://www.istat.it/listituto/attivita/eventi-e-incontri-scientifici/",
+  "text": "Eventi e incontri scientifici"
+ },
+ {
+  "url": "https://www.istat.it/listituto/relazioni-internazionali/",
+  "text": "Relazioni internazionali"
+ },
+ {
+  "url": "https://www.istat.it/listituto/relazioni-internazionali/listat-nella-ue-e-nel-mondo/",
+  "text": "L’Istat nella UE e nel mondo"
+ },
+ {
+  "url": "https://www.istat.it/listituto/relazioni-internazionali/cooperazione-tecnica/",
+  "text": "Cooperazione tecnica"
+ },
+ {
+  "url": "https://www.istat.it/listituto/sistema-statistico-nazionale/",
+  "text": "Sistema statistico nazionale"
+ },
+ {
+  "url": "https://www.istat.it/wp-content/uploads/2026/03/Nota-Informativa-sezioni-censimento-2023.pdf",
+  "text": "Nota informativa"
+ },
+ {
+  "url": "https://www.istat.it/wp-content/uploads/2025/12/Nota-Metodologica-sezioni-censimento-2023_6marzo2026.pdf",
+  "text": "Nota metodologica"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/istruzione-e-lavoro/istruzione-e-formazione/",
+  "text": "Istruzione e formazione"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/istruzione-e-lavoro/lavoro-e-retribuzioni/",
+  "text": "Lavoro e retribuzioni"
+ },
+ {
+  "url": "https://www.istat.it/statistiche-per-temi/popolazione/popolazione-e-famiglie/",
+  "text": "Popolazione e famiglie"
+ },
+ {
+  "url": "https://www.istat.it/?tag=censimenti",
+  "text": "censimenti"
+ },
+ {
+  "url": "https://www.istat.it/?tag=comuni",
+  "text": "comuni"
+ },
+ {
+  "url": "https://www.istat.it/?tag=province",
+  "text": "province"
+ },
+ {
+  "url": "https://www.istat.it/?tag=regioni",
+  "text": "regioni"
+ },
+ {
+  "url": "https://www.istat.it/?tag=sezione-censimento",
+  "text": "sezione di censimento"
+ },
+ {
+  "url": "https://www.istat.it/?tag=territorio",
+  "text": "territorio"
+ },
+ {
+  "url": "https://www.istat.it/?s=&filter_category[]=4092",
+  "text": "Notizia"
+ },
+ {
+  "url": "https://www.istat.it",
+  "text": "Home"
+ },
+ {
+  "url": "https://www.istat.it/documenti/notizia/",
+  "text": "Notizia"
+ },
+ {
+  "url": "https://www.facebook.com/sharer/sharer.php?u=https://www.istat.it/notizia/dati-per-sezioni-di-censimento",
+  "text": ""
+ },
+ {
+  "url": "https://twitter.com/intent/tweet?text=Home2&url=https://www.istat.it/notizia/dati-per-sezioni-di-censimento",
+  "text": ""
+ },
+ {
+  "url": "https://www.instagram.com/",
+  "text": ""
+ },
+ {
+  "url": "https://www.linkedin.com/sharing/share-offsite/?url=https://www.istat.it/notizia/dati-per-sezioni-di-censimento",
+  "text": ""
+ },
+ {
+  "url": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/",
+  "text": ""
+ },
+ {
+  "url": "https://esploradati.istat.it/databrowser/#/it/censpop/categories/IT1,Z1200CPA,1.0/SUB_MUN_DATA",
+  "text": "dati per sezione di censimento sono disponibili su IstatData"
+ },
+ {
+  "url": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2023.zip",
+  "text": "Sezioni di censimento per regione"
+ },
+ {
+  "url": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Comuni_2023.zip",
+  "text": "Sezioni di censimento e Aree subcomunali per Capoluoghi delle Città Metropolitane"
+ },
+ {
+  "url": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Dati_regionali_2021.zip",
+  "text": "Sezioni di censimento per regione"
+ },
+ {
+  "url": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Comuni_2021.zip",
+  "text": "Sezioni di censimento e Aree subcomunali per Capoluoghi delle Città Metropolitane"
+ },
+ {
+  "url": "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2011.zip",
+  "text": "Dati per sezioni di censimento 2011"
+ },
+ {
+  "url": "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_2001.zip",
+  "text": "Dati per sezioni di censimento 2001"
+ },
+ {
+  "url": "https://www.istat.it/storage/cartografia/variabili-censuarie/dati-cpa_1991.zip",
+  "text": "Dati per sezioni di censimento 1991"
+ },
+ {
+  "url": "https://contact.istat.it/",
+  "text": "contact@centre"
+ },
+ {
+  "url": "https://esploradati.censimentopopolazione.istat.it/databrowser/#/",
+  "text": "Dati relativi al Censimento della popolazione"
+ },
+ {
+  "url": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/#feedback_completo",
+  "text": "Vuoi segnalare qualcosa su questa pagina?"
+ },
+ {
+  "url": "https://contact.istat.it/s/?language=it",
+  "text": "Contact centre"
+ },
+ {
+  "url": "https://www.istat.it/contatti/",
+  "text": "Contatti"
+ },
+ {
+  "url": "https://www.istat.it/iscriviti-a-istatnewsletter/",
+  "text": "Iscriviti a IstatNewsletter"
+ },
+ {
+  "url": "https://www.istat.it/privacy/",
+  "text": "Privacy"
+ },
+ {
+  "url": "https://form.agid.gov.it/view/ff8623c0-771e-11ef-a1e5-b547b2606dbf",
+  "text": "Dichiarazione di accessibilità"
+ },
+ {
+  "url": "https://www.istat.it/amministrazione-trasparente/",
+  "text": "Amministrazione Trasparente"
+ },
+ {
+  "url": "https://www.istat.it/amministrazione-trasparente/altri-contenuti/prevenzione-della-corruzione/whistleblowing/",
+  "text": "Whistleblowing"
+ },
+ {
+  "url": "https://www.istat.it/pubblicita-legale/",
+  "text": "Pubblicità legale"
+ },
+ {
+  "url": "https://www.istat.it/atti-di-notifica/",
+  "text": "Atti di notifica"
+ },
+ {
+  "url": "https://www.istat.it/note-legali/",
+  "text": "Note legali"
+ },
+ {
+  "url": "https://www.sistan.it/",
+  "text": "Sistan"
+ },
+ {
+  "url": "https://ec.europa.eu/eurostat",
+  "text": "Eurostat"
+ },
+ {
+  "url": "https://www.istat.it/altri-servizi/",
+  "text": "Altri servizi"
+ },
+ {
+  "url": "https://x.com/istat_it",
+  "text": ""
+ },
+ {
+  "url": "https://www.instagram.com/istat_it/",
+  "text": ""
+ },
+ {
+  "url": "https://www.linkedin.com/company/istat/",
+  "text": ""
+ },
+ {
+  "url": "https://www.facebook.com/IstatIstitutoNazionalediStatistica",
+  "text": ""
+ },
+ {
+  "url": "https://www.youtube.com/videoistat",
+  "text": ""
+ },
+ {
+  "url": "https://www.whatsapp.com/channel/0029Va9k8Ue8KMqgMIFc0q1M",
+  "text": ""
+ },
+ {
+  "url": "https://www.flickr.com/photos/galleria_istat/",
+  "text": ""
+ },
+ {
+  "url": "https://www.threads.net/@istat_it?hl=it",
+  "text": ""
+ },
+ {
+  "url": "https://www.istat.it/notizia/dati-per-sezioni-di-censimento/",
+  "text": "Back to top"
+ }
+]
