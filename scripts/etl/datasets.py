@@ -44,6 +44,9 @@ DOWNLOADS += [
     ("istat-basi-2021",
      "https://www.istat.it/wp-content/uploads/2025/04/ASC_21.zip",
      "ASC_21.zip", "zip"),
+    ("istat-basi-2011",
+     "https://www.istat.it/storage/cartografia/basi_territoriali/aree-subcomunali-xls-shp/ASC2011_WGS84.zip",
+     "ASC2011_WGS84.zip", "zip"),
 ]
 
 # Carta di copertura del suolo: WFS con filtro sul riquadro del Comune (EPSG:4326, ordine lat/lon

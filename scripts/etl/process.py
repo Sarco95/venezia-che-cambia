@@ -83,6 +83,115 @@ def municipalita(comune):
     return m.sort_values("id")
 
 
+def _asc_venezia(zip_path: Path, livello_shp: str | None = None):
+    """Estrae le aree subcomunali di Venezia da un archivio Istat (struttura verificata a runtime)."""
+    import geopandas as gpd
+
+    shp = livello_shp or membro(zip_path, ".shp", contiene="1")
+    g = gpd.read_file(f"/vsizip/{zip_path}/{shp}", encoding="UTF-8")
+    col_com = next(c for c in g.columns if c.upper() in ("PRO_COM", "PRO_COM_T", "COD_COM"))
+    col_cod = next(c for c in g.columns if c.upper().startswith("COD_ASC") and not c.upper().endswith("_T"))
+    col_nom = next(c for c in g.columns if c.upper().startswith("DEN_ASC") or c.upper().startswith("NOME_ASC"))
+    v = g[g[col_com].astype(str).str.lstrip("0") == ISTAT_COMUNE_VENEZIA.lstrip("0")].copy()
+    v["id"] = "m" + v[col_cod].astype(int).astype(str)
+    v["nome"] = v[col_nom].astype(str).str.strip()
+    return v, {"shp": shp, "campi": list(g.columns), "crs": str(g.crs)}
+
+
+def confini_municipalita(comune, munic) -> dict:
+    """File dei confini delle municipalità richiesti dalla proprietaria (4/12/2026).
+
+    2021 e 2011 da Istat (CC BY 4.0). Controlli: validità, aggregazione per municipalità,
+    sovrapposizioni, lacune rispetto al confine comunale, confronto 2011–2021. Versione web
+    semplificata con topologia condivisa (nessuna sovrapposizione o fessura introdotta).
+    """
+    import hashlib
+    import itertools
+
+    import geopandas as gpd
+    import topojson
+
+    out = STAGING / "data" / "confini"
+    out.mkdir(parents=True, exist_ok=True)
+    meta: dict = {"generato_il": datetime.now(timezone.utc).isoformat(timespec="seconds"), "versioni": {}}
+    versioni = {}
+
+    z21 = RAW / "istat-basi-2021" / "ASC_21.zip"
+    m21, info21 = _asc_venezia(z21, "ASC_Liv_1_2021.shp")
+    versioni["2021"] = (m21, info21, z21)
+    z11 = RAW / "istat-basi-2011" / "ASC2011_WGS84.zip"
+    if z11.exists():
+        try:
+            m11, info11 = _asc_venezia(z11)
+            versioni["2011"] = (m11, info11, z11)
+        except Exception as e:  # noqa: BLE001
+            log("confini_municipalita", "avviso", anno=2011, errore=str(e))
+
+    c_area = comune.to_crs(CRS_AREA)
+    area_c = float(c_area.area.sum())
+    geoms_eq = {}
+    for anno, (g, info, z) in versioni.items():
+        g["geometry"] = g.geometry.make_valid()
+        # aggregazione delle parti multiple della stessa municipalità (isole ed enclave preservate)
+        g = g.dissolve(by="id", aggfunc={"nome": "first"}).reset_index()
+        g["geometry"] = g.geometry.make_valid()
+        if len(g) != 6:
+            raise ValueError(f"{anno}: attese 6 municipalità, trovate {len(g)}")
+        ga = g.to_crs(CRS_AREA)
+        sovrapp = sum(a.intersection(b).area for a, b in itertools.combinations(ga.geometry, 2))
+        unione = ga.union_all()
+        lacune = float(c_area.geometry.iloc[0].difference(unione).area)
+        eccedenze = float(unione.difference(c_area.geometry.iloc[0]).area)
+        ga["area_km2"] = (ga.area / 1e6).round(4)
+        g["area_amministrativa_km2"] = ga["area_km2"].values
+        g["parti"] = [len(x.geoms) if x.geom_type == "MultiPolygon" else 1 for x in g.geometry]
+        geoms_eq[anno] = ga
+        dst = out / f"municipalita_venezia_{anno}.geojson"
+        g.to_crs("EPSG:4326")[["id", "nome", "area_amministrativa_km2", "parti", "geometry"]].to_file(
+            dst, driver="GeoJSON", COORDINATE_PRECISION=7)
+        meta["versioni"][anno] = {
+            "fonte": "Istat, basi territoriali — aree subcomunali (livello 1)",
+            "licenza": "CC BY 4.0", "attribuzione": "Fonte: Istat",
+            "archivio": z.name, "sha256_archivio": hashlib.sha256(z.read_bytes()).hexdigest(),
+            "shapefile": info["shp"], "crs_originale": info["crs"], "campi_originali": info["campi"],
+            "file": dst.name, "precisione": "coordinate originali riproiettate in EPSG:4326, 7 decimali",
+            "municipalita": [{"id": r.id, "nome": r.nome, "area_amministrativa_km2": float(r.area_amministrativa_km2),
+                              "parti": int(r.parti)} for r in g.itertuples()],
+            "controlli": {
+                "geometrie_valide": bool(g.is_valid.all()),
+                "sovrapposizioni_m2": round(sovrapp, 1),
+                "lacune_rispetto_al_comune_2026_m2": round(lacune, 1),
+                "eccedenze_rispetto_al_comune_2026_m2": round(eccedenze, 1),
+                "copertura_del_comune_pct": round((1 - lacune / area_c) * 100, 4),
+            },
+        }
+        log("confini_municipalita", "ok", anno=anno, **meta["versioni"][anno]["controlli"])
+
+    if "2011" in geoms_eq:
+        confronto = {}
+        a, b = geoms_eq["2011"].set_index("id"), geoms_eq["2021"].set_index("id")
+        for tid in b.index:
+            if tid in a.index:
+                diff = a.loc[tid].geometry.symmetric_difference(b.loc[tid].geometry).area
+                confronto[tid] = {"differenza_simmetrica_m2": round(float(diff), 1),
+                                  "pct_dell_area_2021": round(float(diff / b.loc[tid].geometry.area * 100), 4)}
+        meta["confronto_2011_2021"] = confronto
+        log("confini_municipalita", "confronto", **confronto)
+
+    # versione web: semplificazione topologica (bordi condivisi semplificati una sola volta)
+    g21 = gpd.read_file(out / "municipalita_venezia_2021.geojson")
+    web = topojson.Topology(g21, prequantize=False).toposimplify(0.00008).to_gdf()
+    web.crs = "EPSG:4326"
+    web = web.set_geometry(web.geometry.make_valid())
+    ratio = (web.to_crs(CRS_AREA).area.values / g21.to_crs(CRS_AREA).area.values)
+    web.to_file(out / "municipalita_venezia_web.geojson", driver="GeoJSON", COORDINATE_PRECISION=5)
+    meta["web"] = {"file": "municipalita_venezia_web.geojson", "metodo": "toposimplify 0,00008° (~7 m), topologia condivisa",
+                   "scarto_area_max_pct": round(float(abs(ratio - 1).max() * 100), 4),
+                   "uso": "solo visualizzazione; i calcoli usano la versione ad alta precisione"}
+    (out / "municipalita_venezia_metadata.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
+    return meta
+
+
 # ---------------------------------------------------------------- GHSL
 
 GHSL_CLASSI = [  # quota di superficie edificata nella cella da 1 ha
@@ -576,6 +685,16 @@ def territori(comune, munic, r: dict) -> None:
                                 for x in r["ghsl_serie"]]
         if r.get("ccs_serie"):
             voce["ccs"] = {str(a): v.get(tid, {}) for a, v in r["ccs_serie"].items()}
+            # superficie amministrativa ≠ terre emerse: ripartizione secondo l'ultima carta di copertura
+            ultimo = max(r["ccs_serie"])
+            cl = r["ccs_serie"][ultimo].get(tid, {})
+            voce["superfici"] = {
+                "anno": int(ultimo),
+                "fonte": "rv-ccs",
+                "terre_km2": round(sum(cl.get(k, 0) for k in ("1", "2", "3")) / 100, 3),
+                "zone_umide_km2": round(cl.get("4", 0) / 100, 3),
+                "acque_km2": round(cl.get("5", 0) / 100, 3),
+            }
         if tid == "comune" and r.get("ispra"):
             voce["ispra"] = r["ispra"]
         if tid == "comune" and r.get("popolazione"):
@@ -610,6 +729,8 @@ def main(argv: list[str]) -> int:
     munic = None
     if comune is not None:
         munic = passo("municipalita", lambda: municipalita(comune))
+        if munic is not None:
+            risultati["confini_meta"] = passo("confini_municipalita", lambda: confini_municipalita(comune, munic))
         info = passo("ghsl", lambda: ghsl(comune, munic))
         if info:
             risultati["ghsl_serie"] = info["serie"]

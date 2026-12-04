@@ -32,6 +32,8 @@ export interface Territorio {
   ccs?: Record<string, Record<string, number>>;
   ispra?: Ispra;
   popolazione_anagrafe?: PopolazioneAnagrafe;
+  /** ripartizione della superficie amministrativa secondo la carta di copertura del suolo */
+  superfici?: { anno: number; fonte: string; terre_km2: number; zone_umide_km2: number; acque_km2: number };
 }
 
 export type Indicatori = Record<string, Territorio>;

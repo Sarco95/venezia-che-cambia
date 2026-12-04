@@ -76,6 +76,27 @@ const titolo = t.tipo === 'comune' ? 'Comune di Venezia' : t.nome;
         <dd class="num">{formatDecimale(t.area_km2, 1)} km²</dd>
         <dd class="fonte">Istat; calcolo in EPSG:3035</dd>
       </div>
+      {t.superfici && (
+        <div>
+          <dt>Terre emerse nel {t.superfici.anno}</dt>
+          <dd class="num">{formatDecimale(t.superfici.terre_km2, 1)} km²</dd>
+          <dd class="fonte">
+            Più {formatDecimale(t.superfici.zone_umide_km2, 1)} km² di zone umide (barene, velme) e{' '}
+            {formatDecimale(t.superfici.acque_km2, 1)} km² di acque. Carta di copertura del suolo,
+            Regione del Veneto.
+          </dd>
+        </div>
+      )}
+      {t.superfici && t.censimento_2021 && t.superfici.terre_km2 > 0 && (
+        <div>
+          <dt>Residenti per km² di terre emerse (2021)</dt>
+          <dd class="num">{formatIntero(t.censimento_2021.POP21 / t.superfici.terre_km2)}</dd>
+          <dd class="fonte">
+            Sulla superficie amministrativa, laguna compresa, sarebbero{' '}
+            {formatIntero(t.censimento_2021.POP21 / t.area_km2)}.
+          </dd>
+        </div>
+      )}
       {t.censimento_2021 && (
         <div>
           <dt>Residenti al censimento 2021</dt>
