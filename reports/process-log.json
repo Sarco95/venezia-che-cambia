@@ -1,5 +1,5 @@
 {
- "eseguito_il": "2026-12-04T18:56:27.538257+00:00",
+ "eseguito_il": "2026-12-04T19:02:05.253341+00:00",
  "passi": [
   {
    "passo": "confine_comune",
@@ -233,6 +233,16 @@
    "nodata": 255.0
   },
   {
+   "passo": "tile_ghsl_age",
+   "esito": "ok",
+   "mb": 1.07
+  },
+  {
+   "passo": "immagini_home",
+   "esito": "ok",
+   "immagini": 4
+  },
+  {
    "passo": "ccs",
    "esito": "ok",
    "anno": 2007,
@@ -338,80 +348,58 @@
   },
   {
    "passo": "tile_ccs",
-   "esito": "errore",
-   "errore": "[Errno 2] No such file or directory: 'ogr2ogr'",
-   "traccia": "Traceback (most recent call last):\n  File \"/home/runner/work/venezia-che-cambia/venezia-che-cambia/scripts/etl/process.py\", line 381, in passo\n    return f()\n           ^^^\n  File \"/home/runner/work/venezia-che-cambia/venezia-che-cambia/scripts/etl/process.py\", line 253, in tile_ccs\n    subprocess.run([\"ogr2ogr\", \"-f\", \"GeoJSONSeq\", str(geojson), str(src), \"-t_srs\", \"EPSG:4326\",\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'ogr2ogr'\n"
+   "esito": "ok",
+   "istanti": 8
   },
   {
    "passo": "ispra",
    "esito": "ok",
    "nome": "Venezia",
-   "anni_stock": [
-    2025
+   "stock_pubblicato": {
+    "2025": 7181.54
+   },
+   "anni_derivati": [
+    2006,
+    2012,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
    ],
    "flussi": 36,
-   "colonne": [
-    "PRO_COM",
-    "Nome_Comune",
-    "Nome_Provincia",
-    "Nome_Regione",
-    "Incremento netto 2006-2012 [ettari]",
-    "Incremento lordo 2006-2012 [ettari]",
-    "Ripristino 2006-2012 [ettari]",
-    "Incremento netto 2012-2015 [ettari]",
-    "Incremento lordo 2012-2015 [ettari]",
-    "Ripristino 2012-2015 [ettari]",
-    "Incremento netto 2015-2016 [ettari]",
-    "Incremento lordo 2015-2016 [ettari]",
-    "Ripristino 2015-2016 [ettari]",
-    "Incremento netto 2016-2017 [ettari]",
-    "Incremento lordo 2016-2017 [ettari]",
-    "Ripristino 2016-2017 [ettari]",
-    "Incremento netto 2017-2018 [ettari]",
-    "Incremento lordo 2017-2018 [ettari]",
-    "Ripristino 2017-2018 [ettari]",
-    "Incremento netto 2018-2019 [ettari]",
-    "Incremento lordo 2018-2019 [ettari]",
-    "Ripristino 2018-2019 [ettari]",
-    "Incremento netto 2019-2020 [ettari]",
-    "Incremento lordo 2019-2020 [ettari]",
-    "Ripristino 2019-2020 [ettari]",
-    "Incremento netto 2020-2021 [ettari]",
-    "Incremento lordo 2020-2021 [ettari]",
-    "Ripristino 2020-2021 [ettari]",
-    "Incremento netto 2021-2022 [ettari]",
-    "Incremento lordo 2021-2022 [ettari]",
-    "Ripristino 2021-2022 [ettari]",
-    "Incremento netto 2022-2023 [ettari]",
-    "Incremento lordo 2022-2023 [ettari]",
-    "Ripristino 2022-2023 [ettari]",
-    "Incremento netto 2023-2024 [ettari]",
-    "Incremento lordo 2023-2024 [ettari]",
-    "Ripristino 2023-2024 [ettari]",
-    "Incremento netto 2024-2025 [ettari]",
-    "Incremento lordo 2024-2025 [ettari]",
-    "Ripristino 2024-2025 [ettari]",
-    "Suolo consumato 2025 [ettari]",
-    "Suolo consumato 2025 [%]"
-   ]
+   "superficie_riferimento_ha": 41678.0
   },
   {
    "passo": "territori",
-   "esito": "errore",
-   "errore": "cannot convert float NaN to integer",
-   "traccia": "Traceback (most recent call last):\n  File \"/home/runner/work/venezia-che-cambia/venezia-che-cambia/scripts/etl/process.py\", line 381, in passo\n    return f()\n           ^^^\n  File \"/home/runner/work/venezia-che-cambia/venezia-che-cambia/scripts/etl/process.py\", line 462, in <lambda>\n    passo(\"territori\", lambda: territori(comune, munic, risultati))\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/venezia-che-cambia/venezia-che-cambia/scripts/etl/process.py\", line 416, in territori\n    \"edificato_m2\": round(x.get(\"edificato_m2_per_territorio\", {}).get(tid, float(\"nan\"))),\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: cannot convert float NaN to integer\n"
+   "esito": "ok",
+   "territori": [
+    "comune",
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "m6"
+   ]
   },
   {
    "passo": "basemap",
-   "esito": "errore",
-   "errore": "HTTP Error 403: Forbidden",
-   "traccia": "e 464, in main\n    risultati[\"basemap\"] = basemap()\n                           ^^^^^^^^^\n  File \"/home/runner/work/venezia-che-cambia/venezia-che-cambia/scripts/etl/process.py\", line 357, in basemap\n    with urllib.request.urlopen(\"https://build-metadata.protomaps.dev/builds.json\", timeout=60) as r:  # noqa: S310\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 215, in urlopen\n    return opener.open(url, data, timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 521, in open\n    response = meth(req, response)\n               ^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 630, in http_response\n    response = self.parent.error(\n               ^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 559, in error\n    return self._call_chain(*args)\n           ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 492, in _call_chain\n    result = func(*args)\n             ^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py\", line 639, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 403: Forbidden\n"
+   "esito": "ok",
+   "build": "20261203.pmtiles",
+   "schema": "4.15.2",
+   "mb": 23.4
   },
   {
    "passo": "manifest",
    "esito": "ok",
-   "layers": 1,
-   "fonti": 1
+   "layers": 3,
+   "fonti": 8
   }
  ]
 }
