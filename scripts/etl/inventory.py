@@ -56,7 +56,7 @@ def _vector(path: Path, out: list[str], filtro: str | None) -> None:
                 out.append("```")
 
 
-def _raster(path: Path, out: list[str]) -> None:
+def _raster(path, out: list[str]) -> None:
     import rasterio
 
     with rasterio.open(path) as r:
@@ -101,7 +101,7 @@ def main() -> int:
                     nomi = z.namelist()
                 tifs = [n for n in nomi if n.lower().endswith((".tif", ".tiff"))]
                 if tifs:
-                    _raster(Path(f"/vsizip/{path}/{tifs[0]}"), out)
+                    _raster(f"/vsizip/{path}/{tifs[0]}", out)
                 elif any(n.lower().endswith((".shp", ".gpkg")) for n in nomi):
                     filtro = "Venezia" if "ccs_" not in path.name else None
                     _vector(path, out, filtro)

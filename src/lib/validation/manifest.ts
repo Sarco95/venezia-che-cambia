@@ -18,7 +18,7 @@ export const StatoFonte = z.enum([
   'non utilizzabile',
 ]);
 
-const url = z.string().url();
+const url = z.url();
 const dataIso = z.string().regex(/^\d{4}-\d{2}-\d{2}/);
 
 export const Fonte = z.object({

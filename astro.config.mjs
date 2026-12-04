@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap';
 const site = process.env.SITE_URL || undefined;
 
 export default defineConfig({
-  site,
+  ...(site ? { site } : {}),
   output: 'static',
   trailingSlash: 'always',
   integrations: [react(), ...(site ? [sitemap()] : [])],
