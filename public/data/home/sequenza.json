@@ -1,0 +1,22 @@
+[
+ {
+  "anno": 1975,
+  "natura": "osservazione",
+  "file": "home/edificato_1975.png"
+ },
+ {
+  "anno": 1990,
+  "natura": "osservazione",
+  "file": "home/edificato_1990.png"
+ },
+ {
+  "anno": 2000,
+  "natura": "osservazione",
+  "file": "home/edificato_2000.png"
+ },
+ {
+  "anno": 2020,
+  "natura": "interpolazione",
+  "file": "home/edificato_2020.png"
+ }
+]

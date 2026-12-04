@@ -1,0 +1,1259 @@
+{
+ "comune": {
+  "nome": "Comune di Venezia",
+  "tipo": "comune",
+  "area_km2": 418.025,
+  "ghsl": [
+   {
+    "anno": 1975,
+    "natura": "osservazione",
+    "edificato_m2": 19966462,
+    "popolazione_stimata": 303129
+   },
+   {
+    "anno": 1980,
+    "natura": "interpolazione",
+    "edificato_m2": 20238417,
+    "popolazione_stimata": 307717
+   },
+   {
+    "anno": 1985,
+    "natura": "interpolazione",
+    "edificato_m2": 20513076,
+    "popolazione_stimata": 304847
+   },
+   {
+    "anno": 1990,
+    "natura": "osservazione",
+    "edificato_m2": 20792846,
+    "popolazione_stimata": 298707
+   },
+   {
+    "anno": 1995,
+    "natura": "interpolazione",
+    "edificato_m2": 21647901,
+    "popolazione_stimata": 291747
+   },
+   {
+    "anno": 2000,
+    "natura": "osservazione",
+    "edificato_m2": 22550298,
+    "popolazione_stimata": 281734
+   },
+   {
+    "anno": 2005,
+    "natura": "interpolazione",
+    "edificato_m2": 23121444,
+    "popolazione_stimata": 272946
+   },
+   {
+    "anno": 2010,
+    "natura": "interpolazione",
+    "edificato_m2": 23708038,
+    "popolazione_stimata": 265554
+   },
+   {
+    "anno": 2015,
+    "natura": "interpolazione",
+    "edificato_m2": 24277328,
+    "popolazione_stimata": 261519
+   },
+   {
+    "anno": 2020,
+    "natura": "interpolazione",
+    "edificato_m2": 24703643,
+    "popolazione_stimata": 262433
+   },
+   {
+    "anno": 2025,
+    "natura": "proiezione",
+    "edificato_m2": 24863623,
+    "popolazione_stimata": 261438
+   },
+   {
+    "anno": 2030,
+    "natura": "proiezione",
+    "edificato_m2": 24970950,
+    "popolazione_stimata": 262145
+   }
+  ],
+  "ccs": {
+   "2007": {
+    "1": 8055.65,
+    "2": 6604.66,
+    "3": 523.62,
+    "4": 5081.24,
+    "5": 21289.78
+   },
+   "2012": {
+    "1": 8236.31,
+    "2": 6528.45,
+    "3": 590.22,
+    "4": 5171.4,
+    "5": 21276.15
+   },
+   "2015": {
+    "1": 8286.15,
+    "2": 6479.98,
+    "3": 590.09,
+    "4": 5169.13,
+    "5": 21277.17
+   },
+   "2018": {
+    "1": 8295.61,
+    "2": 6431.64,
+    "3": 513.67,
+    "4": 5169.13,
+    "5": 21142.87
+   },
+   "2020": {
+    "1": 8316.53,
+    "2": 6410.71,
+    "3": 513.67,
+    "4": 5169.13,
+    "5": 21142.87
+   },
+   "2021": {
+    "1": 8584.69,
+    "2": 5810.04,
+    "3": 790.05,
+    "4": 5368.99,
+    "5": 21248.74
+   },
+   "2022": {
+    "1": 8612.3,
+    "2": 5782.55,
+    "3": 789.47,
+    "4": 5368.99,
+    "5": 21249.2
+   },
+   "2023": {
+    "1": 8636.65,
+    "2": 5758.43,
+    "3": 789.47,
+    "4": 5368.99,
+    "5": 21248.98
+   }
+  },
+  "ispra": {
+   "stock_ettari": {
+    "2006": 6662.3,
+    "2012": 6848.2,
+    "2015": 6915.83,
+    "2016": 6930.62,
+    "2017": 6972.8,
+    "2018": 6978.63,
+    "2019": 7009.38,
+    "2020": 7006.73,
+    "2021": 7027.99,
+    "2022": 7063.55,
+    "2023": 7083.95,
+    "2024": 7148.16,
+    "2025": 7181.54
+   },
+   "stock_percentuale": {
+    "2006": 15.99,
+    "2012": 16.43,
+    "2015": 16.59,
+    "2016": 16.63,
+    "2017": 16.73,
+    "2018": 16.74,
+    "2019": 16.82,
+    "2020": 16.81,
+    "2021": 16.86,
+    "2022": 16.95,
+    "2023": 17.0,
+    "2024": 17.15,
+    "2025": 17.23
+   },
+   "anni_pubblicati": [
+    2025
+   ],
+   "anni_derivati": [
+    2006,
+    2012,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "superficie_riferimento_ha": 41678.02,
+   "flussi": [
+    {
+     "voce": "Incremento netto",
+     "da": 2006,
+     "a": 2012,
+     "ettari": 185.9
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2006,
+     "a": 2012,
+     "ettari": 203.27
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2006,
+     "a": 2012,
+     "ettari": 17.37
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2012,
+     "a": 2015,
+     "ettari": 67.63
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2012,
+     "a": 2015,
+     "ettari": 70.91
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2012,
+     "a": 2015,
+     "ettari": 3.28
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2015,
+     "a": 2016,
+     "ettari": 14.79
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2015,
+     "a": 2016,
+     "ettari": 18.4
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2015,
+     "a": 2016,
+     "ettari": 3.61
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2016,
+     "a": 2017,
+     "ettari": 42.18
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2016,
+     "a": 2017,
+     "ettari": 43.8
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2016,
+     "a": 2017,
+     "ettari": 1.62
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2017,
+     "a": 2018,
+     "ettari": 5.83
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2017,
+     "a": 2018,
+     "ettari": 27.11
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2017,
+     "a": 2018,
+     "ettari": 21.28
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2018,
+     "a": 2019,
+     "ettari": 30.75
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2018,
+     "a": 2019,
+     "ettari": 49.45
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2018,
+     "a": 2019,
+     "ettari": 18.7
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2019,
+     "a": 2020,
+     "ettari": -2.65
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2019,
+     "a": 2020,
+     "ettari": 19.5
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2019,
+     "a": 2020,
+     "ettari": 22.15
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2020,
+     "a": 2021,
+     "ettari": 21.26
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2020,
+     "a": 2021,
+     "ettari": 24.56
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2020,
+     "a": 2021,
+     "ettari": 3.3
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2021,
+     "a": 2022,
+     "ettari": 35.56
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2021,
+     "a": 2022,
+     "ettari": 40.17
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2021,
+     "a": 2022,
+     "ettari": 4.61
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2022,
+     "a": 2023,
+     "ettari": 20.4
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2022,
+     "a": 2023,
+     "ettari": 23.28
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2022,
+     "a": 2023,
+     "ettari": 2.88
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2023,
+     "a": 2024,
+     "ettari": 64.21
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2023,
+     "a": 2024,
+     "ettari": 65.18
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2023,
+     "a": 2024,
+     "ettari": 0.97
+    },
+    {
+     "voce": "Incremento netto",
+     "da": 2024,
+     "a": 2025,
+     "ettari": 33.38
+    },
+    {
+     "voce": "Incremento lordo",
+     "da": 2024,
+     "a": 2025,
+     "ettari": 33.38
+    },
+    {
+     "voce": "Ripristino",
+     "da": 2024,
+     "a": 2025,
+     "ettari": 0.0
+    }
+   ]
+  }
+ },
+ "m1": {
+  "nome": "Venezia-Murano-Burano (Venezia Insulare)",
+  "tipo": "municipalita",
+  "area_km2": 211.134,
+  "censimento_2021": {
+   "POP21": 57072,
+   "FAM21": 30767,
+   "ABI21": 46911,
+   "EDI21": 10154
+  },
+  "ghsl": [
+   {
+    "anno": 1975,
+    "natura": "osservazione",
+    "edificato_m2": 3413659,
+    "popolazione_stimata": 76206
+   },
+   {
+    "anno": 1980,
+    "natura": "interpolazione",
+    "edificato_m2": 3490186,
+    "popolazione_stimata": 77361
+   },
+   {
+    "anno": 1985,
+    "natura": "interpolazione",
+    "edificato_m2": 3568087,
+    "popolazione_stimata": 76640
+   },
+   {
+    "anno": 1990,
+    "natura": "osservazione",
+    "edificato_m2": 3647693,
+    "popolazione_stimata": 75097
+   },
+   {
+    "anno": 1995,
+    "natura": "interpolazione",
+    "edificato_m2": 3726252,
+    "popolazione_stimata": 73348
+   },
+   {
+    "anno": 2000,
+    "natura": "osservazione",
+    "edificato_m2": 3810533,
+    "popolazione_stimata": 70831
+   },
+   {
+    "anno": 2005,
+    "natura": "interpolazione",
+    "edificato_m2": 3858385,
+    "popolazione_stimata": 68617
+   },
+   {
+    "anno": 2010,
+    "natura": "interpolazione",
+    "edificato_m2": 3906639,
+    "popolazione_stimata": 66754
+   },
+   {
+    "anno": 2015,
+    "natura": "interpolazione",
+    "edificato_m2": 3953288,
+    "popolazione_stimata": 65735
+   },
+   {
+    "anno": 2020,
+    "natura": "interpolazione",
+    "edificato_m2": 3987485,
+    "popolazione_stimata": 65964
+   },
+   {
+    "anno": 2025,
+    "natura": "proiezione",
+    "edificato_m2": 4000871,
+    "popolazione_stimata": 65712
+   },
+   {
+    "anno": 2030,
+    "natura": "proiezione",
+    "edificato_m2": 4011892,
+    "popolazione_stimata": 65890
+   }
+  ],
+  "ccs": {
+   "2007": {
+    "1": 1066.49,
+    "2": 516.85,
+    "3": 119.68,
+    "4": 5023.72,
+    "5": 14386.62
+   },
+   "2012": {
+    "1": 1112.62,
+    "2": 513.62,
+    "3": 119.68,
+    "4": 5112.03,
+    "5": 14255.42
+   },
+   "2015": {
+    "1": 1112.62,
+    "2": 513.62,
+    "3": 119.68,
+    "4": 5112.03,
+    "5": 14255.42
+   },
+   "2018": {
+    "1": 1112.62,
+    "2": 513.61,
+    "3": 119.68,
+    "4": 5112.03,
+    "5": 14255.43
+   },
+   "2020": {
+    "1": 1112.62,
+    "2": 513.61,
+    "3": 119.68,
+    "4": 5112.03,
+    "5": 14255.43
+   },
+   "2021": {
+    "1": 1025.59,
+    "2": 456.28,
+    "3": 98.9,
+    "4": 5279.82,
+    "5": 14252.78
+   },
+   "2022": {
+    "1": 1025.65,
+    "2": 456.28,
+    "3": 98.9,
+    "4": 5279.82,
+    "5": 14252.72
+   },
+   "2023": {
+    "1": 1026.9,
+    "2": 455.26,
+    "3": 98.9,
+    "4": 5279.82,
+    "5": 14252.49
+   }
+  }
+ },
+ "m2": {
+  "nome": "Lido - Pellestrina (Venezia Litorale)",
+  "tipo": "municipalita",
+  "area_km2": 75.654,
+  "censimento_2021": {
+   "POP21": 19350,
+   "FAM21": 9539,
+   "ABI21": 12563,
+   "EDI21": 3170
+  },
+  "ghsl": [
+   {
+    "anno": 1975,
+    "natura": "osservazione",
+    "edificato_m2": 1249548,
+    "popolazione_stimata": 24237
+   },
+   {
+    "anno": 1980,
+    "natura": "interpolazione",
+    "edificato_m2": 1303908,
+    "popolazione_stimata": 24603
+   },
+   {
+    "anno": 1985,
+    "natura": "interpolazione",
+    "edificato_m2": 1358901,
+    "popolazione_stimata": 24373
+   },
+   {
+    "anno": 1990,
+    "natura": "osservazione",
+    "edificato_m2": 1414625,
+    "popolazione_stimata": 23881
+   },
+   {
+    "anno": 1995,
+    "natura": "interpolazione",
+    "edificato_m2": 1484501,
+    "popolazione_stimata": 23311
+   },
+   {
+    "anno": 2000,
+    "natura": "osservazione",
+    "edificato_m2": 1558667,
+    "popolazione_stimata": 22498
+   },
+   {
+    "anno": 2005,
+    "natura": "interpolazione",
+    "edificato_m2": 1612292,
+    "popolazione_stimata": 21793
+   },
+   {
+    "anno": 2010,
+    "natura": "interpolazione",
+    "edificato_m2": 1667462,
+    "popolazione_stimata": 21200
+   },
+   {
+    "anno": 2015,
+    "natura": "interpolazione",
+    "edificato_m2": 1717790,
+    "popolazione_stimata": 20874
+   },
+   {
+    "anno": 2020,
+    "natura": "interpolazione",
+    "edificato_m2": 1750286,
+    "popolazione_stimata": 20943
+   },
+   {
+    "anno": 2025,
+    "natura": "proiezione",
+    "edificato_m2": 1758928,
+    "popolazione_stimata": 20864
+   },
+   {
+    "anno": 2030,
+    "natura": "proiezione",
+    "edificato_m2": 1764680,
+    "popolazione_stimata": 20920
+   }
+  ],
+  "ccs": {
+   "2007": {
+    "1": 678.55,
+    "2": 84.92,
+    "3": 235.59,
+    "4": 13.82,
+    "5": 6304.92
+   },
+   "2012": {
+    "1": 737.19,
+    "2": 82.7,
+    "3": 304.4,
+    "4": 13.82,
+    "5": 6427.26
+   },
+   "2015": {
+    "1": 737.19,
+    "2": 82.7,
+    "3": 304.4,
+    "4": 13.82,
+    "5": 6427.26
+   },
+   "2018": {
+    "1": 702.25,
+    "2": 82.7,
+    "3": 230.72,
+    "4": 13.82,
+    "5": 6288.31
+   },
+   "2020": {
+    "1": 702.25,
+    "2": 82.7,
+    "3": 230.72,
+    "4": 13.82,
+    "5": 6288.31
+   },
+   "2021": {
+    "1": 727.66,
+    "2": 68.0,
+    "3": 324.53,
+    "4": 37.22,
+    "5": 6407.95
+   },
+   "2022": {
+    "1": 727.66,
+    "2": 68.0,
+    "3": 324.53,
+    "4": 37.22,
+    "5": 6407.95
+   },
+   "2023": {
+    "1": 727.66,
+    "2": 68.0,
+    "3": 324.53,
+    "4": 37.22,
+    "5": 6407.95
+   }
+  }
+ },
+ "m3": {
+  "nome": "Favaro Veneto",
+  "tipo": "municipalita",
+  "area_km2": 45.1,
+  "censimento_2021": {
+   "POP21": 22867,
+   "FAM21": 10671,
+   "ABI21": 11224,
+   "EDI21": 3637
+  },
+  "ghsl": [
+   {
+    "anno": 1975,
+    "natura": "osservazione",
+    "edificato_m2": 1628802,
+    "popolazione_stimata": 26962
+   },
+   {
+    "anno": 1980,
+    "natura": "interpolazione",
+    "edificato_m2": 1669319,
+    "popolazione_stimata": 27370
+   },
+   {
+    "anno": 1985,
+    "natura": "interpolazione",
+    "edificato_m2": 1709945,
+    "popolazione_stimata": 27115
+   },
+   {
+    "anno": 1990,
+    "natura": "osservazione",
+    "edificato_m2": 1752444,
+    "popolazione_stimata": 26569
+   },
+   {
+    "anno": 1995,
+    "natura": "interpolazione",
+    "edificato_m2": 1928989,
+    "popolazione_stimata": 25954
+   },
+   {
+    "anno": 2000,
+    "natura": "osservazione",
+    "edificato_m2": 2117226,
+    "popolazione_stimata": 25068
+   },
+   {
+    "anno": 2005,
+    "natura": "interpolazione",
+    "edificato_m2": 2219149,
+    "popolazione_stimata": 24288
+   },
+   {
+    "anno": 2010,
+    "natura": "interpolazione",
+    "edificato_m2": 2324387,
+    "popolazione_stimata": 23633
+   },
+   {
+    "anno": 2015,
+    "natura": "interpolazione",
+    "edificato_m2": 2433578,
+    "popolazione_stimata": 23276
+   },
+   {
+    "anno": 2020,
+    "natura": "interpolazione",
+    "edificato_m2": 2555750,
+    "popolazione_stimata": 23358
+   },
+   {
+    "anno": 2025,
+    "natura": "proiezione",
+    "edificato_m2": 2589178,
+    "popolazione_stimata": 23270
+   },
+   {
+    "anno": 2030,
+    "natura": "proiezione",
+    "edificato_m2": 2630628,
+    "popolazione_stimata": 23335
+   }
+  ],
+  "ccs": {
+   "2007": {
+    "1": 1152.38,
+    "2": 3196.25,
+    "3": 24.85,
+    "4": 27.53,
+    "5": 109.0
+   },
+   "2012": {
+    "1": 1170.26,
+    "2": 3177.94,
+    "3": 23.44,
+    "4": 29.37,
+    "5": 108.98
+   },
+   "2015": {
+    "1": 1196.78,
+    "2": 3152.69,
+    "3": 23.41,
+    "4": 27.11,
+    "5": 110.02
+   },
+   "2018": {
+    "1": 1216.14,
+    "2": 3133.64,
+    "3": 23.09,
+    "4": 27.11,
+    "5": 110.01
+   },
+   "2020": {
+    "1": 1221.29,
+    "2": 3128.49,
+    "3": 23.09,
+    "4": 27.11,
+    "5": 110.01
+   },
+   "2021": {
+    "1": 1322.43,
+    "2": 2826.42,
+    "3": 207.73,
+    "4": 41.5,
+    "5": 111.92
+   },
+   "2022": {
+    "1": 1328.6,
+    "2": 2820.83,
+    "3": 207.16,
+    "4": 41.5,
+    "5": 111.92
+   },
+   "2023": {
+    "1": 1333.37,
+    "2": 2816.05,
+    "3": 207.16,
+    "4": 41.5,
+    "5": 111.92
+   }
+  }
+ },
+ "m4": {
+  "nome": "Mestre - Carpenedo (Mestre Centro)",
+  "tipo": "municipalita",
+  "area_km2": 24.03,
+  "censimento_2021": {
+   "POP21": 86024,
+   "FAM21": 43563,
+   "ABI21": 45165,
+   "EDI21": 7777
+  },
+  "ghsl": [
+   {
+    "anno": 1975,
+    "natura": "osservazione",
+    "edificato_m2": 4092307,
+    "popolazione_stimata": 99710
+   },
+   {
+    "anno": 1980,
+    "natura": "interpolazione",
+    "edificato_m2": 4123324,
+    "popolazione_stimata": 101221
+   },
+   {
+    "anno": 1985,
+    "natura": "interpolazione",
+    "edificato_m2": 4154475,
+    "popolazione_stimata": 100278
+   },
+   {
+    "anno": 1990,
+    "natura": "osservazione",
+    "edificato_m2": 4185782,
+    "popolazione_stimata": 98259
+   },
+   {
+    "anno": 1995,
+    "natura": "interpolazione",
+    "edificato_m2": 4352891,
+    "popolazione_stimata": 95968
+   },
+   {
+    "anno": 2000,
+    "natura": "osservazione",
+    "edificato_m2": 4532323,
+    "popolazione_stimata": 92671
+   },
+   {
+    "anno": 2005,
+    "natura": "interpolazione",
+    "edificato_m2": 4655268,
+    "popolazione_stimata": 89773
+   },
+   {
+    "anno": 2010,
+    "natura": "interpolazione",
+    "edificato_m2": 4782564,
+    "popolazione_stimata": 87333
+   },
+   {
+    "anno": 2015,
+    "natura": "interpolazione",
+    "edificato_m2": 4901201,
+    "popolazione_stimata": 85998
+   },
+   {
+    "anno": 2020,
+    "natura": "interpolazione",
+    "edificato_m2": 4958126,
+    "popolazione_stimata": 86298
+   },
+   {
+    "anno": 2025,
+    "natura": "proiezione",
+    "edificato_m2": 4977108,
+    "popolazione_stimata": 85971
+   },
+   {
+    "anno": 2030,
+    "natura": "proiezione",
+    "edificato_m2": 4987709,
+    "popolazione_stimata": 86201
+   }
+  ],
+  "ccs": {
+   "2007": {
+    "1": 1627.42,
+    "2": 660.35,
+    "3": 55.88,
+    "4": 1.81,
+    "5": 57.51
+   },
+   "2012": {
+    "1": 1645.57,
+    "2": 642.14,
+    "3": 56.51,
+    "4": 1.81,
+    "5": 56.95
+   },
+   "2015": {
+    "1": 1653.61,
+    "2": 634.1,
+    "3": 56.51,
+    "4": 1.81,
+    "5": 56.95
+   },
+   "2018": {
+    "1": 1663.01,
+    "2": 624.8,
+    "3": 56.51,
+    "4": 1.81,
+    "5": 56.84
+   },
+   "2020": {
+    "1": 1670.59,
+    "2": 617.22,
+    "3": 56.51,
+    "4": 1.81,
+    "5": 56.84
+   },
+   "2021": {
+    "1": 1739.47,
+    "2": 539.04,
+    "3": 70.06,
+    "5": 54.41
+   },
+   "2022": {
+    "1": 1742.55,
+    "2": 535.44,
+    "3": 70.06,
+    "5": 54.93
+   },
+   "2023": {
+    "1": 1743.99,
+    "2": 534.0,
+    "3": 70.06,
+    "5": 54.93
+   }
+  }
+ },
+ "m5": {
+  "nome": "Chirignago-Zelarino (Mestre Ovest)",
+  "tipo": "municipalita",
+  "area_km2": 26.153,
+  "censimento_2021": {
+   "POP21": 38964,
+   "FAM21": 18157,
+   "ABI21": 18621,
+   "EDI21": 6567
+  },
+  "ghsl": [
+   {
+    "anno": 1975,
+    "natura": "osservazione",
+    "edificato_m2": 1975018,
+    "popolazione_stimata": 43800
+   },
+   {
+    "anno": 1980,
+    "natura": "interpolazione",
+    "edificato_m2": 2008914,
+    "popolazione_stimata": 44462
+   },
+   {
+    "anno": 1985,
+    "natura": "interpolazione",
+    "edificato_m2": 2043215,
+    "popolazione_stimata": 44046
+   },
+   {
+    "anno": 1990,
+    "natura": "osservazione",
+    "edificato_m2": 2077909,
+    "popolazione_stimata": 43159
+   },
+   {
+    "anno": 1995,
+    "natura": "interpolazione",
+    "edificato_m2": 2241201,
+    "popolazione_stimata": 42155
+   },
+   {
+    "anno": 2000,
+    "natura": "osservazione",
+    "edificato_m2": 2414169,
+    "popolazione_stimata": 40707
+   },
+   {
+    "anno": 2005,
+    "natura": "interpolazione",
+    "edificato_m2": 2556378,
+    "popolazione_stimata": 39442
+   },
+   {
+    "anno": 2010,
+    "natura": "interpolazione",
+    "edificato_m2": 2702887,
+    "popolazione_stimata": 38377
+   },
+   {
+    "anno": 2015,
+    "natura": "interpolazione",
+    "edificato_m2": 2846562,
+    "popolazione_stimata": 37802
+   },
+   {
+    "anno": 2020,
+    "natura": "interpolazione",
+    "edificato_m2": 2943848,
+    "popolazione_stimata": 37936
+   },
+   {
+    "anno": 2025,
+    "natura": "proiezione",
+    "edificato_m2": 3010851,
+    "popolazione_stimata": 37794
+   },
+   {
+    "anno": 2030,
+    "natura": "proiezione",
+    "edificato_m2": 3040782,
+    "popolazione_stimata": 37897
+   }
+  ],
+  "ccs": {
+   "2007": {
+    "1": 1053.09,
+    "2": 1518.11,
+    "3": 21.28,
+    "4": 0.01,
+    "5": 22.8
+   },
+   "2012": {
+    "1": 1076.97,
+    "2": 1493.75,
+    "3": 21.17,
+    "4": 0.01,
+    "5": 23.4
+   },
+   "2015": {
+    "1": 1080.12,
+    "2": 1490.59,
+    "3": 21.17,
+    "4": 0.01,
+    "5": 23.4
+   },
+   "2018": {
+    "1": 1081.59,
+    "2": 1487.1,
+    "3": 21.17,
+    "4": 0.01,
+    "5": 23.4
+   },
+   "2020": {
+    "1": 1084.81,
+    "2": 1483.88,
+    "3": 21.17,
+    "4": 0.01,
+    "5": 23.4
+   },
+   "2021": {
+    "1": 1194.99,
+    "2": 1380.43,
+    "3": 25.31,
+    "5": 14.57
+   },
+   "2022": {
+    "1": 1196.24,
+    "2": 1379.18,
+    "3": 25.31,
+    "5": 14.57
+   },
+   "2023": {
+    "1": 1203.36,
+    "2": 1372.06,
+    "3": 25.31,
+    "5": 14.57
+   }
+  }
+ },
+ "m6": {
+  "nome": "Marghera",
+  "tipo": "municipalita",
+  "area_km2": 35.955,
+  "censimento_2021": {
+   "POP21": 27667,
+   "FAM21": 13230,
+   "ABI21": 13835,
+   "EDI21": 3181
+  },
+  "ghsl": [
+   {
+    "anno": 1975,
+    "natura": "osservazione",
+    "edificato_m2": 7607128,
+    "popolazione_stimata": 32214
+   },
+   {
+    "anno": 1980,
+    "natura": "interpolazione",
+    "edificato_m2": 7642767,
+    "popolazione_stimata": 32701
+   },
+   {
+    "anno": 1985,
+    "natura": "interpolazione",
+    "edificato_m2": 7678453,
+    "popolazione_stimata": 32395
+   },
+   {
+    "anno": 1990,
+    "natura": "osservazione",
+    "edificato_m2": 7714392,
+    "popolazione_stimata": 31743
+   },
+   {
+    "anno": 1995,
+    "natura": "interpolazione",
+    "edificato_m2": 7914067,
+    "popolazione_stimata": 31011
+   },
+   {
+    "anno": 2000,
+    "natura": "osservazione",
+    "edificato_m2": 8117379,
+    "popolazione_stimata": 29959
+   },
+   {
+    "anno": 2005,
+    "natura": "interpolazione",
+    "edificato_m2": 8219972,
+    "popolazione_stimata": 29034
+   },
+   {
+    "anno": 2010,
+    "natura": "interpolazione",
+    "edificato_m2": 8324099,
+    "popolazione_stimata": 28257
+   },
+   {
+    "anno": 2015,
+    "natura": "interpolazione",
+    "edificato_m2": 8424910,
+    "popolazione_stimata": 27834
+   },
+   {
+    "anno": 2020,
+    "natura": "interpolazione",
+    "edificato_m2": 8508148,
+    "popolazione_stimata": 27934
+   },
+   {
+    "anno": 2025,
+    "natura": "proiezione",
+    "edificato_m2": 8526686,
+    "popolazione_stimata": 27828
+   },
+   {
+    "anno": 2030,
+    "natura": "proiezione",
+    "edificato_m2": 8535260,
+    "popolazione_stimata": 27903
+   }
+  ],
+  "ccs": {
+   "2007": {
+    "1": 2477.72,
+    "2": 628.18,
+    "3": 66.33,
+    "4": 14.34,
+    "5": 408.91
+   },
+   "2012": {
+    "1": 2493.7,
+    "2": 618.3,
+    "3": 65.02,
+    "4": 14.34,
+    "5": 404.13
+   },
+   "2015": {
+    "1": 2505.83,
+    "2": 606.28,
+    "3": 64.93,
+    "4": 14.34,
+    "5": 404.11
+   },
+   "2018": {
+    "1": 2520.0,
+    "2": 589.78,
+    "3": 62.5,
+    "4": 14.34,
+    "5": 408.87
+   },
+   "2020": {
+    "1": 2524.98,
+    "2": 584.8,
+    "3": 62.5,
+    "4": 14.34,
+    "5": 408.87
+   },
+   "2021": {
+    "1": 2574.55,
+    "2": 539.87,
+    "3": 63.52,
+    "4": 10.46,
+    "5": 407.1
+   },
+   "2022": {
+    "1": 2591.6,
+    "2": 522.82,
+    "3": 63.52,
+    "4": 10.46,
+    "5": 407.1
+   },
+   "2023": {
+    "1": 2601.37,
+    "2": 513.05,
+    "3": 63.52,
+    "4": 10.46,
+    "5": 407.1
+   }
+  }
+ }
+}

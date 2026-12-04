@@ -1,0 +1,451 @@
+{
+ "schema": 1,
+ "generato_il": "2026-12-04T19:06:47+00:00",
+ "build_id": "47404120507",
+ "fonti": [
+  {
+   "id": "ghsl-built-s",
+   "nome": "GHS-BUILT-S R2023A — superficie edificata, 100 m, epoche 1975–2030",
+   "ente": "Commissione europea, Joint Research Centre",
+   "url_pagina": "https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php",
+   "licenza": "CC BY 4.0",
+   "attribuzione": "Pesaresi, M.; Politis, P. (2023): GHS-BUILT-S R2023A. European Commission, Joint Research Centre. doi:10.2905/9F06F36F-4B11-47EC-ABB0-4F8B7B1D72EA",
+   "redistribuibile": true,
+   "url_download": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/",
+   "url_licenza": "https://creativecommons.org/licenses/by/4.0/",
+   "versione": "R2023A V1-0",
+   "periodo": "1975–2030 (osservate 1975, 1990, 2000; interpolate le altre fino al 2020; 2025 e 2030 proiezioni)",
+   "note": "Una cella non è un edificio. Nessun anno di costruzione deducibile per il singolo edificio.",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
+   "id": "ghsl-pop",
+   "nome": "GHS-POP R2023A — popolazione residente stimata, 100 m",
+   "ente": "Commissione europea, Joint Research Centre",
+   "url_pagina": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+   "licenza": "CC BY 4.0",
+   "attribuzione": "Schiavina, M.; Freire, S.; Carioli, A.; MacManus, K. (2023): GHS-POP R2023A. European Commission, Joint Research Centre. doi:10.2905/2FF68A52-5B5B-4A22-8F40-C41DA8332CFE",
+   "redistribuibile": true,
+   "url_download": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/",
+   "url_licenza": "https://creativecommons.org/licenses/by/4.0/",
+   "versione": "R2023A V1-0",
+   "periodo": "1975–2030 (modello di disaggregazione; 2025 e 2030 proiezioni)",
+   "note": "È una stima modellistica: per Venezia si usano come riferimento i dati anagrafici comunali.",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
+   "id": "ghsl-age",
+   "nome": "GHS-AGE R2025A — epoca dominante del costruito (1975–2020)",
+   "ente": "Commissione europea, Joint Research Centre",
+   "url_pagina": "https://human-settlement.emergency.copernicus.eu/",
+   "licenza": "CC BY 4.0",
+   "attribuzione": "Uhl, J.H.; Politis, P.; Pesaresi, M.: GHS-AGE: Global gridded estimates of the dominant age of the built stock (1975–2020). European Commission, Joint Research Centre. doi:10.2760/6443992",
+   "redistribuibile": true,
+   "url_download": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_AGE_GLOBE_R2025A/V1-0/",
+   "url_licenza": "https://creativecommons.org/licenses/by/4.0/",
+   "versione": "R2025A V1-0",
+   "periodo": "prima del 1980, 1980–90, 1990–2000, 2000–10, 2010–20",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
+   "id": "ispra-consumo-suolo-2026",
+   "nome": "Consumo di suolo — indicatori comunali 2006–2025 (edizione 2026)",
+   "ente": "ISPRA / Sistema nazionale per la protezione dell'ambiente (SNPA)",
+   "url_pagina": "https://www.snpambiente.it/pubblicazioni/report-snpa/consumo-di-suolo-ecosistemi-urbani-e-stato-del-territorio-edizione-2026/",
+   "licenza": "CC BY 4.0",
+   "attribuzione": "© Report ambientali SNPA, 50/2026 – ISBN 978-88-448-0443-5",
+   "redistribuibile": true,
+   "url_download": "https://www.snpambiente.it/wp-content/uploads/2026/10/consumo_suolo_2026_dati_principali-1.xlsx",
+   "url_licenza": "https://creativecommons.org/licenses/by/4.0/",
+   "versione": "Edizione 2026 (dati al 2025)",
+   "periodo": "2006, 2012, 2015–2025",
+   "note": "Usare solo la serie dell'ultima edizione: le edizioni diverse non vanno mescolate.",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
+   "id": "rv-ccs",
+   "nome": "Carta di copertura del suolo del Veneto (CCS)",
+   "ente": "Regione del Veneto",
+   "url_pagina": "https://idt2.regione.veneto.it/",
+   "licenza": "IODL 2.0",
+   "attribuzione": "Regione del Veneto – L.R. n. 28/76 – Formazione della Carta Tecnica Regionale",
+   "redistribuibile": true,
+   "url_download": "https://idt2-geoserver.regione.veneto.it/geoserver/wfs",
+   "url_licenza": "https://www.dati.gov.it/content/italian-open-data-license-v20",
+   "periodo": "2007, 2012, 2015, 2018, 2020, 2021, 2022, 2023",
+   "note": "Licenza IODL 2.0 verificata nei metadati per il 2012; da confermare anno per anno.",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
+   "id": "istat-confini",
+   "nome": "Confini delle unità amministrative a fini statistici",
+   "ente": "Istat",
+   "url_pagina": "https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/",
+   "licenza": "CC BY 4.0",
+   "attribuzione": "Fonte: Istat",
+   "redistribuibile": true,
+   "url_download": "https://www.istat.it/storage/cartografia/confini_amministrativi/non_generalizzati/2026/Limiti01012026.zip",
+   "url_licenza": "https://www.istat.it/note-legali/",
+   "periodo": "confini al 1° gennaio 2026",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
+   "id": "istat-basi-2021",
+   "nome": "Basi territoriali e aree subcomunali 2021",
+   "ente": "Istat",
+   "url_pagina": "https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/",
+   "licenza": "CC BY 4.0",
+   "attribuzione": "Fonte: Istat",
+   "redistribuibile": true,
+   "url_download": "https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Comuni_2021.zip",
+   "url_licenza": "https://www.istat.it/note-legali/",
+   "periodo": "censimento permanente 2021",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
+   "id": "osm",
+   "nome": "OpenStreetMap — base cartografica (estratto Protomaps)",
+   "ente": "Contributori di OpenStreetMap; build Protomaps",
+   "url_pagina": "https://www.openstreetmap.org/copyright",
+   "licenza": "ODbL 1.0",
+   "attribuzione": "© OpenStreetMap contributors",
+   "redistribuibile": true,
+   "url_download": "https://build.protomaps.com/",
+   "url_licenza": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "periodo": "stato attuale alla data di acquisizione",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  }
+ ],
+ "layers": [
+  {
+   "id": "edificato-ghsl",
+   "titolo": "Superficie edificata",
+   "descrizione": "Quota di ciascuna cella di 1 ettaro coperta da edifici, secondo il Global Human Settlement Layer. È una stima satellitare a 100 m: mostra l'espansione del costruito, non i singoli edifici. Solo 1975, 1990 e 2000 sono epoche osservate; le altre sono interpolate dalla fonte e 2025–2030 sono proiezioni.",
+   "gruppo": "costruito",
+   "tipo": "raster-dati",
+   "fonti": [
+    "ghsl-built-s"
+   ],
+   "istanti": [
+    {
+     "anno": 1975,
+     "natura": "osservazione",
+     "sorgente": "ghsl/edificato_1975.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 1980,
+     "natura": "interpolazione",
+     "sorgente": "ghsl/edificato_1980.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 1985,
+     "natura": "interpolazione",
+     "sorgente": "ghsl/edificato_1985.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 1990,
+     "natura": "osservazione",
+     "sorgente": "ghsl/edificato_1990.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 1995,
+     "natura": "interpolazione",
+     "sorgente": "ghsl/edificato_1995.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 2000,
+     "natura": "osservazione",
+     "sorgente": "ghsl/edificato_2000.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 2005,
+     "natura": "interpolazione",
+     "sorgente": "ghsl/edificato_2005.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 2010,
+     "natura": "interpolazione",
+     "sorgente": "ghsl/edificato_2010.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 2015,
+     "natura": "interpolazione",
+     "sorgente": "ghsl/edificato_2015.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 2020,
+     "natura": "interpolazione",
+     "sorgente": "ghsl/edificato_2020.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 2025,
+     "natura": "proiezione",
+     "sorgente": "ghsl/edificato_2025.pmtiles",
+     "risoluzione_m": 100
+    },
+    {
+     "anno": 2030,
+     "natura": "proiezione",
+     "sorgente": "ghsl/edificato_2030.pmtiles",
+     "risoluzione_m": 100
+    }
+   ],
+   "legenda": {
+    "tipo": "classi",
+    "titolo": "Quota edificata della cella",
+    "classi": [
+     {
+      "valore": 1,
+      "etichetta": "5–15%",
+      "colore": "#2c3e46"
+     },
+     {
+      "valore": 2,
+      "etichetta": "15–30%",
+      "colore": "#45626b"
+     },
+     {
+      "valore": 3,
+      "etichetta": "30–50%",
+      "colore": "#7a8f86"
+     },
+     {
+      "valore": 4,
+      "etichetta": "50–75%",
+      "colore": "#c7ac78"
+     },
+     {
+      "valore": 5,
+      "etichetta": "oltre 75%",
+      "colore": "#efd9a8"
+     }
+    ]
+   },
+   "confronto_pixel": true,
+   "bounds": [
+    12.17,
+    45.18,
+    12.6,
+    45.58
+   ],
+   "minzoom": 8,
+   "maxzoom": 13,
+   "attribuzione": "GHS-BUILT-S R2023A, European Commission JRC (CC BY 4.0)"
+  },
+  {
+   "id": "copertura-suolo",
+   "titolo": "Copertura del suolo",
+   "descrizione": "Carta di copertura del suolo della Regione del Veneto, classi del primo livello Corine. È una cartografia vettoriale di dettaglio ricavata da ortofoto: le differenze tra edizioni possono dipendere anche dai cambi di metodo (2007 e 2021), segnalati nel cartiglio.",
+   "gruppo": "suolo",
+   "tipo": "vettoriale",
+   "codifica": "ccs:l1",
+   "fonti": [
+    "rv-ccs"
+   ],
+   "istanti": [
+    {
+     "anno": 2007,
+     "natura": "osservazione",
+     "sorgente": "ccs/ccs_2007.pmtiles",
+     "risoluzione_m": 10,
+     "note": "Edizione con metodologia e legenda diverse dalle successive: le variazioni rispetto al 2012 possono dipendere dal metodo."
+    },
+    {
+     "anno": 2012,
+     "natura": "osservazione",
+     "sorgente": "ccs/ccs_2012.pmtiles",
+     "risoluzione_m": 5
+    },
+    {
+     "anno": 2015,
+     "natura": "osservazione",
+     "sorgente": "ccs/ccs_2015.pmtiles",
+     "risoluzione_m": 5
+    },
+    {
+     "anno": 2018,
+     "natura": "osservazione",
+     "sorgente": "ccs/ccs_2018.pmtiles",
+     "risoluzione_m": 5
+    },
+    {
+     "anno": 2020,
+     "natura": "osservazione",
+     "sorgente": "ccs/ccs_2020.pmtiles",
+     "risoluzione_m": 5
+    },
+    {
+     "anno": 2021,
+     "natura": "osservazione",
+     "sorgente": "ccs/ccs_2021.pmtiles",
+     "risoluzione_m": 5,
+     "note": "Dal 2021 la banda dati usa la nuova struttura Corine a 5 livelli: confrontare con cautela con gli anni precedenti."
+    },
+    {
+     "anno": 2022,
+     "natura": "osservazione",
+     "sorgente": "ccs/ccs_2022.pmtiles",
+     "risoluzione_m": 5
+    },
+    {
+     "anno": 2023,
+     "natura": "osservazione",
+     "sorgente": "ccs/ccs_2023.pmtiles",
+     "risoluzione_m": 5
+    }
+   ],
+   "legenda": {
+    "tipo": "classi",
+    "titolo": "Copertura del suolo (1° livello)",
+    "classi": [
+     {
+      "valore": "1",
+      "etichetta": "Superfici artificiali",
+      "colore": "#c85d4b"
+     },
+     {
+      "valore": "2",
+      "etichetta": "Superfici agricole",
+      "colore": "#c9b27a"
+     },
+     {
+      "valore": "3",
+      "etichetta": "Boschi e ambienti seminaturali",
+      "colore": "#5f8a62"
+     },
+     {
+      "valore": "4",
+      "etichetta": "Zone umide",
+      "colore": "#7fb3ad"
+     },
+     {
+      "valore": "5",
+      "etichetta": "Corpi idrici",
+      "colore": "#2f6177"
+     }
+    ]
+   },
+   "confronto_pixel": true,
+   "bounds": [
+    12.17,
+    45.18,
+    12.6,
+    45.58
+   ],
+   "minzoom": 8,
+   "maxzoom": 15,
+   "attribuzione": "Carta di copertura del suolo, Regione del Veneto (IODL 2.0)"
+  },
+  {
+   "id": "epoca-costruito",
+   "titolo": "Epoca del costruito",
+   "descrizione": "Per ogni cella di 1 ettaro, il quinquennio in cui la superficie edificata ha raggiunto per la prima volta la metà di quella del 2020 (GHS-AGE). Indica quando è cresciuto il tessuto edilizio di una zona, non l'anno di costruzione dei singoli edifici: il centro storico ricade per intero in «prima del 1975».",
+   "gruppo": "costruito",
+   "tipo": "raster-dati",
+   "codifica": "classe GHS-AGE 1–10",
+   "fonti": [
+    "ghsl-age"
+   ],
+   "istanti": [
+    {
+     "anno": 2020,
+     "etichetta": "1975–2020",
+     "natura": "stima",
+     "sorgente": "ghsl/epoca_costruito.pmtiles",
+     "risoluzione_m": 100
+    }
+   ],
+   "legenda": {
+    "tipo": "classi",
+    "titolo": "Quinquennio in cui la cella raggiunge metà dell'edificato 2020",
+    "classi": [
+     {
+      "valore": 1,
+      "etichetta": "prima del 1975",
+      "colore": "#2a3d47"
+     },
+     {
+      "valore": 2,
+      "etichetta": "1975–1980",
+      "colore": "#34505a"
+     },
+     {
+      "valore": 3,
+      "etichetta": "1980–1985",
+      "colore": "#3f636a"
+     },
+     {
+      "valore": 4,
+      "etichetta": "1985–1990",
+      "colore": "#4d7676"
+     },
+     {
+      "valore": 5,
+      "etichetta": "1990–1995",
+      "colore": "#61897e"
+     },
+     {
+      "valore": 6,
+      "etichetta": "1995–2000",
+      "colore": "#7a9a82"
+     },
+     {
+      "valore": 7,
+      "etichetta": "2000–2005",
+      "colore": "#98a983"
+     },
+     {
+      "valore": 8,
+      "etichetta": "2005–2010",
+      "colore": "#b7b47f"
+     },
+     {
+      "valore": 9,
+      "etichetta": "2010–2015",
+      "colore": "#d4bb7a"
+     },
+     {
+      "valore": 10,
+      "etichetta": "2015–2020",
+      "colore": "#efd9a8"
+     }
+    ]
+   },
+   "confronto_pixel": false,
+   "bounds": [
+    12.17,
+    45.18,
+    12.6,
+    45.58
+   ],
+   "minzoom": 8,
+   "maxzoom": 13,
+   "attribuzione": "GHS-AGE R2025A, European Commission JRC (CC BY 4.0)"
+  }
+ ],
+ "indicatori": "indicatori.json",
+ "territori": "territori.geojson",
+ "basemap": {
+  "sorgente": "base/osm-venezia.pmtiles",
+  "attribuzione": "© OpenStreetMap contributors (ODbL), build Protomaps 20261203",
+  "fonte": "osm"
+ }
+}
