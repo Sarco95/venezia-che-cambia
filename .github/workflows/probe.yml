@@ -1,0 +1,39 @@
+name: Sonda delle fonti
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/manifests/probe-urls.tsv', 'scripts/etl/probe.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verifica URL delle fonti
+        run: python3 scripts/etl/probe.py data/manifests/probe-urls.tsv --out probe-out
+      - name: Salva i risultati sul ramo probe-results
+        if: always()
+        run: |
+          git config user.name "venezia-che-cambia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin probe-results || true
+          git worktree add /tmp/pr origin/probe-results 2>/dev/null || { git worktree add --detach /tmp/pr && cd /tmp/pr && git checkout --orphan probe-results && git rm -rqf . ; cd -; }
+          rm -rf /tmp/pr/research/probe && mkdir -p /tmp/pr/research/probe
+          cp -r probe-out/. /tmp/pr/research/probe/ || true
+          cd /tmp/pr
+          git add -A
+          git commit -qm "Sonda delle fonti: run ${{ github.run_id }}" || echo "nessuna modifica"
+          git push origin HEAD:refs/heads/probe-results

@@ -1,0 +1,60 @@
+{
+  "name": "venezia-che-cambia",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Atlante interattivo delle trasformazioni urbane, ambientali e sociali del Comune di Venezia",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "data:download": "python3 scripts/etl/run.py download",
+    "data:process": "python3 scripts/etl/run.py process",
+    "data:validate": "python3 scripts/etl/run.py validate",
+    "data:publish": "python3 scripts/etl/run.py publish"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "d3-array": "^3.2.5",
+    "d3-format": "^3.1.3",
+    "d3-scale": "^4.0.3",
+    "d3-shape": "^3.2.1",
+    "maplibre-gl": "^6.21.0",
+    "pmtiles": "^4.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/bodoni-moda": "^5.3.0",
+    "@fontsource-variable/source-sans-3": "^5.3.1",
+    "@playwright/test": "^1.65.2",
+    "@types/d3-array": "^3.2.2",
+    "@types/d3-format": "^3.0.4",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-shape": "^3.2.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}

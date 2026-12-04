@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.astro/
+# dati originali e intermedi: mai nel repository (vedi CLAUDE.md)
+data/raw/
+data/processed/
+data/staging/
+data/backup/
+*.tif
+*.tiff
+*.zip
+!public/data/**
+test-results/
+playwright-report/
+tests/visual/output/
+__pycache__/
+.venv/
+.env
+.env.*
+.DS_Store

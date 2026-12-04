@@ -1,0 +1,46 @@
+# id	url
+# Elenco di URL da verificare dai server di GitHub Actions. Le righe marcate "ipotesi"
+# sono endpoint da confermare: la sonda serve proprio a distinguere quelli reali.
+# --- Regione Veneto
+rv-aerofototeca	https://idt2.regione.veneto.it/portfolio/aereofototeca/
+rv-idt2-home	https://idt2.regione.veneto.it/
+rv-idt2-download	https://idt2.regione.veneto.it/download/
+rv-idt2-faq	https://idt2.regione.veneto.it/faq/
+rv-fotoaeree	https://www.regione.veneto.it/web/ambiente-e-territorio/foto-aeree
+rv-ctr	https://www.regione.veneto.it/web/ambiente-e-territorio/ctr
+# ipotesi: endpoint GeoServer dell'IDT2
+rv-geoserver-wms-cap	https://idt2.regione.veneto.it/geoserver/wms?service=WMS&request=GetCapabilities
+rv-geoserver-ows-cap	https://idt2.regione.veneto.it/geoserver/ows?service=WMS&request=GetCapabilities
+rv-geoserver-wmts-cap	https://idt2.regione.veneto.it/geoserver/gwc/service/wmts?request=GetCapabilities
+rv-geonetwork	https://idt2.regione.veneto.it/geonetwork/srv/ita/catalog.search
+rv-dativeneto	https://dati.veneto.it/
+# --- JRC GHSL
+ghsl-home	https://human-settlement.emergency.copernicus.eu/
+ghsl-builts	https://human-settlement.emergency.copernicus.eu/ghs_buS2023.php
+ghsl-download	https://human-settlement.emergency.copernicus.eu/download.php
+ghsl-ftp-root	https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/
+ghsl-ftp-builts	https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/
+ghsl-ftp-pop	https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/
+# --- ISPRA
+ispra-dati	https://www.isprambiente.gov.it/it/attivita/suolo-e-territorio/suolo/il-consumo-di-suolo/i-dati-sul-consumo-di-suolo
+# --- Comune di Venezia
+cve-serie-storiche	https://www.comune.venezia.it/it/content/serie-storiche
+cve-quartieri	https://www.comune.venezia.it/it/content/quartieri
+cve-popolazione	https://www.comune.venezia.it/it/content/statistica-statistiche-popolazione-0
+cve-atlante-laguna	https://www.comune.venezia.it/it/content/atlante-laguna
+cve-dati-home	https://dati.venezia.it/
+# --- Atlante della Laguna
+atl-home	https://www.atlantedellalaguna.it/
+atl-node135	https://www.atlantedellalaguna.it/?q=node/135
+# --- ISTAT
+istat-basi	https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/
+istat-sezioni	https://www.istat.it/notizia/dati-per-sezioni-di-censimento/
+istat-geoportale	https://geoportale.istat.it/
+istat-confini	https://www.istat.it/notizia/confini-delle-unita-amministrative-a-fini-statistici-al-1-gennaio-2018-2/
+# --- Copernicus / USGS
+cop-land	https://land.copernicus.eu/
+cop-dataspace	https://dataspace.copernicus.eu/
+usgs-landsat	https://www.usgs.gov/landsat-missions
+earth-search	https://earth-search.aws.element84.com/v1/
+# --- OpenStreetMap
+geofabrik-nordest	https://download.geofabrik.de/europe/italy/nord-est.html
