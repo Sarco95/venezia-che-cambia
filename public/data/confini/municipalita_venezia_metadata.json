@@ -1,0 +1,102 @@
+{
+ "generato_il": "2026-12-04T20:01:55+00:00",
+ "versioni": {
+  "2021": {
+   "fonte": "Istat, basi territoriali — aree subcomunali (livello 1)",
+   "licenza": "CC BY 4.0",
+   "attribuzione": "Fonte: Istat",
+   "archivio": "ASC_21.zip",
+   "sha256_archivio": "7c3dfbaab24940b996978ecb237d820ae1da6cfa6b9c05f5d1d40db4170e47b9",
+   "shapefile": "ASC_Liv_1_2021.shp",
+   "crs_originale": "EPSG:32632",
+   "campi_originali": [
+    "COD_REG",
+    "COD_UTS",
+    "PRO_COM",
+    "COM_ASC1",
+    "COD_ASC1",
+    "COD_ASC1_T",
+    "DEN_ASC1",
+    "TIPO_ASC1",
+    "POP21",
+    "FAM21",
+    "ABI21",
+    "EDI21",
+    "Shape_Leng",
+    "Shape_Area",
+    "geometry"
+   ],
+   "file": "municipalita_venezia_2021.geojson",
+   "precisione": "coordinate originali riproiettate in EPSG:4326, 7 decimali",
+   "municipalita": [
+    {
+     "id": "m1",
+     "nome": "Venezia-Murano-Burano (Venezia Insulare)",
+     "area_amministrativa_km2": 211.1337,
+     "parti": 1
+    },
+    {
+     "id": "m2",
+     "nome": "Lido - Pellestrina (Venezia Litorale)",
+     "area_amministrativa_km2": 75.6539,
+     "parti": 1
+    },
+    {
+     "id": "m3",
+     "nome": "Favaro Veneto",
+     "area_amministrativa_km2": 45.1,
+     "parti": 2
+    },
+    {
+     "id": "m4",
+     "nome": "Mestre - Carpenedo (Mestre Centro)",
+     "area_amministrativa_km2": 24.0298,
+     "parti": 1
+    },
+    {
+     "id": "m5",
+     "nome": "Chirignago-Zelarino (Mestre Ovest)",
+     "area_amministrativa_km2": 26.153,
+     "parti": 1
+    },
+    {
+     "id": "m6",
+     "nome": "Marghera",
+     "area_amministrativa_km2": 35.9549,
+     "parti": 1
+    }
+   ],
+   "controlli": {
+    "geometrie_valide": true,
+    "sovrapposizioni_m2": 0.0,
+    "lacune_rispetto_al_comune_2026_m2": 0.0,
+    "eccedenze_rispetto_al_comune_2026_m2": 0.0,
+    "copertura_del_comune_pct": 100.0
+   }
+  },
+  "2011": {
+   "stato": "scartato",
+   "motivo": "trovate 12 aree invece di 6",
+   "aree": [
+    "San Marco-Castello-Sant'Elena-Cannaregio",
+    "Mestre Centro",
+    "Cipressina-Zelarino-Trivignano",
+    "Chirignago-Gazzera",
+    "Marghera-Catene-Malcontenta",
+    "Dorsoduro-San Polo-Santa Croce-Giudecca-Sacca-Fisola",
+    "Lido-Malamocco-Alberoni",
+    "Pellestrina-San Pietro in Volta",
+    "Murano-Sant'Erasmo",
+    "Burano-Mazzorbo-Torcello",
+    "Favaro Veneto-Campalto",
+    "Carpenedo-Bissuola"
+   ]
+  }
+ },
+ "web": {
+  "file": "municipalita_venezia_web.geojson",
+  "metodo": "toposimplify 0,00008° (~7 m), topologia condivisa",
+  "scarto_area_max_pct": 0.0391,
+  "uso": "solo visualizzazione; i calcoli usano la versione ad alta precisione"
+ }
+}
