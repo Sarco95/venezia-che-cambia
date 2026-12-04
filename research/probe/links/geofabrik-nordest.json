@@ -1,0 +1,338 @@
+[
+ {
+  "url": "http://supporting.openstreetmap.org",
+  "text": "funding campaign!"
+ },
+ {
+  "url": "http://download.geofabrik.de/search.html",
+  "text": "🔍"
+ },
+ {
+  "url": "http://download.geofabrik.de/",
+  "text": "World"
+ },
+ {
+  "url": "http://download.geofabrik.de/europe",
+  "text": "Europe"
+ },
+ {
+  "url": "http://download.geofabrik.de/europe/italy",
+  "text": "Italy"
+ },
+ {
+  "url": "https://osm-internal.download.geofabrik.de/europe/italy/nord-est.html",
+  "text": "internal download server"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-latest.osm.pbf",
+  "text": "nord-est-latest.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-latest-free.shp.zip",
+  "text": "nord-est-latest-free.shp.zip"
+ },
+ {
+  "url": "http://download.geofabrik.de/static/osm-data-in-gis-formats-free.pdf",
+  "text": "(Format description PDF)"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-latest-free.gpkg.zip",
+  "text": "nord-est-latest-free.gpkg.zip"
+ },
+ {
+  "url": "https://osm-internal.download.geofabrik.de/europe/italy/nord-est.html",
+  "text": "internal server"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est.geojson",
+  "text": ".geojson file"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-shortbread-1.0.mbtiles",
+  "text": "vector tile package"
+ },
+ {
+  "url": "https://shortbread-tiles.org/",
+  "text": "Shortbread schema"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/updates",
+  "text": ".osc.gz files"
+ },
+ {
+  "url": "https://taginfo.geofabrik.de/europe:italy:nord-est",
+  "text": "Taginfo statistics for this region"
+ },
+ {
+  "url": "http://download.geofabrik.de/europe/italy/nord-est/index.html",
+  "text": "raw directory index"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-160101-free.shp.zip",
+  "text": "nord-est-160101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-160101.osm.pbf",
+  "text": "nord-est-160101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-170101-free.shp.zip",
+  "text": "nord-est-170101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-170101.osm.pbf",
+  "text": "nord-est-170101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-180101-free.shp.zip",
+  "text": "nord-est-180101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-180101.osm.pbf",
+  "text": "nord-est-180101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-190101-free.shp.zip",
+  "text": "nord-est-190101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-190101.osm.pbf",
+  "text": "nord-est-190101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-200101-free.shp.zip",
+  "text": "nord-est-200101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-200101.osm.pbf",
+  "text": "nord-est-200101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-210101-free.shp.zip",
+  "text": "nord-est-210101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-210101.osm.pbf",
+  "text": "nord-est-210101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-220101-free.shp.zip",
+  "text": "nord-est-220101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-220101.osm.pbf",
+  "text": "nord-est-220101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-230101-free.shp.zip",
+  "text": "nord-est-230101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-230101.osm.pbf",
+  "text": "nord-est-230101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-240101-free.shp.zip",
+  "text": "nord-est-240101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-240101.osm.pbf",
+  "text": "nord-est-240101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-250101-free.shp.zip",
+  "text": "nord-est-250101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-250101.osm.pbf",
+  "text": "nord-est-250101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-260101-free.shp.zip",
+  "text": "nord-est-260101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-260101.osm.pbf",
+  "text": "nord-est-260101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-260101.osm.pbf.md5",
+  "text": "nord-est-260101.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-260901-free.gpkg.zip",
+  "text": "nord-est-260901-free.gpkg.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-260901-free.shp.zip",
+  "text": "nord-est-260901-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-260901.osm.pbf",
+  "text": "nord-est-260901.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-260901.osm.pbf.md5",
+  "text": "nord-est-260901.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261001-free.gpkg.zip",
+  "text": "nord-est-261001-free.gpkg.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261001-free.shp.zip",
+  "text": "nord-est-261001-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261001.osm.pbf",
+  "text": "nord-est-261001.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261001.osm.pbf.md5",
+  "text": "nord-est-261001.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261101-free.gpkg.zip",
+  "text": "nord-est-261101-free.gpkg.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261101-free.shp.zip",
+  "text": "nord-est-261101-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261101.osm.pbf",
+  "text": "nord-est-261101.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261101.osm.pbf.md5",
+  "text": "nord-est-261101.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261127.osm.pbf",
+  "text": "nord-est-261127.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261127.osm.pbf.md5",
+  "text": "nord-est-261127.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261128-free.gpkg.zip",
+  "text": "nord-est-261128-free.gpkg.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261128-free.shp.zip",
+  "text": "nord-est-261128-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261128.osm.pbf",
+  "text": "nord-est-261128.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261128.osm.pbf.md5",
+  "text": "nord-est-261128.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261129-free.gpkg.zip",
+  "text": "nord-est-261129-free.gpkg.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261129-free.shp.zip",
+  "text": "nord-est-261129-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261129.osm.pbf",
+  "text": "nord-est-261129.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261129.osm.pbf.md5",
+  "text": "nord-est-261129.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261130-free.gpkg.zip",
+  "text": "nord-est-261130-free.gpkg.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261130-free.shp.zip",
+  "text": "nord-est-261130-free.shp.zip"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261130.osm.pbf",
+  "text": "nord-est-261130.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261130.osm.pbf.md5",
+  "text": "nord-est-261130.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261201.osm.pbf",
+  "text": "nord-est-261201.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261201.osm.pbf.md5",
+  "text": "nord-est-261201.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261202.osm.pbf",
+  "text": "nord-est-261202.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261202.osm.pbf.md5",
+  "text": "nord-est-261202.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261203.osm.pbf",
+  "text": "nord-est-261203.osm.pbf"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-261203.osm.pbf.md5",
+  "text": "nord-est-261203.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-latest.osm.pbf.md5",
+  "text": "nord-est-latest.osm.pbf.md5"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est-shortbread-1.0.mbtiles",
+  "text": "nord-est-shortbread-1.0.mbtiles"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est.geojson",
+  "text": "nord-est.geojson"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est.kml",
+  "text": "nord-est.kml"
+ },
+ {
+  "url": "https://download.geofabrik.de/europe/italy/nord-est/nord-est.poly",
+  "text": "nord-est.poly"
+ },
+ {
+  "url": "http://www.geofabrik.de/data/shapefiles.html",
+  "text": "Check out our web site"
+ },
+ {
+  "url": "http://www.geofabrik.de/data/shapefiles.html",
+  "text": "Besuchen Sie unsere Webseite"
+ },
+ {
+  "url": "http://www.geofabrik.de/",
+  "text": "Geofabrik GmbH"
+ },
+ {
+  "url": "http://www.openstreetmap.org/",
+  "text": "OpenStreetMap Contributors"
+ },
+ {
+  "url": "http://opendatacommons.org/licenses/odbl/",
+  "text": "License: ODbL 1.0"
+ },
+ {
+  "url": "http://www.geofabrik.de/geofabrik/contact.html",
+  "text": "Contact"
+ },
+ {
+  "url": "http://www.geofabrik.de/geofabrik/imprint.html",
+  "text": "Legal Notice/Privacy Policy"
+ }
+]
