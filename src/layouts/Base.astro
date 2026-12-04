@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import Testata from '../components/Testata.astro';
+import Piede from '../components/Piede.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  tema?: 'carta' | 'scuro';
+  /** Pagine a schermo intero (atlante): niente piè di pagina */
+  pieno?: boolean;
+  corrente?: string;
+}
+
+const { title, description, tema = 'carta', pieno = false, corrente } = Astro.props;
+const titoloCompleto = title === 'Venezia che cambia' ? title : `${title} — Venezia che cambia`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titoloCompleto}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content={tema === 'scuro' ? 'dark' : 'light'} />
+    <meta name="theme-color" content={tema === 'scuro' ? '#151C20' : '#F1E9DA'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/BodoniModa-opsz-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/SourceSans3-wght.woff2" as="font" type="font/woff2" crossorigin />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content={titoloCompleto} />
+    <meta property="og:description" content={description} />
+    {Astro.site && <meta property="og:image" content={new URL('/og.png', Astro.site).href} />}
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body class={tema === 'scuro' ? 'tema-scuro' : ''}>
+    <a class="salta-al-contenuto" href="#contenuto">Vai al contenuto</a>
+    <Testata tema={tema} corrente={corrente} />
+    <main id="contenuto" tabindex="-1">
+      <slot />
+    </main>
+    {!pieno && <Piede />}
+  </body>
+</html>

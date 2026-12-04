@@ -23,7 +23,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verifica URL delle fonti
-        run: python3 scripts/etl/probe.py data/manifests/probe-urls.tsv --out probe-out
+        timeout-minutes: 12
+        run: python3 -u scripts/etl/probe.py data/manifests/probe-urls.tsv --out probe-out
       - name: Salva i risultati sul ramo probe-results
         if: always()
         run: |

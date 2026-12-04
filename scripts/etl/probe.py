@@ -53,12 +53,25 @@ class LinkParser(HTMLParser):
             self._href = None
 
 
-def request(url: str, method: str = "GET", range_bytes: int | None = None, timeout: int = 40):
+def request(url: str, method: str = "GET", range_bytes: int | None = None, timeout: int = 25):
     headers = {"User-Agent": UA, "Accept": "*/*"}
     if range_bytes:
         headers["Range"] = f"bytes=0-{range_bytes - 1}"
     req = urllib.request.Request(url, method=method, headers=headers)
     return urllib.request.urlopen(req, timeout=timeout)  # noqa: S310 (URL da elenco versionato)
+
+
+def read_with_deadline(r, limit: int, deadline: float) -> bytes:
+    """Legge al massimo `limit` byte, interrompendo se si supera la scadenza complessiva."""
+    buf = bytearray()
+    while len(buf) < limit:
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"lettura interrotta dopo 60 s ({len(buf)} byte ricevuti)")
+        chunk = r.read(min(65536, limit - len(buf)))
+        if not chunk:
+            break
+        buf.extend(chunk)
+    return bytes(buf)
 
 
 def probe(item_id: str, url: str, outdir: Path) -> dict:
@@ -73,7 +86,7 @@ def probe(item_id: str, url: str, outdir: Path) -> dict:
             rec["content_range"] = r.headers.get("Content-Range")
             rec["accept_ranges"] = r.headers.get("Accept-Ranges")
             rec["last_modified"] = r.headers.get("Last-Modified")
-            body = r.read(MAX_TEXT_BYTES + 1)
+            body = read_with_deadline(r, MAX_TEXT_BYTES + 1, deadline=time.monotonic() + 60)
             rec["bytes_read"] = len(body)
             rec["head_hex"] = body[:16].hex()
             is_text = any(ctype.startswith(t) for t in TEXT_TYPES) or body[:5] in (b"<?xml", b"<!DOC", b"<html", b"<HTML")

@@ -1,0 +1,182 @@
+/* Venezia che cambia — token e stili di base. Vedi DESIGN.md */
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/BodoniModa-opsz-wght.woff2') format('woff2-variations');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('/fonts/BodoniModa-Italic-opsz-wght.woff2') format('woff2-variations');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('/fonts/SourceSans3-wght.woff2') format('woff2-variations');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('/fonts/SourceSans3-Italic-wght.woff2') format('woff2-variations');
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --antracite: #151c20;
+  --antracite-2: #1c262b;
+  --antracite-3: #26333a;
+  --carta: #f1e9da;
+  --carta-2: #e6dcc9;
+  --inchiostro: #1e2a30;
+  --inchiostro-2: #4a5559;
+  --blu-laguna: #1f4a5c;
+  --verde-barena: #9bc8c3;
+  --ocra: #d9ae72;
+  --mattone: #c85d4b;
+  --grafite: #8b9599;
+  --riga: rgb(241 233 218 / 0.16);
+  --riga-carta: rgb(30 42 48 / 0.18);
+
+  --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+
+  /* scala modulare 1,25 su base 17px */
+  --t-1: 0.8rem;
+  --t0: 1.0625rem;
+  --t1: 1.328rem;
+  --t2: 1.66rem;
+  --t3: 2.075rem;
+  --t4: 2.594rem;
+  --t5: 3.242rem;
+  --t6: 4.053rem;
+  --t-display: clamp(4.5rem, 16vw, 18rem);
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4.5rem;
+  --s9: 7rem;
+
+  --margine: clamp(1rem, 4vw, 3.5rem);
+  --misura: 66ch;
+  --focus: 0 0 0 2px var(--antracite), 0 0 0 4px var(--verde-barena);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 106.25%; /* 17px */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--t0);
+  line-height: 1.5;
+  color: var(--inchiostro);
+  background: var(--carta);
+  font-kerning: normal;
+  font-variant-numeric: proportional-nums;
+  text-rendering: optimizeLegibility;
+}
+
+body.tema-scuro {
+  color: var(--carta);
+  background: var(--antracite);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: var(--misura);
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: 1px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.salta-al-contenuto {
+  position: absolute;
+  left: var(--s4);
+  top: -4rem;
+  z-index: 100;
+  padding: var(--s2) var(--s4);
+  background: var(--carta);
+  color: var(--inchiostro);
+}
+.salta-al-contenuto:focus {
+  top: var(--s4);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

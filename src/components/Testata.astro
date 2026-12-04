@@ -1,0 +1,85 @@
+---
+import Marchio from './Marchio.astro';
+interface Props { tema: 'carta' | 'scuro'; corrente?: string | undefined }
+const { tema, corrente } = Astro.props;
+const voci = [
+  { href: '/atlante/', label: "Esplora l'atlante", id: 'atlante' },
+  { href: '/trasformazioni/', label: 'Le trasformazioni', id: 'trasformazioni' },
+  { href: '/storie/', label: 'Le storie', id: 'storie' },
+  { href: '/territori/', label: 'Il tuo quartiere', id: 'territori' },
+  { href: '/metodologia/', label: 'Dati e metodologia', id: 'metodologia' },
+  { href: '/progetto/', label: 'Il progetto', id: 'progetto' },
+];
+---
+<header class:list={['testata', `testata--${tema}`]}>
+  <a class="logotipo" href="/" aria-label="Venezia che cambia, pagina iniziale">
+    <Marchio size={26} />
+    <span>Venezia che cambia</span>
+  </a>
+  <details class="menu">
+    <summary>Menu</summary>
+    <nav aria-label="Principale">
+      <ul>
+        {voci.map((v) => (
+          <li><a href={v.href} aria-current={corrente === v.id ? 'page' : undefined}>{v.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+</header>
+
+<style>
+  .testata {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s5);
+    padding: var(--s3) var(--margine);
+    border-bottom: 1px solid var(--riga-carta);
+  }
+  .testata--scuro { border-bottom-color: var(--riga); color: var(--carta); background: var(--antracite); }
+  .logotipo {
+    display: inline-flex; align-items: center; gap: var(--s3);
+    text-decoration: none;
+    font-family: var(--serif);
+    font-size: var(--t1);
+    font-variation-settings: 'opsz' 40;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+  .menu summary {
+    list-style: none; cursor: pointer;
+    padding: var(--s2) var(--s3);
+    min-height: 44px; display: flex; align-items: center;
+    border: 1px solid currentColor;
+  }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu nav { position: absolute; right: var(--margine); top: 100%; margin-top: var(--s1); background: inherit; }
+  .testata--carta .menu nav { background: var(--carta); border: 1px solid var(--riga-carta); }
+  .testata--scuro .menu nav { background: var(--antracite-2); border: 1px solid var(--riga); }
+  ul { list-style: none; margin: 0; padding: var(--s3) 0; min-width: 15rem; }
+  li a { display: block; padding: var(--s2) var(--s5); text-decoration: none; min-height: 44px; line-height: 28px; }
+  li a:hover, li a[aria-current='page'] { text-decoration: underline; }
+  li a[aria-current='page'] { text-decoration-color: var(--ocra); text-decoration-thickness: 2px; }
+
+  @media (min-width: 64rem) {
+    .menu summary { display: none; }
+    .menu nav { position: static; margin: 0; border: 0 !important; background: none !important; }
+    .menu ul { display: flex; gap: var(--s1); padding: 0; min-width: 0; }
+    li a { padding: var(--s2) var(--s3); }
+  }
+</style>
+
+<script>
+  // Su desktop il menu è sempre aperto; su mobile si chiude con Esc.
+  const menu = document.querySelector<HTMLDetailsElement>('.menu');
+  const mq = window.matchMedia('(min-width: 64rem)');
+  const sync = () => { if (menu) menu.open = mq.matches; };
+  sync();
+  mq.addEventListener('change', sync);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu && !mq.matches && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+  });
+</script>
