@@ -15,7 +15,8 @@ le storie, le immagini per la macchina del tempo e le informazioni del gestore.
 | Superfici in EPSG:3035 / Mollweide | METHODOLOGY.md |
 | Ortofoto AGEA/TerraItaly escluse | solo visualizzazione nel Geoportale |
 | Comune: nessun aggiramento dell'anti-bot | caricamento manuale in `data/manual/` |
-| Municipalità da Istat ASC 2021 livello 1 | unica fonte ufficiale riutilizzabile trovata per i confini |
+| Municipalità da Istat ASC 2021 livello 1 (confronto con 2011) | il servizio ArcGIS del Comune risponde 403 ai runner e al recupero web; Istat è CC BY 4.0 |
+| Densità anche sulle terre emerse | la superficie amministrativa comprende la laguna |
 | Confronti CCS solo entro serie omogenee (2012–2020, 2021–2023) | cambi di metodo |
 
 ## Fatto
@@ -45,6 +46,12 @@ le storie, le immagini per la macchina del tempo e le informazioni del gestore.
    (statistiche zonali solo sui raster).
 8. Prestazioni atlante su dispositivi reali; Open Graph; sitemap con `SITE_URL`.
 9. Test mancanti (TEST_REPORT.md) e regressione visiva.
+
+## Servizio ArcGIS comunale (sospeso)
+Indicato dalla proprietaria: quartieri (layer 7), sestieri (5), località (4), edifici (16), civici (10)
+sarebbero preziosi. Risponde 403 dai runner GitHub. Possibili strade, da decidere con lei:
+chiedere al Comune la licenza e un estratto, oppure scaricare i GeoJSON dal browser e caricarli
+in `data/manual/` (solo dopo aver chiarito la licenza: il servizio non la dichiara in modo leggibile).
 
 ## Bloccanti che richiedono la proprietaria
 - Nome/contatto del gestore e licenza del codice (DEPLOYMENT.md).

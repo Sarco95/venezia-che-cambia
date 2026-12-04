@@ -53,6 +53,7 @@ checksum SHA-256, è in `data/manifests/sources.json`.
 
 ### Istat (CC BY 4.0)
 - Confini al 1/1/2026 (non generalizzati), `Com01012026_WGS84.shp`, EPSG:32632.
+- Aree subcomunali 2011 (`ASC2011_WGS84.zip`): per il confronto dei confini 2011–2021.
 - Aree subcomunali 2021, livello 1: le **sei municipalità** di Venezia
   (`PRO_COM = 27042`, `COD_ASC1` 1–6) con POP21, FAM21, ABI21, EDI21.
 - `Comuni_2021.zip` contiene `Venezia_indicatori_2021_sezioni.xlsx` (non ancora elaborato).
@@ -68,6 +69,13 @@ checksum SHA-256, è in `data/manifests/sources.json`.
   pagina di blocco al posto dei file. Non viene aggirato: i file vanno caricati a mano in
   `data/manual/cve-popolazione/` (vedi DEPLOYMENT.md). Stato: disponibile ma non ancora acquisita.
 - Open data comunale (dati.venezia.it) e portale urbanistica: non raggiungibili (anti-bot / 403).
+- **Servizio ArcGIS REST della cartografia di base** (indicato dalla proprietaria il 4/12/2026):
+  `https://arcgis-prd.comune.venezia.it/arcgis/rest/services/MAPPE_BASE/Cartografia_di_base_a_Colori_WGS84_NEW/MapServer`
+  (layer 0 confine, 2 municipalità `A_SCOM_NOM`, 3 centri abitati, 4 località, 5 sestieri,
+  6 insulario, 7 quartieri, 8 isolati, 10 civici, 16 edifici) e catalogo Geocortex.
+  Sonda dai runner GitHub: **HTTP 403 Forbidden** su servizio, layer, query, `/arcgis/rest/info`,
+  percorso alternativo `/server/rest/` e Geocortex; anche il recupero web di Anthropic riceve un
+  errore. Licenza non leggibile. Stato: non raggiungibile. Fallback: Istat ASC 2021 e 2011.
 
 ## Fonti non utilizzabili
 | Fonte | Motivo |

@@ -92,7 +92,14 @@ def _asc_venezia(zip_path: Path, livello_shp: str | None = None):
     col_com = next(c for c in g.columns if c.upper() in ("PRO_COM", "PRO_COM_T", "COD_COM"))
     col_cod = next(c for c in g.columns if c.upper().startswith("COD_ASC") and not c.upper().endswith("_T"))
     col_nom = next(c for c in g.columns if c.upper().startswith("DEN_ASC") or c.upper().startswith("NOME_ASC"))
-    v = g[g[col_com].astype(str).str.lstrip("0") == ISTAT_COMUNE_VENEZIA.lstrip("0")].copy()
+    import pandas as pd
+
+    codici = pd.to_numeric(g[col_com], errors="coerce")
+    v = g[codici == int(ISTAT_COMUNE_VENEZIA)].copy()
+    if v.empty:
+        comuni = sorted({int(c) for c in codici.dropna().unique()})
+        raise LookupError(f"Venezia ({ISTAT_COMUNE_VENEZIA}) assente in {shp}: {len(comuni)} comuni presenti, "
+                          f"es. {comuni[:15]}; campi {list(g.columns)}")
     v["id"] = "m" + v[col_cod].astype(int).astype(str)
     v["nome"] = v[col_nom].astype(str).str.strip()
     return v, {"shp": shp, "campi": list(g.columns), "crs": str(g.crs)}
@@ -122,21 +129,28 @@ def confini_municipalita(comune, munic) -> dict:
     z11 = RAW / "istat-basi-2011" / "ASC2011_WGS84.zip"
     if z11.exists():
         try:
-            m11, info11 = _asc_venezia(z11)
+            m11, info11 = _asc_venezia(z11, membro(z11, ".shp", contiene="Italia/"))
             versioni["2011"] = (m11, info11, z11)
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001 — il 2011 è un confronto: la sua assenza non blocca il 2021
             log("confini_municipalita", "avviso", anno=2011, errore=str(e))
+            meta["versioni"]["2011"] = {"stato": "non disponibile", "motivo": str(e)[:500]}
 
     c_area = comune.to_crs(CRS_AREA)
     area_c = float(c_area.area.sum())
     geoms_eq = {}
-    for anno, (g, info, z) in versioni.items():
+    for anno, (g, info, z) in list(versioni.items()):
         g["geometry"] = g.geometry.make_valid()
         # aggregazione delle parti multiple della stessa municipalità (isole ed enclave preservate)
         g = g.dissolve(by="id", aggfunc={"nome": "first"}).reset_index()
         g["geometry"] = g.geometry.make_valid()
         if len(g) != 6:
-            raise ValueError(f"{anno}: attese 6 municipalità, trovate {len(g)}")
+            if anno == "2021":
+                raise ValueError(f"{anno}: attese 6 municipalità, trovate {len(g)}")
+            log("confini_municipalita", "avviso", anno=anno, trovate=len(g), nomi=list(g["nome"]))
+            meta["versioni"][anno] = {"stato": "scartato", "motivo": f"trovate {len(g)} aree invece di 6",
+                                      "aree": list(g["nome"])}
+            del versioni[anno]
+            continue
         ga = g.to_crs(CRS_AREA)
         sovrapp = sum(a.intersection(b).area for a, b in itertools.combinations(ga.geometry, 2))
         unione = ga.union_all()

@@ -46,6 +46,20 @@ Chiavi: `comune`, `m1` … `m6` (municipalità secondo `COD_ASC1` Istat).
 | `ispra.flussi[]` | ettari | ISPRA 2026 | voce, da, a, ettari |
 | `ispra.anni_pubblicati`, `anni_derivati` | — | | trasparenza sulla ricostruzione |
 
+## confini/
+| File | Contenuto |
+|---|---|
+| `municipalita_venezia_2021.geojson` | 6 municipalità, Istat ASC 2021 livello 1, EPSG:4326, 7 decimali (alta precisione) |
+| `municipalita_venezia_2011.geojson` | stesse, Istat ASC 2011 (se presenti nell'archivio) |
+| `municipalita_venezia_web.geojson` | versione 2021 semplificata con topologia condivisa, solo per la visualizzazione |
+| `municipalita_venezia_metadata.json` | fonte, checksum, CRS e campi originali, controlli (validità, sovrapposizioni, lacune, copertura), confronto 2011–2021, scarto d'area della versione web |
+
+Proprietà: `id` (`m1`…`m6` = `COD_ASC1`), `nome`, `area_amministrativa_km2` (EPSG:3035), `parti`.
+
+## indicatori.json → superfici
+`superfici.terre_km2` (classi CCS 1–3), `zone_umide_km2` (classe 4), `acque_km2` (classe 5),
+`anno`: ripartizione della superficie amministrativa secondo l'ultima carta di copertura.
+
 ## territori.geojson
 EPSG:4326, semplificato (tolleranza 0,00008°, ~7 m) solo per la visualizzazione.
 Proprietà: `id`, `nome`, `tipo` (`comune`/`municipalita`), `area_km2` (calcolata prima della semplificazione).
