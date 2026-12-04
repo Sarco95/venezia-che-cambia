@@ -146,9 +146,13 @@ def ghsl(comune, munic=None) -> dict:
             stats = exact_extract(str(dst), ve_moll, ["sum"], output="pandas")
             riga[chiave] = float(stats["sum"].iloc[0])
             if munic is not None:
-                mm = munic.to_crs(MOLLWEIDE)
-                st = exact_extract(str(dst), mm, ["sum"], include_cols=["id"], output="pandas")
-                riga[f"{chiave}_per_territorio"] = {r["id"]: float(r["sum"]) for _, r in st.iterrows()}
+                # la colonna «id» è trattata come FID da GDAL: si usa «tid»
+                mm = munic.to_crs(MOLLWEIDE).assign(tid=munic["id"].values)
+                st = exact_extract(str(dst), mm, ["sum"], include_cols=["tid"], output="pandas")
+                riga[f"{chiave}_per_territorio"] = {r["tid"]: float(r["sum"]) for _, r in st.iterrows()}
+                somma = sum(riga[f"{chiave}_per_territorio"].values())
+                if abs(somma - riga[chiave]) > max(1.0, 0.001 * riga[chiave]):
+                    raise ValueError(f"{prodotto} {anno}: somma municipalità {somma:.0f} ≠ comune {riga[chiave]:.0f}")
         serie.append(riga)
         log("ghsl", "ok", anno=anno, edificato_ha=round(riga["edificato_m2"] / 1e4, 1),
             pop=round(riga["popolazione_stimata"]))
@@ -185,6 +189,100 @@ def ghsl_age(comune) -> list[dict]:
     valori, conteggi = np.unique(arr, return_counts=True)
     log("ghsl_age", "ok", valori={int(v): int(c) for v, c in zip(valori, conteggi)}, nodata=prof.get("nodata"))
     return righe
+
+
+def immagini_home(comune, munic) -> list[dict]:
+    """Immagini statiche per l'apertura della homepage: superficie edificata GHSL in epoche diverse.
+
+    Stessa inquadratura, stessa scala cromatica della mappa, confini reali: nessuna transizione
+    inventata tra le date (il crossfade avviene nel browser ed è dichiarato come tale).
+    """
+    import numpy as np
+    import rasterio
+    from PIL import Image
+    from rasterio.features import rasterize
+    from rasterio.transform import from_bounds
+    from rasterio.warp import Resampling, reproject, transform_bounds
+
+    from sources import GHSL_NATURA
+
+    W, H = 1600, 1200
+    # inquadratura sul Comune in Web Mercator, con proporzioni 4:3
+    b = transform_bounds("EPSG:4326", "EPSG:3857", 12.16, 45.20, 12.62, 45.58)
+    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    half_w = max(b[2] - b[0], (b[3] - b[1]) * W / H) / 2 * 1.04
+    half_h = half_w * H / W
+    t = from_bounds(cx - half_w, cy - half_h, cx + half_w, cy + half_h, W, H)
+    bordi = [g.boundary for g in comune.to_crs("EPSG:3857").geometry]
+    if munic is not None:
+        bordi += [g.boundary for g in munic.to_crs("EPSG:3857").geometry]
+    linee = rasterize([(g, 1) for g in bordi], out_shape=(H, W), transform=t, all_touched=True, dtype="uint8")
+    out_dir = STAGING / "data" / "home"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    risultati = []
+    for anno in (1975, 1990, 2000, 2020):
+        with rasterio.open(PROCESSED / "ghsl" / f"built_s_{anno}.tif") as s:
+            dst = np.full((H, W), -1.0, dtype="float32")
+            reproject(rasterio.band(s, 1), dst, dst_transform=t, dst_crs="EPSG:3857",
+                      resampling=Resampling.nearest, dst_nodata=-1.0)
+        q = dst / 10000.0
+        img = np.zeros((H, W, 4), dtype=np.uint8)
+        img[...] = (21, 28, 32, 255)
+        for lo, hi, col in GHSL_CLASSI:
+            if col is None:
+                continue
+            m = (q >= lo) & (q < hi)
+            img[m, :3] = [int(col[i:i + 2], 16) for i in (1, 3, 5)]
+        img[linee == 1, :3] = (155, 200, 195)
+        nome = f"edificato_{anno}.png"
+        Image.fromarray(img, "RGBA").convert("RGB").quantize(colors=16).save(out_dir / nome, optimize=True)
+        risultati.append({"anno": anno, "natura": GHSL_NATURA[anno], "file": f"home/{nome}"})
+    (out_dir / "sequenza.json").write_text(json.dumps(risultati, indent=1))
+    log("immagini_home", "ok", immagini=len(risultati))
+    return risultati
+
+
+AGE_CLASSI = [  # (codice, etichetta, colore): dal più antico (scuro, freddo) al più recente (chiaro, caldo)
+    (1, "prima del 1975", "#2a3d47"),
+    (2, "1975–1980", "#34505a"),
+    (3, "1980–1985", "#3f636a"),
+    (4, "1985–1990", "#4d7676"),
+    (5, "1990–1995", "#61897e"),
+    (6, "1995–2000", "#7a9a82"),
+    (7, "2000–2005", "#98a983"),
+    (8, "2005–2010", "#b7b47f"),
+    (9, "2010–2015", "#d4bb7a"),
+    (10, "2015–2020", "#efd9a8"),
+]
+
+
+def tile_ghsl_age() -> dict:
+    dst = STAGING / "data" / "ghsl" / "epoca_costruito.pmtiles"
+    classi = [(c, c + 1, col) for c, _, col in AGE_CLASSI]
+    raster_a_pmtiles(PROCESSED / "ghsl" / "age_1975_2020.tif", dst, classi, scala=1, maxzoom=13)
+    log("tile_ghsl_age", "ok", mb=round(dst.stat().st_size / 1e6, 2))
+    return {
+        "id": "epoca-costruito",
+        "titolo": "Epoca del costruito",
+        "descrizione": (
+            "Per ogni cella di 1 ettaro, il quinquennio in cui la superficie edificata ha raggiunto per la prima volta "
+            "la metà di quella del 2020 (GHS-AGE). Indica quando è cresciuto il tessuto edilizio di una zona, non l'anno "
+            "di costruzione dei singoli edifici: il centro storico ricade per intero in «prima del 1975»."
+        ),
+        "gruppo": "costruito",
+        "tipo": "raster-dati",
+        "codifica": "classe GHS-AGE 1–10",
+        "fonti": ["ghsl-age"],
+        "istanti": [{"anno": 2020, "etichetta": "1975–2020", "natura": "stima",
+                     "sorgente": "ghsl/epoca_costruito.pmtiles", "risoluzione_m": 100}],
+        "legenda": {"tipo": "classi", "titolo": "Quinquennio in cui la cella raggiunge metà dell'edificato 2020",
+                    "classi": [{"valore": c, "etichetta": e, "colore": col} for c, e, col in AGE_CLASSI]},
+        "confronto_pixel": False,
+        "bounds": [12.17, 45.18, 12.60, 45.58],
+        "minzoom": 8,
+        "maxzoom": 13,
+        "attribuzione": "GHS-AGE R2025A, European Commission JRC (CC BY 4.0)",
+    }
 
 
 # ---------------------------------------------------------------- copertura del suolo (CCS)
@@ -249,9 +347,10 @@ def tile_ccs() -> list[dict]:
     istanti = []
     for anno in CCS_LAYERS:
         src = PROCESSED / "ccs" / f"ccs_{anno}.gpkg"
-        geojson = PROCESSED / "ccs" / f"ccs_{anno}.geojson"
-        subprocess.run(["ogr2ogr", "-f", "GeoJSONSeq", str(geojson), str(src), "-t_srs", "EPSG:4326",
-                        "-lco", "COORDINATE_PRECISION=6"], check=True)
+        import geopandas as gpd
+
+        geojson = PROCESSED / "ccs" / f"ccs_{anno}.geojsonl"
+        gpd.read_file(src).to_crs("EPSG:4326").to_file(geojson, driver="GeoJSONSeq", COORDINATE_PRECISION=6)
         dst = STAGING / "data" / "ccs" / f"ccs_{anno}.pmtiles"
         dst.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(["tippecanoe", "-o", str(dst), "--force", "-l", "ccs", "-Z8", "-z15",
@@ -292,9 +391,28 @@ def ispra() -> dict:
         m = re.match(r"(Incremento netto|Incremento lordo|Ripristino) (\d{4})-(\d{4}) \[ettari\]", c)
         if m:
             flussi.append({"voce": m.group(1), "da": int(m.group(2)), "a": int(m.group(3)), "ettari": float(r[col])})
-    log("ispra", "ok", nome=str(r["Nome_Comune"]), anni_stock=sorted(stock_ha), flussi=len(flussi),
-        colonne=[str(c) for c in df.columns])
-    return {"stock_ettari": stock_ha, "stock_percentuale": stock_pct, "flussi": flussi}
+    # L'edizione pubblica lo stock del solo ultimo anno. Per definizione ISPRA il consumo netto di un
+    # periodo è la variazione dello stock: gli stock precedenti si ricavano sottraendo a ritroso i flussi
+    # netti della stessa edizione (calcolo esatto, dichiarato in METHODOLOGY.md).
+    ultimo = max(stock_ha)
+    netti = {(f["da"], f["a"]): f["ettari"] for f in flussi if f["voce"] == "Incremento netto"}
+    derivati = {}
+    anno, valore = ultimo, stock_ha[ultimo]
+    while True:
+        periodo = next(((da, a) for (da, a) in netti if a == anno), None)
+        if periodo is None:
+            break
+        valore = round(valore - netti[periodo], 2)
+        anno = periodo[0]
+        derivati[anno] = valore
+    sup_ha = stock_ha[ultimo] / (stock_pct[ultimo] / 100) if stock_pct.get(ultimo) else None
+    serie_ha = {**derivati, **stock_ha}
+    serie_pct = {a: round(v / sup_ha * 100, 2) for a, v in serie_ha.items()} if sup_ha else {}
+    log("ispra", "ok", nome=str(r["Nome_Comune"]), stock_pubblicato=stock_ha, anni_derivati=sorted(derivati),
+        flussi=len(flussi), superficie_riferimento_ha=round(sup_ha, 1) if sup_ha else None)
+    return {"stock_ettari": dict(sorted(serie_ha.items())), "stock_percentuale": dict(sorted(serie_pct.items())),
+            "anni_pubblicati": sorted(stock_ha), "anni_derivati": sorted(derivati),
+            "superficie_riferimento_ha": round(sup_ha, 2) if sup_ha else None, "flussi": flussi}
 
 
 # ---------------------------------------------------------------- tile raster
@@ -354,7 +472,9 @@ def basemap() -> dict:
     """Estratto della build Protomaps (OpenStreetMap) sul riquadro del Comune: base self-hosted."""
     import urllib.request
 
-    with urllib.request.urlopen("https://build-metadata.protomaps.dev/builds.json", timeout=60) as r:  # noqa: S310
+    req = urllib.request.Request("https://build-metadata.protomaps.dev/builds.json",
+                                 headers={"User-Agent": "venezia-che-cambia-etl/0.1 (progetto civico)"})
+    with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310
         builds = json.load(r)
     ultima = max(builds, key=lambda b: b["key"])
     url = f"https://build.protomaps.com/{ultima['key']}"
@@ -452,7 +572,12 @@ def main(argv: list[str]) -> int:
         if info:
             risultati["ghsl_serie"] = info["serie"]
             risultati["ghsl_istanti"] = passo("tile_ghsl", lambda: tile_ghsl(info))
-        passo("ghsl_age", lambda: ghsl_age(comune))
+        if passo("ghsl_age", lambda: ghsl_age(comune)) is not None:
+            layer_age = passo("tile_ghsl_age", tile_ghsl_age)
+            if layer_age:
+                risultati.setdefault("layers_extra", []).append(layer_age)
+        if info:
+            passo("immagini_home", lambda: immagini_home(comune, munic))
         if munic is not None:
             risultati["ccs_serie"] = passo("ccs", lambda: ccs(comune, munic))
             if risultati["ccs_serie"]:

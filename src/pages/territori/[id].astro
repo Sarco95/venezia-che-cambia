@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import Serie from '../../components/grafici/Serie.astro';
+import Composizione from '../../components/grafici/Composizione.astro';
+import { getIndicatori, CLASSI_CCS, NOTE_CCS } from '../../lib/data/territori';
+import { formatDecimale, formatEttari, formatIntero, formatPercentuale, formatPuntiPercentuali, variazionePercentuale } from '../../lib/format/numeri';
+import type { Territorio } from '../../lib/data/indicatori';
+
+export async function getStaticPaths() {
+  const ind = await getIndicatori();
+  if (!ind) return [];
+  return Object.entries(ind).map(([id, t]) => ({ params: { id }, props: { id, t, comune: ind.comune ?? null } }));
+}
+interface Props { id: string; t: Territorio; comune: Territorio | null }
+const { id, t, comune } = Astro.props;
+
+const ghsl = t.ghsl ?? [];
+const osservati = ghsl.filter((g) => g.natura === 'osservazione');
+const primo = osservati[0];
+const ultimoOss = osservati[osservati.length - 1];
+const ccsAnni = t.ccs ? Object.keys(t.ccs).sort() : [];
+const quotaArtificiale = (anno: string) => {
+  const v = t.ccs?.[anno];
+  if (!v) return null;
+  const tot = Object.values(v).reduce((s, x) => s + x, 0);
+  return tot ? ((v['1'] ?? 0) / tot) * 100 : null;
+};
+const ccsPrimo = ccsAnni.find((a) => a !== '2007') ?? ccsAnni[0];
+const ccsUltimo = ccsAnni[ccsAnni.length - 1];
+const qa = ccsPrimo ? quotaArtificiale(ccsPrimo) : null;
+const qb = ccsUltimo ? quotaArtificiale(ccsUltimo) : null;
+const ispra = t.ispra;
+const ispraAnni = ispra ? Object.keys(ispra.stock_ettari).map(Number).sort((a, b) => a - b) : [];
+const titolo = t.tipo === 'comune' ? 'Comune di Venezia' : t.nome;
+---
+<Base title={titolo} description={`Scheda territoriale: ${titolo}. Superficie, residenti, costruito e copertura del suolo nel tempo, con le fonti.`} corrente="territori">
+  <article class="scheda">
+    <p class="briciole"><a href="/territori/">Il tuo quartiere</a></p>
+    <h1>{titolo}</h1>
+    <p class="sotto">{t.tipo === 'comune' ? 'L’intero territorio comunale, laguna compresa' : 'Municipalità del Comune di Venezia'}</p>
+
+    <dl class="cifre">
+      <div><dt>Superficie amministrativa</dt><dd class="num">{formatDecimale(t.area_km2, 1)} km²</dd><dd class="fonte">Istat; calcolo in EPSG:3035</dd></div>
+      {t.censimento_2021 && (
+        <div><dt>Residenti al censimento 2021</dt><dd class="num">{formatIntero(t.censimento_2021.POP21)}</dd><dd class="fonte">Istat, censimento permanente</dd></div>
+      )}
+      {t.censimento_2021 && (
+        <div><dt>Famiglie · Abitazioni · Edifici (2021)</dt><dd class="num">{formatIntero(t.censimento_2021.FAM21)} · {formatIntero(t.censimento_2021.ABI21)} · {formatIntero(t.censimento_2021.EDI21)}</dd><dd class="fonte">Istat</dd></div>
+      )}
+      {primo && ultimoOss && (
+        <div><dt>Superficie edificata stimata, {primo.anno} → {ultimoOss.anno}</dt><dd class="num">{formatEttari(primo.edificato_m2)} → {formatEttari(ultimoOss.edificato_m2)}</dd><dd class="fonte">GHSL, solo epoche osservate; variazione {formatDecimale(variazionePercentuale(primo.edificato_m2, ultimoOss.edificato_m2), 1)}%</dd></div>
+      )}
+      {qa != null && qb != null && (
+        <div><dt>Quota di superfici artificiali, {ccsPrimo} → {ccsUltimo}</dt><dd class="num">{formatPercentuale(qa)} → {formatPercentuale(qb)}</dd><dd class="fonte">Carta di copertura del suolo, Regione del Veneto; {formatPuntiPercentuali(qb - qa)}</dd></div>
+      )}
+    </dl>
+
+    {ghsl.length > 0 && (
+      <section>
+        <h2>La città costruita</h2>
+        <Serie id={`ghsl-${id}`} titolo="Superficie coperta da edifici (stima GHSL)" unita="ettari" formato={(v) => formatIntero(v)}
+          punti={ghsl.map((g) => ({ anno: g.anno, valore: g.edificato_m2 / 1e4, natura: g.natura }))}
+          fonte="GHS-BUILT-S R2023A, European Commission JRC, CC BY 4.0. Somma delle celle da 100 m entro i confini, con copertura frazionaria delle celle di bordo. Punti pieni: epoche osservate; vuoti: interpolate; tratteggio: proiezioni." />
+        <p class="avvertenza">La stima satellitare a 100 m sottostima il tessuto molto minuto e le coperture sopra l'acqua: va letta come andamento, non come misura catastale.</p>
+      </section>
+    )}
+
+    {ccsAnni.length > 0 && (
+      <section>
+        <h2>Copertura del suolo</h2>
+        <Composizione id={`ccs-${id}`} titolo="Composizione del territorio per classe di copertura" classi={CLASSI_CCS}
+          anni={ccsAnni.map((a) => ({ anno: Number(a), valori: t.ccs?.[a] ?? {}, ...(NOTE_CCS[a] ? { nota: NOTE_CCS[a] } : {}) }))}
+          fonte="Carta di copertura del suolo, Regione del Veneto – L.R. n. 28/76 – Formazione della Carta Tecnica Regionale (IODL 2.0). Superfici calcolate in EPSG:3035." />
+      </section>
+    )}
+
+    {ispra && ispraAnni.length > 0 && (
+      <section>
+        <h2>Suolo consumato</h2>
+        <Serie id={`ispra-${id}`} titolo="Suolo consumato nel Comune" unita="ettari" formato={(v) => formatIntero(v)} zeroBase={false}
+          punti={ispraAnni.map((a) => ({ anno: a, valore: ispra.stock_ettari[a] ?? Number.NaN, natura: 'osservazione' }))}
+          fonte="ISPRA/SNPA, Consumo di suolo — edizione 2026 (© Report ambientali SNPA, 50/2026), CC BY 4.0. Stock al termine di ciascun anno, serie ricalcolata nell'ultima edizione." />
+        <div class="scorri">
+          <table class="flussi">
+            <caption>Variazioni annue (flussi), in ettari</caption>
+            <thead><tr><th scope="col">Periodo</th><th scope="col">Consumo lordo</th><th scope="col">Ripristino</th><th scope="col">Netto</th></tr></thead>
+            <tbody>
+              {[...new Set(ispra.flussi.map((f) => `${f.da}-${f.a}`))].map((p) => {
+                const v = (voce: string) => ispra.flussi.find((f) => `${f.da}-${f.a}` === p && f.voce === voce)?.ettari;
+                return <tr><th scope="row">{p.replace('-', '–')}</th><td class="num">{formatDecimale(v('Incremento lordo'), 2)}</td><td class="num">{formatDecimale(v('Ripristino'), 2)}</td><td class="num">{formatDecimale(v('Incremento netto'), 2)}</td></tr>;
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {t.tipo !== 'comune' && comune?.censimento_2021 == null && (
+      <p class="avvertenza">I dati per municipalità non vengono mai stimati a partire dai totali comunali.</p>
+    )}
+
+    <p class="azioni"><a href={`/atlante/#t=${id}`}>Vedi sulla mappa</a> · <a href="/territori/confronta/">Confronta con un altro territorio</a> · <a href="/metodologia/">Metodo e fonti</a></p>
+  </article>
+</Base>
+<style>
+  .scheda { padding: var(--s7) var(--margine) var(--s9); max-width: 72rem; }
+  .briciole { font-size: var(--t-1); margin-bottom: var(--s4); }
+  h1 { font-size: var(--t6); font-variation-settings: 'opsz' 96; }
+  .sotto { color: var(--inchiostro-2); font-size: var(--t1); margin-top: var(--s2); }
+  .cifre { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s6) var(--s7); margin: var(--s7) 0; border-top: 1px solid var(--inchiostro); padding-top: var(--s5); }
+  .cifre dt { font-size: var(--t-1); color: var(--inchiostro-2); }
+  .cifre dd { margin: var(--s1) 0 0; }
+  .cifre dd.num { font-family: var(--serif); font-variation-settings: 'opsz' 72; font-size: var(--t4); line-height: 1.05; }
+  .cifre .fonte { font-size: 0.76rem; color: var(--inchiostro-2); }
+  section { margin-top: var(--s8); }
+  h2 { font-size: var(--t4); font-variation-settings: 'opsz' 60; margin-bottom: var(--s5); }
+  .avvertenza { font-size: var(--t-1); color: var(--inchiostro-2); border-left: 2px solid var(--ocra); padding-left: var(--s3); margin-top: var(--s4); }
+  .scorri { overflow-x: auto; margin-top: var(--s5); }
+  .flussi { border-collapse: collapse; font-size: var(--t-1); }
+  .flussi caption { text-align: left; font-weight: 600; padding-bottom: var(--s2); }
+  .flussi th, .flussi td { padding: 0.3rem 1rem 0.3rem 0; border-bottom: 1px solid var(--riga-carta); text-align: left; }
+  .flussi td.num { text-align: right; }
+  .azioni { margin-top: var(--s8); }
+</style>

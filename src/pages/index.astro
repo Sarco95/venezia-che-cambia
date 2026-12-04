@@ -1,6 +1,285 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getManifest, leggiJsonDati } from '../lib/data/manifest';
+import { CAPITOLI } from '../content/capitoli';
+import { formatEttari, formatIntero, formatPercentuale } from '../lib/format/numeri';
+import type { Indicatori } from '../lib/data/indicatori';
+
+interface Fotogramma { anno: number; natura: string; file: string }
+
+const m = await getManifest();
+const sequenza = (await leggiJsonDati<Fotogramma[]>('home/sequenza.json')) ?? [];
+const ind = m?.indicatori ? await leggiJsonDati<Indicatori>(m.indicatori) : null;
+const comune = ind?.comune;
+const municipalita = ind ? Object.entries(ind).filter(([, v]) => v.tipo === 'municipalita') : [];
+
+const g = comune?.ghsl ?? [];
+const g1975 = g.find((x) => x.anno === 1975);
+const g2020 = g.find((x) => x.anno === 2020);
+const ispraAnni = comune?.ispra ? Object.keys(comune.ispra.stock_percentuale).map(Number).sort() : [];
+const ultimoIspra = ispraAnni[ispraAnni.length - 1];
+const popCens = municipalita.reduce((s, [, v]) => s + (v.censimento_2021?.POP21 ?? 0), 0);
+
+const NATURA: Record<string, string> = {
+  osservazione: 'epoca osservata',
+  interpolazione: 'epoca interpolata dalla fonte',
+  proiezione: 'proiezione',
+};
 ---
-<Base title="Venezia che cambia" description="Atlante interattivo delle trasformazioni urbane, ambientali e sociali del Comune di Venezia." tema="scuro">
-  <h1>Venezia che cambia</h1>
+
+<Base
+  title="Venezia che cambia"
+  description="Atlante interattivo delle trasformazioni urbane, ambientali e sociali del Comune di Venezia: mappe, serie storiche e fonti pubbliche verificabili."
+  tema="scuro"
+>
+  <section class="apertura" aria-labelledby="titolo-sito" data-sequenza={sequenza.length > 1 ? 'si' : 'no'}>
+    {sequenza.length > 0 && (
+      <div class="apertura__immagini" aria-hidden="true">
+        {sequenza.map((f, i) => (
+          <img src={`/data/${f.file}`} alt="" width="1600" height="1200" decoding="async" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} data-anno={f.anno} data-natura={NATURA[f.natura] ?? f.natura} class:list={['fotogramma', { 'fotogramma--attivo': i === sequenza.length - 1 }]} />
+        ))}
+      </div>
+    )}
+    <div class="apertura__anno" aria-hidden="true">
+      <span class="apertura__cifra num">{sequenza[sequenza.length - 1]?.anno ?? ''}</span>
+      <span class="apertura__natura">{sequenza.length ? NATURA[sequenza[sequenza.length - 1]!.natura] : ''}</span>
+    </div>
+    <div class="apertura__testo">
+      <h1 id="titolo-sito">Venezia che cambia</h1>
+      <p class="apertura__payoff">Il tempo lascia tracce. I dati le rendono visibili.</p>
+      <p class="apertura__desc">
+        Un atlante delle trasformazioni del Comune di Venezia — centro storico, isole, laguna e terraferma — costruito
+        solo con dati pubblici, di cui ogni mappa dichiara fonte, anno e precisione.
+      </p>
+      <a class="invito" href="/atlante/">Esplora l'atlante</a>
+    </div>
+    {sequenza.length > 0 && (
+      <p class="apertura__fonte">
+        Superficie edificata stimata dal Global Human Settlement Layer (JRC, CC BY 4.0) entro i confini Istat del Comune.
+        Celle di 100 m; il passaggio tra le date è una dissolvenza grafica, non una ricostruzione.
+      </p>
+    )}
+    <button type="button" class="apertura__salta" hidden>Salta l'introduzione</button>
+  </section>
+
+  <section class="sezione domande" aria-labelledby="titolo-domande">
+    <h2 id="titolo-domande">Sei domande sulla città</h2>
+    <ol class="domande__elenco">
+      {CAPITOLI.map((c) => (
+        <li>
+          <a href={`/trasformazioni/${c.slug}/`}>
+            <span class="domande__num num">{c.numero}</span>
+            <span class="domande__titolo">{c.titolo}</span>
+            <span class="domande__domanda">{c.domanda}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {comune && (
+    <section class="sezione misure" aria-labelledby="titolo-misure">
+      <h2 id="titolo-misure">Alcune misure</h2>
+      <dl class="misure__elenco">
+        {g1975 && g2020 && (
+          <div>
+            <dt>Superficie coperta da edifici nel Comune</dt>
+            <dd>
+              <span class="misura num">{formatEttari(g1975.edificato_m2)}</span> nel 1975, <span class="misura num">{formatEttari(g2020.edificato_m2)}</span> nel 2020
+            </dd>
+            <dd class="misure__fonte">GHSL GHS-BUILT-S R2023A, stima a 100 m. Il 2020 è un'epoca interpolata dalla fonte.</dd>
+          </div>
+        )}
+        {ultimoIspra && comune.ispra && (
+          <div>
+            <dt>Suolo consumato nel {ultimoIspra}</dt>
+            <dd>
+              <span class="misura num">{formatPercentuale(comune.ispra.stock_percentuale[ultimoIspra])}</span> del territorio comunale,{' '}
+              <span class="num">{formatIntero(comune.ispra.stock_ettari[ultimoIspra])}</span> ettari
+            </dd>
+            <dd class="misure__fonte">ISPRA/SNPA, Consumo di suolo — edizione 2026.</dd>
+          </div>
+        )}
+        {popCens > 0 && (
+          <div>
+            <dt>Residenti al censimento permanente 2021</dt>
+            <dd><span class="misura num">{formatIntero(popCens)}</span> nelle sei municipalità</dd>
+            <dd class="misure__fonte">Istat, basi territoriali 2021, aree subcomunali.</dd>
+          </div>
+        )}
+      </dl>
+    </section>
+  )}
+
+  {municipalita.length > 0 && (
+    <section class="sezione municipalita" aria-labelledby="titolo-munic">
+      <h2 id="titolo-munic">Il tuo quartiere</h2>
+      <p>Le sei municipalità del Comune: per ciascuna, superficie, popolazione, costruito e copertura del suolo nel tempo.</p>
+      <ul class="municipalita__elenco">
+        {municipalita.map(([id, v]) => (
+          <li><a href={`/territori/${id}/`}>{v.nome}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
+
+<style>
+  .apertura {
+    position: relative;
+    min-height: calc(100svh - 3.6rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: end;
+    overflow: hidden;
+    color: var(--carta);
+    isolation: isolate;
+  }
+  .apertura__immagini { position: absolute; inset: 0; z-index: -1; }
+  .fotogramma {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: 60% 50%;
+    opacity: 0; transition: opacity 0.9s var(--ease);
+    image-rendering: pixelated;
+  }
+  .fotogramma--attivo { opacity: 0.92; }
+  .apertura::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(to right, rgb(21 28 32 / 0.92) 0%, rgb(21 28 32 / 0.55) 42%, rgb(21 28 32 / 0) 70%);
+  }
+  .apertura__anno {
+    position: absolute; right: var(--margine); top: var(--s6);
+    text-align: right; pointer-events: none;
+  }
+  .apertura__cifra {
+    display: block;
+    font-family: var(--serif);
+    font-variation-settings: 'opsz' 96;
+    font-weight: 400;
+    font-size: var(--t-display);
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    color: var(--ocra);
+  }
+  .apertura__natura { font-size: var(--t-1); color: var(--carta-2); }
+  .apertura__testo {
+    padding: var(--s8) var(--margine) var(--s7);
+    max-width: 44rem;
+  }
+  .apertura h1 {
+    font-size: clamp(3rem, 8.5vw, 7.4rem);
+    font-variation-settings: 'opsz' 96;
+    font-weight: 500;
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+  }
+  .apertura__payoff {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--t2);
+    font-variation-settings: 'opsz' 30;
+    margin: var(--s4) 0 var(--s5);
+  }
+  .apertura__desc { color: var(--carta-2); max-width: 36rem; }
+  .invito {
+    display: inline-flex; align-items: center; min-height: 48px;
+    padding: 0 var(--s5);
+    margin-top: var(--s3);
+    background: var(--carta); color: var(--inchiostro);
+    text-decoration: none; font-weight: 600;
+  }
+  .invito:hover { background: var(--ocra); }
+  .apertura__fonte {
+    position: absolute; right: var(--margine); bottom: var(--s4);
+    max-width: 26rem; margin: 0; text-align: right;
+    font-size: 0.74rem; color: var(--grafite);
+  }
+  .apertura__salta {
+    position: absolute; right: var(--margine); bottom: 4.6rem;
+    min-height: 44px; padding: 0 var(--s4);
+    background: transparent; border: 1px solid var(--carta); color: var(--carta); cursor: pointer;
+  }
+  /* durante la sequenza, il testo compare solo alla fine */
+  .apertura.in-sequenza .apertura__testo { opacity: 0; transform: translateY(0.6rem); }
+  .apertura__testo { transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+
+  .sezione { padding: var(--s9) var(--margine); border-top: 1px solid var(--riga); }
+  .sezione h2 { font-size: var(--t5); font-variation-settings: 'opsz' 72; margin-bottom: var(--s6); max-width: 18ch; }
+
+  .domande__elenco { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+  .domande__elenco li { border-top: 1px solid var(--riga); }
+  .domande__elenco li:last-child { border-bottom: 1px solid var(--riga); }
+  .domande__elenco a {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 18rem) minmax(0, 1fr);
+    gap: var(--s5);
+    align-items: baseline;
+    padding: var(--s5) 0;
+    text-decoration: none;
+  }
+  .domande__elenco a:hover .domande__domanda { color: var(--ocra); }
+  .domande__num { font-family: var(--serif); font-size: var(--t3); color: var(--grafite); }
+  .domande__titolo { font-weight: 600; }
+  .domande__domanda { font-family: var(--serif); font-size: var(--t2); font-variation-settings: 'opsz' 40; line-height: 1.2; transition: color 0.2s; }
+
+  .misure__elenco { margin: 0; display: grid; gap: var(--s7); }
+  .misure__elenco > div { display: grid; gap: var(--s2); max-width: 52rem; }
+  .misure__elenco dt { color: var(--carta-2); }
+  .misure__elenco dd { margin: 0; font-size: var(--t1); }
+  .misura { font-family: var(--serif); font-variation-settings: 'opsz' 96; font-size: var(--t5); color: var(--carta); line-height: 1; }
+  .misure__fonte { font-size: var(--t-1) !important; color: var(--grafite); }
+
+  .municipalita__elenco { list-style: none; padding: 0; margin: var(--s5) 0 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); }
+  .municipalita__elenco a { font-family: var(--serif); font-size: var(--t2); font-variation-settings: 'opsz' 40; text-decoration-color: var(--verde-barena); }
+
+  @media (max-width: 48rem) {
+    .apertura::after { background: linear-gradient(to top, rgb(21 28 32 / 0.95) 0%, rgb(21 28 32 / 0.6) 55%, rgb(21 28 32 / 0.2) 100%); }
+    .apertura__fonte { position: static; text-align: left; padding: 0 var(--margine) var(--s5); }
+    .apertura__salta { bottom: auto; top: var(--s4); }
+    .domande__elenco a { grid-template-columns: 2.5rem 1fr; }
+    .domande__domanda { grid-column: 2; }
+  }
+</style>
+
+<script>
+  // Apertura: dissolvenze tra epoche documentate, una sola volta per visitatore, sempre saltabile.
+  const sez = document.querySelector<HTMLElement>('.apertura');
+  const frames = [...document.querySelectorAll<HTMLImageElement>('.fotogramma')];
+  const cifra = document.querySelector('.apertura__cifra');
+  const natura = document.querySelector('.apertura__natura');
+  const salta = document.querySelector<HTMLButtonElement>('.apertura__salta');
+  const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const connLenta = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  let vista = false;
+  try { vista = localStorage.getItem('vcc-apertura') === '1'; } catch { /* storage non disponibile */ }
+
+  const mostra = (i: number) => {
+    frames.forEach((f, k) => f.classList.toggle('fotogramma--attivo', k === i));
+    const f = frames[i];
+    if (f && cifra && natura) { cifra.textContent = f.dataset.anno ?? ''; natura.textContent = f.dataset.natura ?? ''; }
+  };
+  let timer = 0;
+  const fine = () => {
+    window.clearTimeout(timer);
+    mostra(frames.length - 1);
+    sez?.classList.remove('in-sequenza');
+    if (salta) salta.hidden = true;
+    try { localStorage.setItem('vcc-apertura', '1'); } catch { /* ignora */ }
+  };
+
+  if (sez && frames.length > 1 && !ridotto && !vista && !connLenta) {
+    sez.classList.add('in-sequenza');
+    if (salta) { salta.hidden = false; salta.addEventListener('click', fine); }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fine(); }, { once: true });
+    let i = 0;
+    mostra(0);
+    const passo = () => {
+      i += 1;
+      if (i >= frames.length) { fine(); return; }
+      mostra(i);
+      timer = window.setTimeout(passo, i === frames.length - 1 ? 1400 : 1900);
+    };
+    // attende che le immagini siano pronte per evitare schermate vuote
+    Promise.all(frames.map((f) => f.decode().catch(() => undefined))).then(() => { timer = window.setTimeout(passo, 1600); });
+  }
+</script>

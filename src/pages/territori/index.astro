@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getIndicatori } from '../../lib/data/territori';
+import { formatDecimale, formatIntero } from '../../lib/format/numeri';
+
+const ind = await getIndicatori();
+const voci = ind ? Object.entries(ind) : [];
+const munic = voci.filter(([, v]) => v.tipo === 'municipalita');
+---
+<Base title="Il tuo quartiere" description="Schede delle sei municipalità del Comune di Venezia: superficie, residenti, costruito e copertura del suolo nel tempo, con le fonti." corrente="territori">
+  <article class="pagina">
+    <h1>Il tuo quartiere</h1>
+    <p class="intro">
+      Le schede sono costruite per le sei municipalità e per l'intero Comune, gli unici livelli per cui esistono
+      confini ufficiali riutilizzabili e dati confrontabili. Per i quartieri e le località, i dati verranno aggiunti
+      solo dove le serie comunali lo consentono, senza attribuire a un quartiere i valori della sua municipalità.
+    </p>
+    {munic.length > 0 ? (
+      <>
+        <div class="scorri">
+          <table class="elenco">
+            <caption>Le municipalità al censimento permanente 2021</caption>
+            <thead>
+              <tr><th scope="col">Territorio</th><th scope="col">Superficie</th><th scope="col">Residenti 2021</th><th scope="col">Abitanti per km²</th><th scope="col">Edifici 2021</th></tr>
+            </thead>
+            <tbody>
+              {munic.map(([id, v]) => {
+                const pop = v.censimento_2021?.POP21;
+                return (
+                  <tr>
+                    <th scope="row"><a href={`/territori/${id}/`}>{v.nome}</a></th>
+                    <td class="num">{formatDecimale(v.area_km2, 1)} km²</td>
+                    <td class="num">{formatIntero(pop)}</td>
+                    <td class="num">{pop != null ? formatIntero(pop / v.area_km2) : 'n.d.'}</td>
+                    <td class="num">{formatIntero(v.censimento_2021?.EDI21)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p class="nota">
+          La superficie è quella amministrativa e comprende acque lagunari e specchi d'acqua: per questo la densità
+          di Venezia insulare e del Lido appare più bassa di quella del solo tessuto costruito. Fonte: Istat, basi
+          territoriali 2021 (aree subcomunali), CC BY 4.0; superfici calcolate in proiezione equivalente EPSG:3035.
+        </p>
+        <p><a href="/territori/comune/">Scheda dell'intero Comune</a> · <a href="/territori/confronta/">Confronta due territori</a></p>
+      </>
+    ) : (
+      <p>Le schede territoriali si attivano quando i confini e gli indicatori sono stati acquisiti e validati.</p>
+    )}
+  </article>
+</Base>
+<style>
+  .pagina { padding: var(--s8) var(--margine); max-width: 72rem; }
+  h1 { font-size: var(--t6); font-variation-settings: 'opsz' 96; margin-bottom: var(--s5); }
+  .intro { font-size: var(--t1); }
+  .scorri { overflow-x: auto; margin: var(--s6) 0 var(--s3); }
+  table { border-collapse: collapse; min-width: 40rem; width: 100%; }
+  caption { text-align: left; font-weight: 600; padding-bottom: var(--s3); }
+  th, td { padding: var(--s3) var(--s4) var(--s3) 0; border-bottom: 1px solid var(--riga-carta); text-align: left; }
+  td.num { text-align: right; }
+  thead th { font-weight: 600; font-size: var(--t-1); }
+  tbody th a { font-family: var(--serif); font-size: var(--t1); font-variation-settings: 'opsz' 30; }
+  .nota { font-size: var(--t-1); color: var(--inchiostro-2); }
+</style>
