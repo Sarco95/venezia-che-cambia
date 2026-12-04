@@ -134,7 +134,7 @@ const voci = ind ? Object.entries(ind).map(([id, v]) => ({ id, nome: v.nome })) 
   import type { Indicatori } from '../../lib/data/indicatori';
   const el = document.getElementById('dati-confronto');
   const form = document.querySelector<HTMLFormElement>('.scelta');
-  const tab = document.getElementById('tabella-confronto');
+  const tab = document.getElementById('tabella-confronto') as HTMLTableElement | null;
   if (el && form && tab) {
     const dati = JSON.parse(el.textContent ?? '{}') as Indicatori;
     const disegna = () => {

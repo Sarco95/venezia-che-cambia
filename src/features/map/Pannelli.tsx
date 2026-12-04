@@ -28,10 +28,13 @@ const NATURA: Record<Istante['natura'], { testo: string; spiegazione: string }> 
 export function Cartiglio({
   layer,
   istante,
+  istanteB,
   fonti,
 }: {
   layer: Layer;
   istante: Istante;
+  /** in modalità confronto: l'istante mostrato a destra */
+  istanteB?: Istante | undefined;
   fonti: Fonte[];
 }) {
   // su schermi stretti la legenda vive dentro il cartiglio espanso
@@ -43,9 +46,19 @@ export function Cartiglio({
       className={`cartiglio${aperto ? ' cartiglio--aperto' : ''}`}
       aria-label="Cartiglio: fonte e qualità del dato"
     >
-      <div className="cartiglio__anno num" aria-live="polite">
-        {istante.etichetta ?? istante.anno}
-      </div>
+      {(() => {
+        const testo = istanteB
+          ? `${istante.etichetta ?? istante.anno} | ${istanteB.etichetta ?? istanteB.anno}`
+          : String(istante.etichetta ?? istante.anno);
+        return (
+          <div
+            className={`cartiglio__anno num${testo.length > 4 ? ' cartiglio__anno--lungo' : ''}`}
+            aria-live="polite"
+          >
+            {testo}
+          </div>
+        );
+      })()}
       <dl className="cartiglio__righe">
         <div>
           <dt>Livello</dt>
@@ -54,8 +67,10 @@ export function Cartiglio({
         <div className={`cartiglio__natura cartiglio__natura--${istante.natura}`}>
           <dt>Natura</dt>
           <dd>
-            {natura.testo}
-            <span className="cartiglio__spiega">{natura.spiegazione}</span>
+            {istanteB
+              ? `${istante.anno}: ${natura.testo.toLowerCase()}; ${istanteB.anno}: ${NATURA[istanteB.natura].testo.toLowerCase()}`
+              : natura.testo}
+            {!istanteB && <span className="cartiglio__spiega">{natura.spiegazione}</span>}
           </dd>
         </div>
         <div>

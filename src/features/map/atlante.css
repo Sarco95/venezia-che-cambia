@@ -171,6 +171,10 @@
   padding-bottom: var(--s2);
   margin-bottom: var(--s2);
 }
+.cartiglio__anno--lungo {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  white-space: nowrap;
+}
 .cartiglio__righe {
   margin: 0;
   display: grid;

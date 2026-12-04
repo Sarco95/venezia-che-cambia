@@ -381,7 +381,14 @@ export default function Atlante({
           </button>
         </div>
 
-        {istante && <Cartiglio layer={layer} istante={istante} fonti={fonti} />}
+        {istante && (
+          <Cartiglio
+            layer={layer}
+            istante={istante}
+            istanteB={confronto ? istanteB : undefined}
+            fonti={fonti}
+          />
+        )}
         <div className="atlante__legenda">
           <Legenda legenda={layer.legenda} />
           <p className="atlante__attribuzione">

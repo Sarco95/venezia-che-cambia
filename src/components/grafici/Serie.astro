@@ -46,7 +46,7 @@ const proiez = validi.filter(
 );
 const tickY = y.ticks(4);
 const anni = validi.map((p) => p.anno);
-const tickX = anni.length <= 8 ? anni : anni.filter((a, i) => i % 2 === 0 || i === anni.length - 1);
+const tickX = anni.length <= 8 ? anni : anni.filter((_, i) => i % 2 === 0 || i === anni.length - 1);
 const NATURA: Record<string, string> = {
   osservazione: 'osservato',
   interpolazione: 'interpolato',
