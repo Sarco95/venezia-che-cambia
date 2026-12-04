@@ -105,6 +105,36 @@ def _asc_venezia(zip_path: Path, livello_shp: str | None = None):
     return v, {"shp": shp, "campi": list(g.columns), "crs": str(g.crs)}
 
 
+# Composizione delle municipalità (dal 2005) per quartieri 1997–2005, secondo la legenda ufficiale
+# «Comune di Venezia – Circoscrizioni territoriali» (LEGENDA_municipalità_quartieri.ods, Servizio
+# Statistica). Le chiavi sono parti distintive dei nomi Istat 2011 dei quartieri.
+QUARTIERE_IN_MUNICIPALITA = {
+    "San Marco": "m1", "Dorsoduro": "m1", "Murano": "m1", "Burano": "m1",
+    "Lido": "m2", "Pellestrina": "m2",
+    "Favaro": "m3",
+    "Carpenedo": "m4", "Mestre Centro": "m4",
+    "Cipressina": "m5", "Chirignago": "m5",
+    "Marghera": "m6",
+}
+
+
+def _quartieri_in_municipalita(q):
+    """Aggrega i 12 quartieri Istat 2011 nelle 6 municipalità secondo la legenda comunale."""
+    def mappa(nome: str) -> str:
+        trovati = {m for k, m in QUARTIERE_IN_MUNICIPALITA.items() if k.lower() in nome.lower()}
+        if len(trovati) != 1:
+            raise ValueError(f"quartiere non attribuibile in modo univoco: {nome!r} → {trovati}")
+        return trovati.pop()
+
+    q = q.copy()
+    q["id_quartiere"] = q["id"]
+    q["id"] = q["nome"].map(mappa)
+    if set(q["id"]) != {f"m{i}" for i in range(1, 7)}:
+        raise ValueError(f"la composizione non copre le 6 municipalità: {sorted(set(q['id']))}")
+    composizione = q.groupby("id")["nome"].apply(list).to_dict()
+    return q, composizione
+
+
 def confini_municipalita(comune, munic) -> dict:
     """File dei confini delle municipalità richiesti dalla proprietaria (4/12/2026).
 
@@ -143,6 +173,24 @@ def confini_municipalita(comune, munic) -> dict:
         # aggregazione delle parti multiple della stessa municipalità (isole ed enclave preservate)
         g = g.dissolve(by="id", aggfunc={"nome": "first"}).reset_index()
         g["geometry"] = g.geometry.make_valid()
+        if anno == "2011" and len(g) == 12:
+            # Istat 2011 per Venezia pubblica i 12 quartieri: si salvano e si aggregano in municipalità
+            qq = g.copy()
+            qq["area_amministrativa_km2"] = (qq.to_crs(CRS_AREA).area / 1e6).round(4).values
+            qq.to_crs("EPSG:4326")[["id", "nome", "area_amministrativa_km2", "geometry"]].to_file(
+                out / "quartieri_venezia_2011.geojson", driver="GeoJSON", COORDINATE_PRECISION=7)
+            q2, composizione = _quartieri_in_municipalita(g)
+            nomi21 = dict(zip(munic["id"], munic["nome"]))
+            g = q2.dissolve(by="id").reset_index()[["id", "geometry"]]
+            g["nome"] = g["id"].map(nomi21)
+            g["geometry"] = g.geometry.make_valid()
+            meta["quartieri_2011"] = {
+                "file": "quartieri_venezia_2011.geojson",
+                "nota": "Istat ASC 2011 per Venezia: 12 quartieri della delimitazione 1997–2005",
+                "composizione_municipalita": composizione,
+                "fonte_composizione": "Comune di Venezia, Servizio Statistica: legenda «Circoscrizioni territoriali» (LEGENDA_municipalità_quartieri.ods)",
+            }
+            log("confini_municipalita", "ok", anno=2011, quartieri=12, composizione=composizione)
         if len(g) != 6:
             if anno == "2021":
                 raise ValueError(f"{anno}: attese 6 municipalità, trovate {len(g)}")
@@ -164,7 +212,8 @@ def confini_municipalita(comune, munic) -> dict:
         g.to_crs("EPSG:4326")[["id", "nome", "area_amministrativa_km2", "parti", "geometry"]].to_file(
             dst, driver="GeoJSON", COORDINATE_PRECISION=7)
         meta["versioni"][anno] = {
-            "fonte": "Istat, basi territoriali — aree subcomunali (livello 1)",
+            "fonte": "Istat, basi territoriali — aree subcomunali (livello 1)" if anno == "2021" else
+                     "Istat, aree subcomunali 2011 (12 quartieri) aggregate in municipalità secondo la legenda comunale",
             "licenza": "CC BY 4.0", "attribuzione": "Fonte: Istat",
             "archivio": z.name, "sha256_archivio": hashlib.sha256(z.read_bytes()).hexdigest(),
             "shapefile": info["shp"], "crs_originale": info["crs"], "campi_originali": info["campi"],
