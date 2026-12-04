@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generato_il": "2026-12-04T19:06:47+00:00",
- "build_id": "47404120507",
+ "generato_il": "2026-12-04T19:58:35+00:00",
+ "build_id": "47411633569",
  "fonti": [
   {
    "id": "ghsl-built-s",
@@ -78,6 +78,21 @@
    "url_licenza": "https://www.dati.gov.it/content/italian-open-data-license-v20",
    "periodo": "2007, 2012, 2015, 2018, 2020, 2021, 2022, 2023",
    "note": "Licenza IODL 2.0 verificata nei metadati per il 2012; da confermare anno per anno.",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
+   "id": "cve-popolazione",
+   "nome": "Serie storiche della popolazione residente (anagrafe comunale)",
+   "ente": "Comune di Venezia — Servizio Elettorale e Leva Militare, Statistica",
+   "url_pagina": "https://www.comune.venezia.it/it/content/serie-storiche",
+   "licenza": "Riproduzione consentita con citazione della fonte",
+   "attribuzione": "Comune di Venezia - Servizio Elettorale e Leva Militare, Statistica",
+   "redistribuibile": true,
+   "url_download": "https://www.comune.venezia.it/sites/comune.venezia.it/files/page/files/A01_T01_ST_Pop_zone_1871_2025.ods",
+   "url_licenza": "https://www.comune.venezia.it/it/content/statistica-statistiche-popolazione-0",
+   "periodo": "1871–2025 (zone); 1997–2025 (quartieri); 2001–2025 (località)",
+   "note": "Popolazione anagrafica, non censuaria (1871–1936 di fonte censuaria). File caricati a mano: il sito comunale blocca i download automatici.",
    "acquisito_il": "2026-12-04",
    "stato": "acquisita e validata"
   },
@@ -265,51 +280,43 @@
      "anno": 2007,
      "natura": "osservazione",
      "sorgente": "ccs/ccs_2007.pmtiles",
-     "risoluzione_m": 10,
      "note": "Edizione con metodologia e legenda diverse dalle successive: le variazioni rispetto al 2012 possono dipendere dal metodo."
     },
     {
      "anno": 2012,
      "natura": "osservazione",
-     "sorgente": "ccs/ccs_2012.pmtiles",
-     "risoluzione_m": 5
+     "sorgente": "ccs/ccs_2012.pmtiles"
     },
     {
      "anno": 2015,
      "natura": "osservazione",
-     "sorgente": "ccs/ccs_2015.pmtiles",
-     "risoluzione_m": 5
+     "sorgente": "ccs/ccs_2015.pmtiles"
     },
     {
      "anno": 2018,
      "natura": "osservazione",
-     "sorgente": "ccs/ccs_2018.pmtiles",
-     "risoluzione_m": 5
+     "sorgente": "ccs/ccs_2018.pmtiles"
     },
     {
      "anno": 2020,
      "natura": "osservazione",
-     "sorgente": "ccs/ccs_2020.pmtiles",
-     "risoluzione_m": 5
+     "sorgente": "ccs/ccs_2020.pmtiles"
     },
     {
      "anno": 2021,
      "natura": "osservazione",
      "sorgente": "ccs/ccs_2021.pmtiles",
-     "risoluzione_m": 5,
      "note": "Dal 2021 la banda dati usa la nuova struttura Corine a 5 livelli: confrontare con cautela con gli anni precedenti."
     },
     {
      "anno": 2022,
      "natura": "osservazione",
-     "sorgente": "ccs/ccs_2022.pmtiles",
-     "risoluzione_m": 5
+     "sorgente": "ccs/ccs_2022.pmtiles"
     },
     {
      "anno": 2023,
      "natura": "osservazione",
-     "sorgente": "ccs/ccs_2023.pmtiles",
-     "risoluzione_m": 5
+     "sorgente": "ccs/ccs_2023.pmtiles"
     }
    ],
    "legenda": {

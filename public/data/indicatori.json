@@ -135,6 +135,13 @@
     "5": 21248.98
    }
   },
+  "superfici": {
+   "anno": 2023,
+   "fonte": "rv-ccs",
+   "terre_km2": 151.845,
+   "zone_umide_km2": 53.69,
+   "acque_km2": 212.49
+  },
   "ispra": {
    "stock_ettari": {
     "2006": 6662.3,
@@ -402,6 +409,510 @@
      "ettari": 0.0
     }
    ]
+  },
+  "popolazione_anagrafe": {
+   "serie": {
+    "1871": {
+     "centro_storico": 128787,
+     "estuario": 19457,
+     "terraferma": 16356,
+     "totale": 164600
+    },
+    "1881": {
+     "centro_storico": 129851,
+     "estuario": 18512,
+     "terraferma": 17045,
+     "totale": 165408
+    },
+    "1901": {
+     "centro_storico": 146682,
+     "estuario": 21064,
+     "terraferma": 20597,
+     "totale": 188343
+    },
+    "1911": {
+     "centro_storico": 154891,
+     "estuario": 23670,
+     "terraferma": 28580,
+     "totale": 207141
+    },
+    "1921": {
+     "centro_storico": 159262,
+     "estuario": 26769,
+     "terraferma": 37419,
+     "totale": 223450
+    },
+    "1931": {
+     "centro_storico": 163559,
+     "estuario": 32826,
+     "terraferma": 53937,
+     "totale": 250322
+    },
+    "1936": {
+     "centro_storico": 163849,
+     "estuario": 34520,
+     "terraferma": 65658,
+     "totale": 264027
+    },
+    "1951": {
+     "centro_storico": 174808,
+     "estuario": 44037,
+     "terraferma": 96966,
+     "totale": 315811
+    },
+    "1952": {
+     "centro_storico": 174448,
+     "estuario": 44543,
+     "terraferma": 100124,
+     "totale": 319115
+    },
+    "1953": {
+     "centro_storico": 172195,
+     "estuario": 45368,
+     "terraferma": 105018,
+     "totale": 322581
+    },
+    "1954": {
+     "centro_storico": 170446,
+     "estuario": 45875,
+     "terraferma": 110232,
+     "totale": 326553
+    },
+    "1955": {
+     "centro_storico": 167069,
+     "estuario": 46615,
+     "terraferma": 115777,
+     "totale": 329461
+    },
+    "1956": {
+     "centro_storico": 162834,
+     "estuario": 47126,
+     "terraferma": 122015,
+     "totale": 331975
+    },
+    "1957": {
+     "centro_storico": 158466,
+     "estuario": 47624,
+     "terraferma": 129629,
+     "totale": 335719
+    },
+    "1958": {
+     "centro_storico": 154268,
+     "estuario": 48120,
+     "terraferma": 137469,
+     "totale": 339857
+    },
+    "1959": {
+     "centro_storico": 150242,
+     "estuario": 48823,
+     "terraferma": 145282,
+     "totale": 344347
+    },
+    "1960": {
+     "centro_storico": 145402,
+     "estuario": 49025,
+     "terraferma": 152575,
+     "totale": 347002
+    },
+    "1961": {
+     "centro_storico": 137150,
+     "estuario": 49702,
+     "terraferma": 161035,
+     "totale": 347887
+    },
+    "1962": {
+     "centro_storico": 132148,
+     "estuario": 50026,
+     "terraferma": 168201,
+     "totale": 350375
+    },
+    "1963": {
+     "centro_storico": 129468,
+     "estuario": 50099,
+     "terraferma": 176094,
+     "totale": 355661
+    },
+    "1964": {
+     "centro_storico": 126808,
+     "estuario": 50388,
+     "terraferma": 183045,
+     "totale": 360241
+    },
+    "1965": {
+     "centro_storico": 123733,
+     "estuario": 51079,
+     "terraferma": 188907,
+     "totale": 363719
+    },
+    "1966": {
+     "centro_storico": 121309,
+     "estuario": 51125,
+     "terraferma": 193314,
+     "totale": 365748
+    },
+    "1967": {
+     "centro_storico": 118889,
+     "estuario": 51205,
+     "terraferma": 196720,
+     "totale": 366814
+    },
+    "1968": {
+     "centro_storico": 116270,
+     "estuario": 51117,
+     "terraferma": 200445,
+     "totale": 367832
+    },
+    "1969": {
+     "centro_storico": 113587,
+     "estuario": 51142,
+     "terraferma": 202902,
+     "totale": 367631
+    },
+    "1970": {
+     "centro_storico": 111550,
+     "estuario": 50729,
+     "terraferma": 205249,
+     "totale": 367528
+    },
+    "1971": {
+     "centro_storico": 108426,
+     "estuario": 48747,
+     "terraferma": 205829,
+     "totale": 363002
+    },
+    "1972": {
+     "centro_storico": 106516,
+     "estuario": 49339,
+     "terraferma": 207685,
+     "totale": 363540
+    },
+    "1973": {
+     "centro_storico": 106806,
+     "estuario": 49755,
+     "terraferma": 209640,
+     "totale": 366201
+    },
+    "1974": {
+     "centro_storico": 105656,
+     "estuario": 49864,
+     "terraferma": 209911,
+     "totale": 365431
+    },
+    "1975": {
+     "centro_storico": 104206,
+     "estuario": 49670,
+     "terraferma": 210674,
+     "totale": 364550
+    },
+    "1976": {
+     "centro_storico": 102269,
+     "estuario": 49713,
+     "terraferma": 210512,
+     "totale": 362494
+    },
+    "1977": {
+     "centro_storico": 100608,
+     "estuario": 49690,
+     "terraferma": 209995,
+     "totale": 360293
+    },
+    "1978": {
+     "centro_storico": 99189,
+     "estuario": 49642,
+     "terraferma": 209435,
+     "totale": 358266
+    },
+    "1979": {
+     "centro_storico": 97280,
+     "estuario": 49632,
+     "terraferma": 208953,
+     "totale": 355865
+    },
+    "1980": {
+     "centro_storico": 95222,
+     "estuario": 49420,
+     "terraferma": 207811,
+     "totale": 352453
+    },
+    "1981": {
+     "centro_storico": 93598,
+     "estuario": 49203,
+     "terraferma": 206707,
+     "totale": 349508
+    },
+    "1982": {
+     "centro_storico": 92118,
+     "estuario": 49295,
+     "terraferma": 204817,
+     "totale": 346230
+    },
+    "1983": {
+     "centro_storico": 90414,
+     "estuario": 49108,
+     "terraferma": 203115,
+     "totale": 342637
+    },
+    "1984": {
+     "centro_storico": 87936,
+     "estuario": 48885,
+     "terraferma": 201429,
+     "totale": 338250
+    },
+    "1985": {
+     "centro_storico": 86072,
+     "estuario": 48584,
+     "terraferma": 200084,
+     "totale": 334740
+    },
+    "1986": {
+     "centro_storico": 84355,
+     "estuario": 48317,
+     "terraferma": 198577,
+     "totale": 331249
+    },
+    "1987": {
+     "centro_storico": 82703,
+     "estuario": 47972,
+     "terraferma": 196851,
+     "totale": 327526
+    },
+    "1988": {
+     "centro_storico": 80988,
+     "estuario": 47676,
+     "terraferma": 195498,
+     "totale": 324162
+    },
+    "1989": {
+     "centro_storico": 79487,
+     "estuario": 47480,
+     "terraferma": 193894,
+     "totale": 320861
+    },
+    "1990": {
+     "centro_storico": 78165,
+     "estuario": 47271,
+     "terraferma": 192270,
+     "totale": 317706
+    },
+    "1991": {
+     "centro_storico": 76644,
+     "estuario": 47057,
+     "terraferma": 190136,
+     "totale": 313837
+    },
+    "1992": {
+     "centro_storico": 75159,
+     "estuario": 46911,
+     "terraferma": 187783,
+     "totale": 309853
+    },
+    "1993": {
+     "centro_storico": 73149,
+     "estuario": 46448,
+     "terraferma": 184885,
+     "totale": 304482
+    },
+    "1994": {
+     "centro_storico": 72037,
+     "estuario": 46186,
+     "terraferma": 183294,
+     "totale": 301517
+    },
+    "1995": {
+     "centro_storico": 71053,
+     "estuario": 45840,
+     "terraferma": 182072,
+     "totale": 298965
+    },
+    "1996": {
+     "centro_storico": 69906,
+     "estuario": 45651,
+     "terraferma": 180899,
+     "totale": 296456
+    },
+    "1997": {
+     "centro_storico": 68600,
+     "estuario": 45382,
+     "terraferma": 179745,
+     "totale": 293727
+    },
+    "1998": {
+     "centro_storico": 67838,
+     "estuario": 45063,
+     "terraferma": 178630,
+     "totale": 291531
+    },
+    "1999": {
+     "centro_storico": 66945,
+     "estuario": 32845,
+     "terraferma": 177515,
+     "totale": 277305
+    },
+    "2000": {
+     "centro_storico": 66386,
+     "estuario": 32451,
+     "terraferma": 176531,
+     "totale": 275368
+    },
+    "2001": {
+     "centro_storico": 65695,
+     "estuario": 32183,
+     "terraferma": 176290,
+     "totale": 274168
+    },
+    "2002": {
+     "centro_storico": 64076,
+     "estuario": 31767,
+     "terraferma": 174915,
+     "totale": 270758
+    },
+    "2003": {
+     "centro_storico": 63947,
+     "estuario": 31670,
+     "terraferma": 176046,
+     "totale": 271663
+    },
+    "2004": {
+     "centro_storico": 63353,
+     "estuario": 31393,
+     "terraferma": 176505,
+     "totale": 271251
+    },
+    "2005": {
+     "centro_storico": 62296,
+     "estuario": 31035,
+     "terraferma": 176449,
+     "totale": 269780
+    },
+    "2006": {
+     "centro_storico": 61611,
+     "estuario": 30702,
+     "terraferma": 176621,
+     "totale": 268934
+    },
+    "2007": {
+     "centro_storico": 60755,
+     "estuario": 30589,
+     "terraferma": 177649,
+     "totale": 268993
+    },
+    "2008": {
+     "centro_storico": 60311,
+     "estuario": 30415,
+     "terraferma": 179372,
+     "totale": 270098
+    },
+    "2009": {
+     "centro_storico": 59942,
+     "estuario": 30197,
+     "terraferma": 180662,
+     "totale": 270801
+    },
+    "2010": {
+     "centro_storico": 59621,
+     "estuario": 29933,
+     "terraferma": 181330,
+     "totale": 270884
+    },
+    "2011": {
+     "centro_storico": 58991,
+     "estuario": 29693,
+     "terraferma": 181905,
+     "totale": 270589
+    },
+    "2012": {
+     "centro_storico": 58215,
+     "estuario": 29418,
+     "terraferma": 181494,
+     "totale": 269127
+    },
+    "2013": {
+     "centro_storico": 56683,
+     "estuario": 29054,
+     "terraferma": 179149,
+     "totale": 264886
+    },
+    "2014": {
+     "centro_storico": 56311,
+     "estuario": 28792,
+     "terraferma": 179476,
+     "totale": 264579
+    },
+    "2015": {
+     "centro_storico": 55589,
+     "estuario": 28514,
+     "terraferma": 179249,
+     "totale": 263352
+    },
+    "2016": {
+     "centro_storico": 54705,
+     "estuario": 28197,
+     "terraferma": 179003,
+     "totale": 261905
+    },
+    "2017": {
+     "centro_storico": 53799,
+     "estuario": 27983,
+     "terraferma": 179539,
+     "totale": 261321
+    },
+    "2018": {
+     "centro_storico": 52996,
+     "estuario": 27730,
+     "terraferma": 179794,
+     "totale": 260520
+    },
+    "2019": {
+     "centro_storico": 52143,
+     "estuario": 27578,
+     "terraferma": 179576,
+     "totale": 259297
+    },
+    "2020": {
+     "centro_storico": 51208,
+     "estuario": 27179,
+     "terraferma": 177759,
+     "totale": 256146
+    },
+    "2021": {
+     "centro_storico": 50434,
+     "estuario": 26795,
+     "terraferma": 177621,
+     "totale": 254850
+    },
+    "2022": {
+     "centro_storico": 49665,
+     "estuario": 26530,
+     "terraferma": 176979,
+     "totale": 253174
+    },
+    "2023": {
+     "centro_storico": 49129,
+     "estuario": 26264,
+     "terraferma": 176947,
+     "totale": 252340
+    },
+    "2024": {
+     "centro_storico": 48489,
+     "estuario": 25947,
+     "terraferma": 177365,
+     "totale": 251801
+    },
+    "2025": {
+     "centro_storico": 47625,
+     "estuario": 25538,
+     "terraferma": 178131,
+     "totale": 251294
+    }
+   },
+   "note": [
+    "Dal 1871 al 1936 i dati sono di fonte censuaria.",
+    "Nel 1951 I Censimento della popolazione dopo la II guerra mondiale",
+    "Dal 1981 il valore totale del Comune è comprensivo dei cittadini \"senza fissa dimora\".",
+    "Dal 1999 il valore totale è al netto della popolazione del Comune di Cavallino-Treporti (costituitosi in data 02.04.1999)"
+   ],
+   "fonte": "Fonte: Comune di Venezia - Servizio Servizio Elettorale e Leva Militare, Statistica su dati di Anagrafe Comunale, anni vari",
+   "titolo": "COMUNE DI VENEZIA - POPOLAZIONE RESIDENTE ANNI 1871-2024 (1951=100)"
   }
  },
  "m1": {
@@ -545,6 +1056,13 @@
     "4": 5279.82,
     "5": 14252.49
    }
+  },
+  "superfici": {
+   "anno": 2023,
+   "fonte": "rv-ccs",
+   "terre_km2": 15.811,
+   "zone_umide_km2": 52.798,
+   "acque_km2": 142.525
   }
  },
  "m2": {
@@ -688,6 +1206,13 @@
     "4": 37.22,
     "5": 6407.95
    }
+  },
+  "superfici": {
+   "anno": 2023,
+   "fonte": "rv-ccs",
+   "terre_km2": 11.202,
+   "zone_umide_km2": 0.372,
+   "acque_km2": 64.079
   }
  },
  "m3": {
@@ -831,6 +1356,13 @@
     "4": 41.5,
     "5": 111.92
    }
+  },
+  "superfici": {
+   "anno": 2023,
+   "fonte": "rv-ccs",
+   "terre_km2": 43.566,
+   "zone_umide_km2": 0.415,
+   "acque_km2": 1.119
   }
  },
  "m4": {
@@ -971,6 +1503,13 @@
     "3": 70.06,
     "5": 54.93
    }
+  },
+  "superfici": {
+   "anno": 2023,
+   "fonte": "rv-ccs",
+   "terre_km2": 23.481,
+   "zone_umide_km2": 0.0,
+   "acque_km2": 0.549
   }
  },
  "m5": {
@@ -1111,6 +1650,13 @@
     "3": 25.31,
     "5": 14.57
    }
+  },
+  "superfici": {
+   "anno": 2023,
+   "fonte": "rv-ccs",
+   "terre_km2": 26.007,
+   "zone_umide_km2": 0.0,
+   "acque_km2": 0.146
   }
  },
  "m6": {
@@ -1254,6 +1800,13 @@
     "4": 10.46,
     "5": 407.1
    }
+  },
+  "superfici": {
+   "anno": 2023,
+   "fonte": "rv-ccs",
+   "terre_km2": 31.779,
+   "zone_umide_km2": 0.105,
+   "acque_km2": 4.071
   }
  }
 }
