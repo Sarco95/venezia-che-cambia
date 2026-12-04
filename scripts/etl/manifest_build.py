@@ -106,8 +106,10 @@ def scrivi_manifest(r: dict, log) -> None:
     if r.get("satellite"):
         from satellite import layers_manifest
 
-        for l in layers_manifest(r["satellite"]["istanti"]):
-            layers.insert(0, l)  # le immagini aprono l'elenco: sono la macchina del tempo
+        # le immagini aprono l'elenco (Landsat per primo): sono la macchina del tempo
+        immagini = layers_manifest(r["satellite"]["istanti"])
+        layers[:0] = immagini
+        for l in immagini:
             usate.update(l["fonti"])
 
     for extra in r.get("layers_extra", []):

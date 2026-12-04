@@ -4,6 +4,17 @@ import type { Map as MLMap } from 'maplibre-gl';
 import type { Fonte, Istante, Layer, Legenda as TLegenda } from '../../lib/validation/manifest';
 import { formatMetri } from '../../lib/format/numeri';
 
+function dataEstesa(iso: string): string {
+  const [a, m, g] = iso.split('-').map(Number);
+  if (!a || !m || !g) return iso;
+  return new Date(Date.UTC(a, m - 1, g)).toLocaleDateString('it-IT', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 const NATURA: Record<Istante['natura'], { testo: string; spiegazione: string }> = {
   osservazione: { testo: 'Dato osservato', spiegazione: 'Ricavato da rilevazioni di quell’anno.' },
   interpolazione: {
@@ -73,6 +84,23 @@ export function Cartiglio({
             {!istanteB && <span className="cartiglio__spiega">{natura.spiegazione}</span>}
           </dd>
         </div>
+        {istante.sensore && (
+          <div className="cartiglio__sensore">
+            <dt>Sensore</dt>
+            <dd>
+              {istante.sensore}
+              {istante.data && (
+                <span className="cartiglio__spiega num">
+                  {dataEstesa(istante.data)}
+                  {istante.ora_utc ? `, ${istante.ora_utc} UTC` : ''}
+                  {istante.nuvolosita_pct != null
+                    ? `; nuvole ${istante.nuvolosita_pct.toLocaleString('it-IT')}%`
+                    : ''}
+                </span>
+              )}
+            </dd>
+          </div>
+        )}
         <div>
           <dt>Risoluzione</dt>
           <dd className="num">

@@ -77,7 +77,10 @@ export const Istante = z.object({
   note: z.string().optional(),
   /** immagini satellitari: sensore, data e ora reali dello scatto */
   sensore: z.string().optional(),
-  data: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  data: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional(),
   ora_utc: z.string().optional(),
   scena: z.string().optional(),
   nuvolosita_pct: z.number().optional(),

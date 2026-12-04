@@ -607,9 +607,13 @@
   .cartiglio__righe > div {
     display: none;
   }
-  .cartiglio__righe > .cartiglio__natura {
+  .cartiglio__righe > .cartiglio__natura,
+  .cartiglio__righe > .cartiglio__sensore {
     display: block;
     padding: 0;
+  }
+  .cartiglio__sensore dt {
+    display: none;
   }
   .cartiglio__natura dt,
   .cartiglio__spiega {

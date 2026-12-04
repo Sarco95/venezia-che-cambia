@@ -36,6 +36,10 @@ ES_STAC = "https://earth-search.aws.element84.com/v1"
 LANDSAT_ANNI = [1984, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025, 2026]
 S2_ANNI = [2017, 2020, 2023, 2025, 2026]
 STAGIONE = ("06-01", "08-31")  # estate: vegetazione e illuminazione confrontabili
+STAGIONE_LARGA = ("05-15", "09-15")  # ripiego dichiarato quando l'estate non offre scene adeguate
+# Ripieghi per gli anni obiettivo senza scene adeguate: si usa l'anno reale della scena trovata,
+# mai l'anno obiettivo (la timeline mostra sempre la data vera).
+RIPIEGHI = {1984: [1985, 1986], 2005: [2004, 2006, 2003], 2010: [2009, 2011, 2008]}
 NUVOLE_MAX_SCENA = 30  # filtro grossolano sui metadati; la scelta vera è sulla finestra
 NUVOLE_MAX_AREA = 2.0  # % massima di pixel nuvola/ombra nel riquadro per accettare una scena
 
@@ -83,11 +87,11 @@ def _contiene_bbox(item: dict) -> bool:
     return shape(item["geometry"]).buffer(-0.01).contains(box(*BBOX))
 
 
-def cerca_landsat(anno: int) -> list[dict]:
+def cerca_landsat(anno: int, stagione: tuple[str, str] = STAGIONE) -> list[dict]:
     body = {
         "collections": ["landsat-c2-l2"],
         "bbox": list(BBOX),
-        "datetime": f"{anno}-{STAGIONE[0]}T00:00:00Z/{anno}-{STAGIONE[1]}T23:59:59Z",
+        "datetime": f"{anno}-{stagione[0]}T00:00:00Z/{anno}-{stagione[1]}T23:59:59Z",
         "query": {"eo:cloud_cover": {"lt": NUVOLE_MAX_SCENA}},
         "limit": 100,
     }
@@ -108,11 +112,11 @@ def cerca_landsat(anno: int) -> list[dict]:
     return ok
 
 
-def cerca_s2(anno: int) -> list[dict]:
+def cerca_s2(anno: int, stagione: tuple[str, str] = STAGIONE) -> list[dict]:
     body = {
         "collections": ["sentinel-2-l2a"],
         "bbox": list(BBOX),
-        "datetime": f"{anno}-{STAGIONE[0]}T00:00:00Z/{anno}-{STAGIONE[1]}T23:59:59Z",
+        "datetime": f"{anno}-{stagione[0]}T00:00:00Z/{anno}-{stagione[1]}T23:59:59Z",
         "query": {"eo:cloud_cover": {"lt": NUVOLE_MAX_SCENA}},
         "limit": 100,
     }
@@ -163,29 +167,48 @@ def seleziona(cache: dict) -> dict:
         ("landsat", LANDSAT_ANNI, cerca_landsat, nuvolosita_landsat),
         ("sentinel-2", S2_ANNI, cerca_s2, nuvolosita_s2),
     ):
-        for anno in anni:
-            chiave = f"{sensore}:{anno}"
-            if chiave in scelte and scelte[chiave].get("id"):
+        for obiettivo in anni:
+            chiave_ob = f"{sensore}:{obiettivo}"
+            if chiave_ob in scelte and (scelte[chiave_ob].get("id") or scelte[chiave_ob].get("sostituita_da")):
                 continue
-            try:
-                cand = cerca(anno)
-            except Exception as e:  # noqa: BLE001
-                scelte[chiave] = {"esito": "errore ricerca", "errore": str(e)[:300]}
-                continue
-            # prima i metadati più promettenti, poi la misura reale (al massimo 6 letture)
-            cand.sort(key=lambda it: it["properties"].get("eo:cloud_cover", 100))
-            misure = []
-            for it in cand[:6]:
+            tentativi = [(obiettivo, STAGIONE), (obiettivo, STAGIONE_LARGA)]
+            if sensore == "landsat":
+                tentativi += [(a, STAGIONE) for a in RIPIEGHI.get(obiettivo, [])]
+                tentativi += [(a, STAGIONE_LARGA) for a in RIPIEGHI.get(obiettivo, [])]
+            trovato = None
+            n_cand = 0
+            for anno, stagione in tentativi:
+                if f"{sensore}:{anno}" in scelte and scelte[f"{sensore}:{anno}"].get("id") and anno != obiettivo:
+                    break  # anno di ripiego già presente nella sequenza: non lo si duplica
                 try:
-                    misure.append((nuv(it), it))
+                    cand = cerca(anno, stagione)
                 except Exception as e:  # noqa: BLE001
-                    print(f"  {chiave} {it['id']}: {e}", flush=True)
-            misure.sort(key=lambda x: x[0])
-            if not misure or misure[0][0] > NUVOLE_MAX_AREA:
-                scelte[chiave] = {"esito": "nessuna scena adeguata", "candidate": len(cand),
-                                  "migliore_nuvolosita_pct": round(misure[0][0], 2) if misure else None}
-                print(f"{chiave}: nessuna scena adeguata ({len(cand)} candidate)", flush=True)
+                    print(f"  {sensore}:{anno} ricerca: {e}", flush=True)
+                    continue
+                n_cand += len(cand)
+                # prima i metadati più promettenti, poi la misura reale (al massimo 6 letture)
+                cand.sort(key=lambda it: it["properties"].get("eo:cloud_cover", 100))
+                misure = []
+                for it in cand[:6]:
+                    try:
+                        misure.append((nuv(it), it))
+                    except Exception as e:  # noqa: BLE001
+                        print(f"  {sensore}:{anno} {it['id']}: {e}", flush=True)
+                misure.sort(key=lambda x: x[0])
+                if misure and misure[0][0] <= NUVOLE_MAX_AREA:
+                    trovato = (anno, stagione, misure[0], len(cand))
+                    break
+            if trovato is None:
+                scelte[chiave_ob] = {"esito": "nessuna scena adeguata", "candidate": n_cand,
+                                     "tentativi": [f"{a} {st[0]}–{st[1]}" for a, st in tentativi]}
+                print(f"{chiave_ob}: nessuna scena adeguata ({n_cand} candidate in tutti i tentativi)", flush=True)
                 continue
+            anno, stagione, misure0, n = trovato
+            chiave = f"{sensore}:{anno}"
+            if anno != obiettivo:
+                scelte[chiave_ob] = {"esito": "sostituita", "sostituita_da": chiave}
+            cand = [None] * n
+            misure = [misure0]
             pct, it = misure[0]
             p = it["properties"]
             scelte[chiave] = {
@@ -198,6 +221,8 @@ def seleziona(cache: dict) -> dict:
                 "nuvolosita_scena_pct": p.get("eo:cloud_cover"),
                 "nuvolosita_area_pct": round(pct, 3),
                 "candidate": len(cand),
+                "obiettivo": obiettivo,
+                "stagione": f"{stagione[0]}–{stagione[1]}",
                 "assets": {k: it["assets"][k]["href"] for k in ("red", "green", "blue") if k in it["assets"]},
                 "processing_baseline": p.get("s2:processing_baseline"),
                 "boa_offset_applied": p.get("earthsearch:boa_offset_applied"),
@@ -322,6 +347,8 @@ def main(log) -> dict:
     istanti: dict[str, list[dict]] = {"landsat": [], "sentinel-2": []}
     home: list[dict] = []
     grezzi = RAW / "satellite"
+    anni_ls = sorted(int(k.split(":")[1]) for k, v in scelte.items() if k.startswith("landsat") and v.get("esito") == "scelta")
+    home_ls = {min(anni_ls, key=lambda a: abs(a - t)) for t in (1984, 2000, 2015)} if anni_ls else set()
     for chiave, sc in sorted(scelte.items(), key=lambda kv: (kv[0].split(":")[0], int(kv[0].split(":")[1]))):
         if sc.get("esito") != "scelta":
             continue
@@ -347,10 +374,14 @@ def main(log) -> dict:
             "nuvolosita_pct": sc["nuvolosita_area_pct"],
             "note": (f"Scena del {dt.day} {MESI[dt.month]} {dt.year}, ore {dt.strftime('%H:%M')} UTC. "
                      f"Nuvole e ombre nel riquadro: {str(sc['nuvolosita_area_pct']).replace('.', ',')}%. "
-                     "Il livello di marea al momento dello scatto non è uniforme tra le date: "
+                     + (f"Nessuna scena adeguata per l'anno obiettivo {sc['obiettivo']}: si usa questa. "
+                        if sc.get("obiettivo") and int(sc["obiettivo"]) != int(anno) else "")
+                     + (f"Scena fuori dalla finestra estiva standard (finestra usata: {sc['stagione']}). "
+                        if sc.get("stagione") and sc["stagione"] != f"{STAGIONE[0]}–{STAGIONE[1]}" else "")
+                     + "Il livello di marea al momento dello scatto non è uniforme tra le date: "
                      "le differenze di barene e velme possono dipenderne."),
         })
-        if (sensore == "landsat" and int(anno) in (1984, 1995, 2005, 2015)) or \
+        if (sensore == "landsat" and int(anno) in home_ls) or \
            (sensore == "sentinel-2" and int(anno) == max(int(k.split(':')[1]) for k, v in scelte.items()
                                                        if k.startswith('sentinel-2') and v.get('esito') == 'scelta')):
             w = STAGING / "data" / "home" / f"sat_{sensore}_{anno}.webp"
@@ -377,7 +408,8 @@ def layers_manifest(istanti: dict) -> list[dict]:
             "descrizione": (
                 "Immagini reali dei satelliti Landsat (NASA/USGS) a colori naturali, 30 m per pixel: una scena estiva "
                 "per anno, la più libera da nuvole sul Comune. Stessa resa cromatica per tutti gli anni. "
-                "Dal 1984 al 2010 Landsat 5, poi Landsat 8 e 9: sensori diversi, stessa risoluzione."
+                "Le scene più vecchie sono di Landsat 5, le più recenti di Landsat 8 e 9: sensori diversi, stessa risoluzione; "
+                "il sensore di ogni anno è indicato nel cartiglio."
             ),
             "gruppo": "immagini",
             "tipo": "raster",
