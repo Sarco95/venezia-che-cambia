@@ -117,6 +117,8 @@ export const Manifest = z.object({
   indicatori: z.string().optional(),
   /** GeoJSON dei territori (comune, municipalità, quartieri) */
   territori: z.string().optional(),
+  /** indice dei prodotti di variazione tra due date (modalità «Che cosa è cambiato?») */
+  cambiamenti: z.string().optional(),
   basemap: z
     .object({ sorgente: z.string(), attribuzione: z.string(), fonte: z.string() })
     .optional(),

@@ -17,6 +17,7 @@ const pred: StatoAtlante = {
   tipoConfronto: 'tendina',
   vista: VISTA_INIZIALE,
   territorio: null,
+  cambio: null,
 };
 
 describe('stato dell’atlante e URL condivisibili', () => {
@@ -29,6 +30,7 @@ describe('stato dell’atlante e URL condivisibili', () => {
       tipoConfronto: 'affiancato',
       vista: { lng: 12.25, lat: 45.48, zoom: 13.5, bearing: 30 },
       territorio: 'marghera',
+      cambio: null,
     };
     const r = leggiHash(scriviHash(s), [layerProva], pred);
     expect(r).toEqual({ ...s, vista: { lng: 12.25, lat: 45.48, zoom: 13.5, bearing: 30 } });

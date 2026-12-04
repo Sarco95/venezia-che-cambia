@@ -2,6 +2,10 @@ name: Sonda delle fonti
 
 on:
   workflow_dispatch:
+    inputs:
+      lista:
+        description: 'Elenco di URL da verificare'
+        default: 'data/manifests/probe-urls.tsv'
   push:
     branches: [main]
     paths: ['data/manifests/probe-urls.tsv', 'scripts/etl/probe.py']
@@ -24,7 +28,9 @@ jobs:
           python-version: '3.12'
       - name: Verifica URL delle fonti
         timeout-minutes: 12
-        run: python3 -u scripts/etl/probe.py data/manifests/probe-urls.tsv --out probe-out
+        env:
+          LISTA: ${{ inputs.lista || 'data/manifests/probe-urls.tsv' }}
+        run: python3 -u scripts/etl/probe.py "$LISTA" --out probe-out
       - name: Salva i risultati sul ramo probe-results
         if: always()
         run: |

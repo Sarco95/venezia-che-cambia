@@ -52,3 +52,23 @@ export function scarto(a: number, b: number): string {
   const d = Math.abs(b - a);
   return d === 1 ? '1 anno' : `${d} anni`;
 }
+
+/**
+ * Anni con etichetta visibile sul righello: si evita la sovrapposizione tenendo una distanza
+ * minima (in frazione della lunghezza) tra etichette. L'anno attivo ha sempre la precedenza,
+ * poi gli estremi, poi gli altri da sinistra a destra.
+ */
+export function etichetteVisibili(
+  anni: readonly number[],
+  attivo: number,
+  distanzaMin = 0.05,
+): Set<number> {
+  const pos = (a: number) => posizione(a, anni);
+  const scelti: number[] = [];
+  const ok = (a: number) => scelti.every((b) => Math.abs(pos(a) - pos(b)) >= distanzaMin);
+  const ordine = [attivo, anni[0], anni[anni.length - 1], ...anni].filter(
+    (a): a is number => a !== undefined && anni.includes(a),
+  );
+  for (const a of ordine) if (!scelti.includes(a) && ok(a)) scelti.push(a);
+  return new Set(scelti);
+}

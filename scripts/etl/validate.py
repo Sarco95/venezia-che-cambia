@@ -52,6 +52,19 @@ def controlla() -> list[str]:
                 errori.append(f"{p.relative_to(radice)}: {p.stat().st_size / 1e6:.0f} MB, oltre il limite per file")
     if totale > MAX_TOTALE:
         errori.append(f"dati pubblicati: {totale / 1e6:.0f} MB, oltre il budget di {MAX_TOTALE / 1e6:.0f} MB")
+    if m.get("cambiamenti"):
+        idx = radice / m["cambiamenti"]
+        if not idx.exists():
+            errori.append("cambiamenti: indice mancante")
+        else:
+            for c in json.loads(idx.read_text()):
+                if not (radice / c["sorgente"]).exists():
+                    errori.append(f"cambiamenti {c['id']}: file mancante")
+                for f in c["fonti"]:
+                    if f not in fonti:
+                        errori.append(f"cambiamenti {c['id']}: fonte {f} non dichiarata")
+                if c["tema"] == "edificato" and not ({c["da"], c["a"]} <= {1975, 1990, 2000}):
+                    errori.append(f"cambiamenti {c['id']}: confronto con epoche non osservate")
     for rel in ("indicatori", "territori"):
         if m.get(rel) and not (radice / m[rel]).exists():
             errori.append(f"{rel}: file {m[rel]} mancante")

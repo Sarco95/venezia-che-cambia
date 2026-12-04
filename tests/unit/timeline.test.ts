@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  etichetteVisibili,
   posizione,
   precedente,
   successivo,
@@ -38,5 +39,18 @@ describe('righello del tempo', () => {
     const a = tempiDiPermanenza(anni, 20, 1, 0).reduce((s, x) => s + x, 0);
     const b = tempiDiPermanenza(anni, 20, 2, 0).reduce((s, x) => s + x, 0);
     expect(b).toBeCloseTo(a / 2, -1);
+  });
+});
+
+describe('etichette del righello', () => {
+  const satellite = [1990, 1995, 2000, 2015, 2020, 2025, 2026];
+  it('non sovrappone anni vicini e mostra sempre l’anno attivo', () => {
+    const v = etichetteVisibili(satellite, 2026);
+    expect(v.has(2026)).toBe(true);
+    expect(v.has(2025)).toBe(false);
+    expect(v.has(1990)).toBe(true);
+    const w = etichetteVisibili(satellite, 2025);
+    expect(w.has(2025)).toBe(true);
+    expect(w.has(2026)).toBe(false);
   });
 });

@@ -1,0 +1,115 @@
+---
+/**
+ * Grafici disponibili per i passi delle storie, costruiti dai dati validati.
+ * Sintassi: «ghsl:<territorio>», «pop:zone», «pop:<zona>» (centro_storico|estuario|terraferma),
+ * «popq:<quartiere>», «ccs:<territorio>». Un codice sconosciuto ferma la build.
+ */
+import Serie from './grafici/Serie.astro';
+import Composizione from './grafici/Composizione.astro';
+import { getIndicatori, CLASSI_CCS, NOTE_CCS } from '../lib/data/territori';
+import { formatIntero } from '../lib/format/numeri';
+
+interface Props {
+  codice: string;
+  id: string;
+}
+const { codice, id } = Astro.props;
+const ind = await getIndicatori();
+const [tipo, arg = ''] = codice.split(':');
+const t = ind?.[arg] ?? ind?.comune;
+const pop = ind?.comune?.popolazione_anagrafe;
+const ZONE: Record<string, string> = {
+  centro_storico: 'Centro storico',
+  estuario: 'Estuario',
+  terraferma: 'Terraferma',
+};
+let ok = false;
+if (tipo === 'ghsl') ok = !!ind?.[arg]?.ghsl;
+else if (tipo === 'pop') ok = !!pop && (arg === 'zone' || arg in ZONE);
+else if (tipo === 'popq') ok = !!ind?.[arg]?.popolazione_quartiere;
+else if (tipo === 'ccs') ok = !!ind?.[arg]?.ccs;
+if (!ok) throw new Error(`Grafico della storia non disponibile: ${codice}`);
+const anniPop = pop
+  ? Object.keys(pop.serie)
+      .map(Number)
+      .sort((a, b) => a - b)
+  : [];
+---
+
+{tipo === 'ghsl' && t?.ghsl && (
+  <Serie
+    id={id}
+    titolo={`Superficie edificata stimata, ${t.tipo === 'comune' ? 'Comune' : t.nome}`}
+    unita="ettari"
+    formato={(v) => formatIntero(v)}
+    punti={t.ghsl.map((g) => ({ anno: g.anno, valore: g.edificato_m2 / 1e4, natura: g.natura }))}
+    fonte="GHS-BUILT-S R2023A, JRC, CC BY 4.0. Punti vuoti: epoche interpolate; tratteggio: proiezioni."
+  />
+)}
+{tipo === 'pop' && pop && arg === 'zone' && (
+  <Serie
+    id={id}
+    titolo="Residenti nel Comune"
+    unita="residenti"
+    formato={(v) => formatIntero(v)}
+    punti={anniPop.map((a) => ({
+      anno: a,
+      valore: pop.serie[String(a)]?.totale ?? Number.NaN,
+      natura: 'osservazione',
+    }))}
+    fonte={`${pop.fonte}. 1871–1936 dati censuari.`}
+  />
+)}
+{tipo === 'pop' && pop && arg in ZONE && (
+  <Serie
+    id={id}
+    titolo={`Residenti: ${ZONE[arg]}`}
+    unita="residenti"
+    formato={(v) => formatIntero(v)}
+    punti={anniPop.map((a) => ({
+      anno: a,
+      valore: (pop.serie[String(a)] as Record<string, number> | undefined)?.[arg] ?? Number.NaN,
+      natura: 'osservazione',
+    }))}
+    fonte={`${pop.fonte}. 1871–1936 dati censuari.`}
+  />
+)}
+{tipo === 'popq' &&
+  ind?.[arg]?.popolazione_quartiere &&
+  (() => {
+    const s = ind[arg]!.popolazione_quartiere!.serie;
+    const anni = Object.keys(s)
+      .filter((a) => s[a] != null)
+      .map(Number)
+      .sort((a, b) => a - b);
+    return (
+      <Serie
+        id={id}
+        titolo={`Residenti: ${ind[arg]!.nome}`}
+        unita="residenti"
+        formato={(v) => formatIntero(v)}
+        zeroBase={false}
+        punti={anni.map((a) => ({
+          anno: a,
+          valore: s[String(a)] ?? Number.NaN,
+          natura: 'osservazione',
+        }))}
+        fonte="Comune di Venezia, Servizio Statistica, anagrafe comunale."
+      />
+    );
+  })()}
+{tipo === 'ccs' && t?.ccs && (
+  <Composizione
+    id={id}
+    titolo={`Copertura del suolo, ${t.tipo === 'comune' ? 'Comune' : t.nome}`}
+    classi={CLASSI_CCS}
+    anni={Object.keys(t.ccs)
+      .sort()
+      .map((a) => ({
+        anno: Number(a),
+        valori: t.ccs?.[a] ?? {},
+        ...(NOTE_CCS[a] ? { nota: NOTE_CCS[a] } : {}),
+      }))}
+    fonte="Carta di copertura del suolo, Regione del Veneto (IODL 2.0)."
+  />
+)}

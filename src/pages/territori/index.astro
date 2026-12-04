@@ -6,6 +6,9 @@ import { formatDecimale, formatIntero } from '../../lib/format/numeri';
 const ind = await getIndicatori();
 const voci = ind ? Object.entries(ind) : [];
 const munic = voci.filter(([, v]) => v.tipo === 'municipalita');
+const quartieri = voci
+  .filter(([, v]) => v.tipo === 'quartiere')
+  .sort((a, b) => Number(a[0].slice(1)) - Number(b[0].slice(1)));
 ---
 
 <Base
@@ -63,6 +66,36 @@ const munic = voci.filter(([, v]) => v.tipo === 'municipalita');
           <a href="/territori/comune/">Scheda dell'intero Comune</a> ·{' '}
           <a href="/territori/confronta/">Confronta due territori</a>
         </p>
+        {quartieri.length > 0 && (
+          <section class="quartieri">
+            <h2>I quartieri</h2>
+            <p>
+              I dodici quartieri della delimitazione in vigore dal 1997 al 2005, con le serie
+              anagrafiche comunali dal 1997 e i confini Istat 2011. Restano la suddivisione più fine
+              per cui esistono insieme confini e residenti.
+            </p>
+            <ul>
+              {quartieri.map(([id, v]) => {
+                const s = v.popolazione_quartiere?.serie ?? {};
+                const anni = Object.keys(s)
+                  .filter((a) => s[a] != null)
+                  .sort();
+                const ultimo = anni[anni.length - 1];
+                return (
+                  <li>
+                    <a href={`/territori/${id}/`}>{v.nome}</a>
+                    {ultimo && (
+                      <span class="num">
+                        {' '}
+                        — {formatIntero(s[ultimo])} residenti nel {ultimo}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
       </>
     ) : (
       <p>
@@ -114,6 +147,28 @@ const munic = voci.filter(([, v]) => v.tipo === 'municipalita');
     font-size: var(--t-1);
   }
   tbody th a {
+    font-family: var(--serif);
+    font-size: var(--t1);
+    font-variation-settings: 'opsz' 30;
+  }
+  .quartieri {
+    margin-top: var(--s8);
+  }
+  .quartieri h2 {
+    font-size: var(--t4);
+    font-variation-settings: 'opsz' 60;
+    margin-bottom: var(--s4);
+  }
+  .quartieri ul {
+    list-style: none;
+    padding: 0;
+    columns: 2 22rem;
+  }
+  .quartieri li {
+    margin-bottom: var(--s2);
+    break-inside: avoid;
+  }
+  .quartieri a {
     font-family: var(--serif);
     font-size: var(--t1);
     font-variation-settings: 'opsz' 30;

@@ -176,6 +176,7 @@ def confini_municipalita(comune, munic) -> dict:
         if anno == "2011" and len(g) == 12:
             # Istat 2011 per Venezia pubblica i 12 quartieri: si salvano e si aggregano in municipalità
             qq = g.copy()
+            qq["id"] = "q" + qq["id"].str.removeprefix("m")  # numerazione comunale dei quartieri (1–13)
             qq["area_amministrativa_km2"] = (qq.to_crs(CRS_AREA).area / 1e6).round(4).values
             qq.to_crs("EPSG:4326")[["id", "nome", "area_amministrativa_km2", "geometry"]].to_file(
                 out / "quartieri_venezia_2011.geojson", driver="GeoJSON", COORDINATE_PRECISION=7)
@@ -625,6 +626,80 @@ def popolazione() -> dict:
             "titolo": str(df.iloc[0, 0])}
 
 
+# ---------------------------------------------------------------- quartieri
+
+def popolazione_quartieri() -> dict:
+    """Residenti per quartiere 1997–2025 e per località Istat 2011 (2001–2025), anagrafe comunale."""
+    import re
+
+    import pandas as pd
+
+    base = RAW / "cve-popolazione"
+    q = pd.read_excel(base / "B02_T05_ST_Pop.res_quartieri_1997_2025.ods", header=None, engine="odf")
+    anni = {}
+    for j, h in enumerate(q.iloc[1].tolist()):
+        m = re.search(r"31\.12\.(\d{4})", str(h))
+        if m:
+            anni[j] = int(m.group(1))
+    if not anni or min(anni.values()) != 1997:
+        raise ValueError(f"intestazioni quartieri inattese: {q.iloc[1].tolist()[:5]}")
+    num = lambda v: int(v) if isinstance(v, (int, float)) and not pd.isna(v) else None  # «==»: non esistente
+    quartieri: dict = {}
+    for _, r in q.iloc[3:20].iterrows():
+        n = r.iloc[0]
+        if isinstance(n, (int, float)) and not pd.isna(n) and 1 <= int(n) <= 13:
+            quartieri[f"q{int(n)}"] = {"nome_comunale": str(r.iloc[1]).strip(),
+                                       "serie": {str(a): num(r.iloc[j]) for j, a in anni.items()}}
+    note_q = [str(x).strip() for x in q.iloc[29:, 1].tolist() if isinstance(x, str)]
+
+    loc = pd.read_excel(base / "B02_T05_ST_L_Località_2001-2025.ods", header=None, engine="odf")
+    anni_l = {j: int(h) for j, h in enumerate(loc.iloc[1].tolist()) if isinstance(h, (int, float)) and not pd.isna(h) and 1990 < h < 2100}
+    localita: dict = {}
+    for _, r in loc.iloc[2:].iterrows():
+        nq, cod, nome = r.iloc[1], r.iloc[3], r.iloc[4]
+        if isinstance(nq, (int, float)) and not pd.isna(nq) and isinstance(nome, str):
+            localita.setdefault(f"q{int(nq)}", []).append({
+                "codice": int(cod), "nome": nome.strip(),
+                "serie": {str(a): num(r.iloc[j]) for j, a in anni_l.items()}})
+    note_l = [str(x).strip() for x in loc.iloc[:, 0].tolist() if isinstance(x, str) and len(x) > 60 and not x.startswith("COMUNE DI VENEZIA")]
+    log("popolazione_quartieri", "ok", quartieri=len(quartieri), localita=sum(len(v) for v in localita.values()),
+        anni=f"{min(anni.values())}–{max(anni.values())}")
+    return {"quartieri": quartieri, "localita": localita, "note_quartieri": note_q, "note_localita": note_l,
+            "fonte": "Comune di Venezia - Servizio Elettorale e Leva Militare, Statistica, su dati di Anagrafe comunale"}
+
+
+def statistiche_quartieri(r: dict) -> dict | None:
+    """GHSL e copertura del suolo sui 12 quartieri (geometrie Istat 2011, stessa delimitazione delle serie)."""
+    import geopandas as gpd
+    from exactextract import exact_extract
+
+    from sources import GHSL_EPOCHE, GHSL_NATURA
+
+    f = STAGING / "data" / "confini" / "quartieri_venezia_2011.geojson"
+    if not f.exists():
+        return None
+    q = gpd.read_file(f)
+    q = q.assign(tid=q["id"].values)
+    out: dict = {k: {"nome": n, "area_km2": float(a), "ghsl": [], "ccs": {}}
+                 for k, n, a in zip(q["id"], q["nome"], q["area_amministrativa_km2"])}
+    qm = q.to_crs(MOLLWEIDE)
+    for anno in GHSL_EPOCHE:
+        st = exact_extract(str(PROCESSED / "ghsl" / f"built_s_{anno}.tif"), qm, ["sum"], include_cols=["tid"], output="pandas")
+        for _, row in st.iterrows():
+            out[row["tid"]]["ghsl"].append({"anno": anno, "natura": GHSL_NATURA[anno], "edificato_m2": round(float(row["sum"]))})
+    qa = q.to_crs(CRS_AREA)[["tid", "geometry"]]
+    from datasets import CCS_LAYERS
+
+    for anno in CCS_LAYERS:
+        g = gpd.read_file(PROCESSED / "ccs" / f"ccs_{anno}.gpkg")[["l1", "geometry"]].to_crs(CRS_AREA)
+        x = gpd.overlay(g, qa, how="intersection", keep_geom_type=True)
+        x["ha"] = x.area / 1e4
+        for (tid, l1), v in x.groupby(["tid", "l1"])["ha"].sum().items():
+            out[tid]["ccs"].setdefault(str(anno), {})[str(l1)] = round(float(v), 2)
+    log("statistiche_quartieri", "ok", quartieri=len(out))
+    return out
+
+
 # ---------------------------------------------------------------- tile raster
 
 def raster_a_pmtiles(src_tif: Path, dst: Path, colori: list[tuple[float, float, str | None]], scala: float,
@@ -714,6 +789,15 @@ def passo(nome: str, f):
         return None
 
 
+def topojson_semplifica(g):
+    """Semplificazione con topologia condivisa (nessuna fessura tra poligoni adiacenti)."""
+    import topojson
+
+    w = topojson.Topology(g.to_crs("EPSG:4326"), prequantize=False).toposimplify(0.00008).to_gdf()
+    w.crs = "EPSG:4326"
+    return w.set_geometry(w.geometry.make_valid())
+
+
 def territori(comune, munic, r: dict) -> None:
     """GeoJSON dei territori (semplificato per il web) e indicatori per territorio."""
     import geopandas as gpd
@@ -763,6 +847,32 @@ def territori(comune, munic, r: dict) -> None:
         if tid == "comune" and r.get("popolazione"):
             voce["popolazione_anagrafe"] = r["popolazione"]
         indic[tid] = voce
+    # quartieri (delimitazione 1997–2005, geometrie Istat 2011): solo dati misurati sui quartieri stessi
+    sq, pq = r.get("stat_quartieri"), r.get("pop_quartieri")
+    if sq:
+        for tid, v in sq.items():
+            voce = {"nome": v["nome"], "tipo": "quartiere", "area_km2": v["area_km2"], "ghsl": v["ghsl"], "ccs": v["ccs"]}
+            if v["ccs"]:
+                ultimo = max(v["ccs"])
+                cl = v["ccs"][ultimo]
+                voce["superfici"] = {"anno": int(ultimo), "fonte": "rv-ccs",
+                                     "terre_km2": round(sum(cl.get(k, 0) for k in ("1", "2", "3")) / 100, 3),
+                                     "zone_umide_km2": round(cl.get("4", 0) / 100, 3),
+                                     "acque_km2": round(cl.get("5", 0) / 100, 3)}
+            if pq and tid in pq["quartieri"]:
+                voce["popolazione_quartiere"] = {**pq["quartieri"][tid], "note": pq["note_quartieri"], "fonte": pq["fonte"]}
+                voce["localita"] = {"elenco": pq["localita"].get(tid, []), "note": pq["note_localita"]}
+            # municipalità di appartenenza secondo la legenda comunale
+            voce["municipalita"] = next((m for k, m in QUARTIERE_IN_MUNICIPALITA.items() if k.lower() in v["nome"].lower()), None)
+            indic[tid] = voce
+        quart = gpd.read_file(STAGING / "data" / "confini" / "quartieri_venezia_2011.geojson")
+        quart = topojson_semplifica(quart)
+        quart["tipo"] = "quartiere"
+        quart["area_km2"] = quart["area_amministrativa_km2"]
+        web_all = gpd.GeoDataFrame(__import__("pandas").concat([web, quart[["id", "nome", "tipo", "area_km2", "geometry"]]]),
+                                   crs="EPSG:4326")
+        web_all.to_file(dst, driver="GeoJSON", COORDINATE_PRECISION=5)
+        r["fonti_extra"] = r.get("fonti_extra", set()) | {"istat-basi-2011"}
     (STAGING / "data" / "indicatori.json").write_text(json.dumps(indic, ensure_ascii=False, indent=1))
     r["indicatori"] = "indicatori.json"
     r.setdefault("fonti_extra", set()).update({"istat-confini", "istat-basi-2021"})
@@ -811,8 +921,15 @@ def main(argv: list[str]) -> int:
     sat = passo("satellite", lambda: __import__("satellite").main(log))
     if sat:
         risultati["satellite"] = sat
-    risultati["ispra"] = passo("ispra", ispra)
+    if comune is not None and munic is not None and risultati.get("ghsl_serie") and risultati.get("ccs_serie"):
+        prodotti = passo("cambiamenti", lambda: __import__("cambiamenti").main(comune, munic, log))
+        if prodotti:
+            risultati["cambiamenti"] = "cambiamenti/indice.json"
+        risultati["ispra"] = passo("ispra", ispra)
     risultati["popolazione"] = passo("popolazione", popolazione)
+    risultati["pop_quartieri"] = passo("popolazione_quartieri", popolazione_quartieri)
+    if risultati.get("ghsl_serie") and risultati.get("ccs_serie"):
+        risultati["stat_quartieri"] = passo("statistiche_quartieri", lambda: statistiche_quartieri(risultati))
     if comune is not None:
         passo("territori", lambda: territori(comune, munic, risultati))
     try:

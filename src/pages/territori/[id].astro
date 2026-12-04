@@ -18,15 +18,16 @@ export async function getStaticPaths() {
   if (!ind) return [];
   return Object.entries(ind).map(([id, t]) => ({
     params: { id },
-    props: { id, t, comune: ind.comune ?? null },
+    props: { id, t, comune: ind.comune ?? null, tutti: ind },
   }));
 }
 interface Props {
   id: string;
   t: Territorio;
   comune: Territorio | null;
+  tutti: Record<string, Territorio>;
 }
-const { id, t, comune } = Astro.props;
+const { id, t, comune, tutti } = Astro.props;
 
 const ghsl = t.ghsl ?? [];
 const osservati = ghsl.filter((g) => g.natura === 'osservazione');
@@ -52,6 +53,20 @@ const ispraAnni = ispra
       .sort((a, b) => a - b)
   : [];
 const titolo = t.tipo === 'comune' ? 'Comune di Venezia' : t.nome;
+const munNome = t.municipalita ? (tutti[t.municipalita]?.nome ?? null) : null;
+const pq = t.popolazione_quartiere;
+const pqAnni = pq
+  ? Object.keys(pq.serie)
+      .filter((a) => pq.serie[a] != null)
+      .map(Number)
+      .sort((a, b) => a - b)
+  : [];
+const loc = t.localita;
+const locAnni = loc
+  ? [...new Set(loc.elenco.flatMap((l) => Object.keys(l.serie)))].map(Number).sort((a, b) => a - b)
+  : [];
+const locPrimo = locAnni[0];
+const locUltimo = locAnni[locAnni.length - 1];
 ---
 
 <Base
@@ -67,7 +82,15 @@ const titolo = t.tipo === 'comune' ? 'Comune di Venezia' : t.nome;
     <p class="sotto">
       {t.tipo === 'comune'
         ? 'L’intero territorio comunale, laguna compresa'
-        : 'Municipalità del Comune di Venezia'}
+        : t.tipo === 'quartiere'
+          ? 'Quartiere della delimitazione 1997–2005, confini Istat 2011'
+          : 'Municipalità del Comune di Venezia'}
+      {t.tipo === 'quartiere' && t.municipalita && munNome && (
+        <>
+          {' '}
+          — nella municipalità <a href={`/territori/${t.municipalita}/`}>{munNome}</a>
+        </>
+      )}
     </p>
 
     <dl class="cifre">
@@ -240,9 +263,64 @@ const titolo = t.tipo === 'comune' ? 'Comune di Venezia' : t.nome;
       </section>
     )}
 
+    {pq && pqAnni.length > 1 && (
+      <section>
+        <h2>Residenti</h2>
+        <Serie
+          id={`pop-${id}`}
+          titolo={`Residenti nel quartiere, ${pqAnni[0]}–${pqAnni[pqAnni.length - 1]}`}
+          unita="residenti"
+          formato={(v) => formatIntero(v)}
+          zeroBase={false}
+          punti={pqAnni.map((a) => ({
+            anno: a,
+            valore: pq.serie[String(a)] ?? Number.NaN,
+            natura: 'osservazione',
+          }))}
+          fonte={`${pq.fonte}. Residenti al 31 dicembre.`}
+        />
+        <p class="avvertenza">{pq.note.filter((n) => !n.startsWith('Fonte')).join(' ')}</p>
+      </section>
+    )}
+
+    {loc && loc.elenco.length > 0 && locPrimo && locUltimo && (
+      <section>
+        <h2>Località</h2>
+        <p>
+          Le località Istat del quartiere non hanno confini riutilizzabili: sono presentate solo
+          come tabella, senza mappa.
+        </p>
+        <div class="scorri" tabindex="0" role="region" aria-label="Tabella scorrevole">
+          <table class="flussi">
+            <caption>
+              Residenti per località, {locPrimo} e {locUltimo}
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Località</th>
+                <th scope="col">{locPrimo}</th>
+                <th scope="col">{locUltimo}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {loc.elenco.map((l) => (
+                <tr>
+                  <th scope="row">{l.nome}</th>
+                  <td class="num">{formatIntero(l.serie[String(locPrimo)])}</td>
+                  <td class="num">{formatIntero(l.serie[String(locUltimo)])}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="avvertenza">{loc.note.filter((n) => !n.startsWith('Fonte')).join(' ')}</p>
+      </section>
+    )}
+
     {t.tipo !== 'comune' && comune?.censimento_2021 == null && (
       <p class="avvertenza">
-        I dati per municipalità non vengono mai stimati a partire dai totali comunali.
+        I dati di questo territorio non vengono mai stimati a partire dai totali di un livello
+        superiore.
       </p>
     )}
 

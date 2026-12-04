@@ -358,6 +358,9 @@
 .tacca__anno {
   font-size: 0.78rem;
 }
+.tacca--muta .tacca__anno {
+  visibility: hidden;
+}
 .tacca:hover {
   color: var(--carta);
 }
@@ -669,4 +672,148 @@
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
   }
+}
+
+/* modalità «Che cosa è cambiato?» */
+.cambiamenti {
+  border-top: 1px solid var(--riga);
+  padding-top: var(--s4);
+}
+.campo--blocco {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: var(--s2);
+}
+.cambiamenti__anni {
+  display: flex;
+  gap: var(--s4);
+  margin-bottom: var(--s3);
+}
+.cifre-cambio {
+  display: grid;
+  gap: var(--s3);
+  margin: var(--s4) 0;
+}
+.cifre-cambio dt {
+  color: var(--grafite);
+  font-size: 0.82rem;
+}
+.cifre-cambio dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-variation-settings: 'opsz' 72;
+  font-size: 1.9rem;
+  line-height: 1.05;
+}
+.cambiamenti__titoletto {
+  margin: var(--s4) 0 var(--s2);
+  font-size: 0.86rem;
+}
+.barre {
+  list-style: none;
+  margin: 0 0 var(--s4);
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.barre li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  font-size: 0.82rem;
+}
+.barre__traccia {
+  display: block;
+  height: 0.55rem;
+  background: var(--antracite-2);
+}
+.barre__barra {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  animation: cresce 0.9s var(--ease) both;
+}
+@keyframes cresce {
+  from {
+    transform: scaleX(0);
+  }
+}
+.barre__valore {
+  color: var(--carta-2);
+}
+.legenda__barra--diverge {
+  background: linear-gradient(to right, #2f6177, #7fb3ad 33%, #e8e1d3 50%, #e3b778 67%, #c85d4b);
+}
+.legenda--diverge .legenda__estremi span:nth-child(2) {
+  text-align: center;
+}
+.tabella-cambio {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.8rem;
+}
+.tabella-cambio th,
+.tabella-cambio td {
+  padding: 0.25rem 0.4rem 0.25rem 0;
+  border-bottom: 1px solid var(--riga);
+  text-align: left;
+}
+.tabella-cambio td {
+  text-align: right;
+}
+.cambiamenti__nota {
+  font-size: 0.78rem;
+  color: var(--grafite);
+}
+
+/* ricerca geografica locale */
+.ricerca {
+  position: relative;
+  margin-bottom: var(--s5);
+}
+.ricerca__etichetta {
+  display: block;
+  font-family: var(--serif);
+  font-size: var(--t1);
+  font-variation-settings: 'opsz' 30;
+  margin-bottom: var(--s2);
+}
+.ricerca input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--s3);
+  font: inherit;
+  color: var(--carta);
+  background: var(--antracite-2);
+  border: 1px solid var(--riga);
+}
+.ricerca input::placeholder {
+  color: var(--grafite);
+}
+.ricerca__risultati {
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  right: 0;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--antracite-2);
+  border: 1px solid var(--carta);
+}
+.ricerca__risultati li {
+  display: grid;
+  padding: var(--s2) var(--s3);
+  cursor: pointer;
+  min-height: 44px;
+}
+.ricerca__risultati li[aria-selected='true'],
+.ricerca__risultati li:hover {
+  background: var(--antracite-3);
+}
+.ricerca__tipo,
+.ricerca__vuoto {
+  font-size: 0.78rem;
+  color: var(--grafite);
 }

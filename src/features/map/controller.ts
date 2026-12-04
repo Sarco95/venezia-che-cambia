@@ -12,6 +12,7 @@ import {
 import { Protocol } from 'pmtiles';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { Istante, Layer } from '../../lib/validation/manifest';
+import type { ProdottoCambiamento } from '../analytics/tipi';
 import { layerConfini, layerSuperiori, PRIMO_SUPERIORE, stileBase } from './style';
 import type { Vista } from './state';
 
@@ -59,11 +60,14 @@ export class ControlloreMappa {
   private pronta: Promise<void>;
   private readonly ridotto: boolean;
   private readonly basemap: boolean;
+  private readonly territoriUrl: string | null;
+  private territoriDati: Promise<GeoJSON.FeatureCollection | null> | null = null;
 
   constructor(o: OpzioniMappa) {
     predisponiMapLibre();
     this.ridotto = o.ridotto;
     this.basemap = !!o.basemap;
+    this.territoriUrl = o.territori ? urlDati(o.territori) : null;
     this.map = new MapLibreMap({
       container: o.container,
       style: stileBase(
@@ -216,6 +220,193 @@ export class ControlloreMappa {
       }
     });
     this.anno = anno;
+  }
+
+  /** Toglie il livello tematico (per esempio entrando nella modalità «Che cosa è cambiato?»). */
+  async svuota(): Promise<void> {
+    await this.pronta;
+    this.rimuoviLayerCorrente();
+    this.anno = null;
+  }
+
+  /**
+   * Mostra un prodotto di variazione con un'accensione progressiva (una sola volta), oppure lo
+   * rimuove se `prodotto` è null. Le aree stabili restano trasparenti: si vede solo ciò che cambia.
+   */
+  async mostraCambiamento(prodotto: ProdottoCambiamento | null): Promise<void> {
+    await this.pronta;
+    for (const id of ['cambio', 'cambio-bordo'])
+      if (this.map.getLayer(id)) this.map.removeLayer(id);
+    if (this.map.getSource('cambio')) this.map.removeSource('cambio');
+    if (!prodotto) return;
+    const vettoriale = prodotto.tipo === 'vettoriale';
+    this.map.addSource('cambio', {
+      type: vettoriale ? 'vector' : 'raster',
+      url: `pmtiles://${urlDati(prodotto.sorgente)}`,
+      ...(vettoriale ? {} : { tileSize: 512 }),
+    });
+    const prima = ['confini-municipalita', PRIMO_SUPERIORE].find((id) => this.map.getLayer(id));
+    const durata = this.ridotto ? 0 : 1400;
+    if (vettoriale) {
+      const [sourceLayer = 'transizioni', prop = 'tipo'] = (prodotto.codifica ?? '').split(':');
+      const colori: string[] = [];
+      for (const v of prodotto.legenda) colori.push(String(v.valore), v.colore);
+      this.map.addLayer(
+        {
+          id: 'cambio',
+          type: 'fill',
+          source: 'cambio',
+          'source-layer': sourceLayer,
+          paint: {
+            'fill-color': ['match', ['get', prop], ...colori, '#8b9599'] as unknown as string,
+            'fill-opacity': 0,
+            'fill-opacity-transition': { duration: durata, delay: 0 },
+          },
+        },
+        prima,
+      );
+      this.map.addLayer(
+        {
+          id: 'cambio-bordo',
+          type: 'line',
+          source: 'cambio',
+          'source-layer': sourceLayer,
+          minzoom: 13,
+          paint: { 'line-color': '#F1E9DA', 'line-width': 0.6, 'line-opacity': 0.6 },
+        },
+        prima,
+      );
+    } else {
+      this.map.addLayer(
+        {
+          id: 'cambio',
+          type: 'raster',
+          source: 'cambio',
+          paint: {
+            'raster-opacity': 0,
+            'raster-opacity-transition': { duration: durata, delay: 0 },
+            'raster-resampling': 'nearest',
+          },
+        },
+        prima,
+      );
+    }
+    const prop = vettoriale ? 'fill-opacity' : 'raster-opacity';
+    requestAnimationFrame(
+      () =>
+        this.map.getLayer('cambio') &&
+        this.map.setPaintProperty('cambio', prop, vettoriale ? 0.85 : 1),
+    );
+  }
+
+  /** Coropleta della variazione demografica per quartiere (valori in %, calcolati nel browser). */
+  async mostraVariazioneQuartieri(valori: Record<string, number | null> | null): Promise<void> {
+    await this.pronta;
+    for (const id of ['quartieri-var', 'quartieri-var-bordo'])
+      if (this.map.getLayer(id)) this.map.removeLayer(id);
+    if (!valori || !this.map.getSource('territori')) return;
+    const coppie: (string | number)[] = [];
+    for (const [id, v] of Object.entries(valori))
+      if (v != null && Number.isFinite(v)) coppie.push(id, v);
+    if (coppie.length === 0) return;
+    const prima = ['confini-municipalita', PRIMO_SUPERIORE].find((id) => this.map.getLayer(id));
+    const variazione = ['match', ['get', 'id'], ...coppie, -999] as unknown as number;
+    this.map.addLayer(
+      {
+        id: 'quartieri-var',
+        type: 'fill',
+        source: 'territori',
+        filter: ['==', ['get', 'tipo'], 'quartiere'],
+        paint: {
+          'fill-color': [
+            'case',
+            ['==', variazione, -999],
+            'rgba(0,0,0,0)',
+            [
+              'interpolate',
+              ['linear'],
+              variazione,
+              -30,
+              '#2f6177',
+              -10,
+              '#7fb3ad',
+              0,
+              '#e8e1d3',
+              10,
+              '#e3b778',
+              30,
+              '#c85d4b',
+            ],
+          ] as unknown as string,
+          'fill-opacity': 0,
+          'fill-opacity-transition': { duration: this.ridotto ? 0 : 1200, delay: 0 },
+        },
+      },
+      prima,
+    );
+    this.map.addLayer(
+      {
+        id: 'quartieri-var-bordo',
+        type: 'line',
+        source: 'territori',
+        filter: ['==', ['get', 'tipo'], 'quartiere'],
+        paint: { 'line-color': '#151C20', 'line-width': 1 },
+      },
+      prima,
+    );
+    requestAnimationFrame(
+      () =>
+        this.map.getLayer('quartieri-var') &&
+        this.map.setPaintProperty('quartieri-var', 'fill-opacity', 0.78),
+    );
+  }
+
+  /** Inquadra un territorio (comune, municipalità, quartiere) usando le geometrie pubblicate. */
+  async inquadra(id: string, animato = true): Promise<boolean> {
+    if (!this.territoriUrl) return false;
+    this.territoriDati ??= fetch(this.territoriUrl)
+      .then((r) => (r.ok ? (r.json() as Promise<GeoJSON.FeatureCollection>) : null))
+      .catch(() => null);
+    const fc = await this.territoriDati;
+    const f = fc?.features.find((x) => x.properties?.['id'] === id);
+    if (!f) return false;
+    let [w, s, e, n] = [180, 90, -180, -90];
+    const visita = (c: unknown): void => {
+      if (Array.isArray(c) && typeof c[0] === 'number' && typeof c[1] === 'number') {
+        w = Math.min(w, c[0]);
+        e = Math.max(e, c[0]);
+        s = Math.min(s, c[1]);
+        n = Math.max(n, c[1]);
+      } else if (Array.isArray(c)) c.forEach(visita);
+    };
+    const g = f.geometry;
+    if (g.type === 'Polygon' || g.type === 'MultiPolygon') visita(g.coordinates);
+    this.map.fitBounds(
+      [
+        [w, s],
+        [e, n],
+      ],
+      { padding: 48, duration: animato && !this.ridotto ? 1200 : 0, maxZoom: 15 },
+    );
+    await this.evidenzia(id);
+    return true;
+  }
+
+  /** Evidenzia il contorno di un territorio (o toglie l'evidenza con null). */
+  async evidenzia(id: string | null): Promise<void> {
+    await this.pronta;
+    if (this.map.getLayer('evidenza')) this.map.removeLayer('evidenza');
+    if (!id || !this.map.getSource('territori')) return;
+    this.map.addLayer(
+      {
+        id: 'evidenza',
+        type: 'line',
+        source: 'territori',
+        filter: ['==', ['get', 'id'], id],
+        paint: { 'line-color': '#D9AE72', 'line-width': 2.5 },
+      },
+      this.map.getLayer(PRIMO_SUPERIORE) ? PRIMO_SUPERIORE : undefined,
+    );
   }
 
   vaiA(v: Vista, animato = true): void {

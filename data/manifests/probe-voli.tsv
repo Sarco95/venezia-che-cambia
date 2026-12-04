@@ -1,0 +1,7 @@
+# Verifica mirata dei voli comunali (attributi dei fotogrammi)
+voli-1982veneziabn	https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&maxFeatures=3&typeName=rv:1982veneziabn
+voli-1982veneziacol	https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&maxFeatures=3&typeName=rv:1982veneziacol
+voli-1983venezia	https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&maxFeatures=3&typeName=rv:1983venezia
+voli-1994venezia	https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&maxFeatures=3&typeName=rv:1994venezia
+voli-1999venezia	https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=1.0.0&request=GetFeature&outputFormat=application/json&maxFeatures=3&typeName=rv:1999venezia
+aerofototeca-manuale	https://idt2.regione.veneto.it/write_access/2018/12/Manuale-utente-per-lAerofototeca-della-Regione-del-Veneto.pdf

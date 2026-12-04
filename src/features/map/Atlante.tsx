@@ -17,6 +17,13 @@ import { preferisceMovimentoRidotto, useStato } from './useStore';
 import { Cartiglio, Graduazioni, Legenda, PannelloLivelli } from './Pannelli';
 import Righello from '../timeline/Righello';
 import Tendina from '../comparison/Tendina';
+import PannelloCambiamenti, {
+  sceltaPredefinita,
+  variazioniResidenti,
+  type SceltaCambiamento,
+} from '../analytics/PannelloCambiamenti';
+import type { ProdottoCambiamento, SeriePopolazioneQuartiere } from '../analytics/tipi';
+import Ricerca, { type VoceIndice } from '../search/Ricerca';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './atlante.css';
 
@@ -27,6 +34,11 @@ export interface PropsAtlante {
   territori: string | null;
   attribuzioneBase: string | null;
   layerIniziale?: string;
+  /** prodotti della modalità «Che cosa è cambiato?» (vuoto se non pubblicati) */
+  cambiamenti?: ProdottoCambiamento[];
+  quartieri?: SeriePopolazioneQuartiere[];
+  nomiTerritori?: Record<string, string>;
+  indiceRicerca?: VoceIndice[];
 }
 
 export default function Atlante({
@@ -36,6 +48,10 @@ export default function Atlante({
   territori,
   attribuzioneBase,
   layerIniziale,
+  cambiamenti = [],
+  quartieri = [],
+  nomiTerritori = {},
+  indiceRicerca = [],
 }: PropsAtlante) {
   const [webgl] = useState(() => webglDisponibile());
   const ridotto = useMemo(() => preferisceMovimentoRidotto(), []);
@@ -50,6 +66,7 @@ export default function Atlante({
       tipoConfronto: 'tendina',
       vista: VISTA_INIZIALE,
       territorio: null,
+      cambio: null,
     };
     return createStore(leggiHash(window.location.hash, layers, predefinito));
   }, [layers, layerIniziale]);
@@ -63,7 +80,12 @@ export default function Atlante({
   const ctrlB = useRef<ControlloreMappa | null>(null);
   const [mapA, setMapA] = useState<ControlloreMappa | null>(null);
   const [mapB, setMapB] = useState<ControlloreMappa | null>(null);
-  const [pannello, setPannello] = useState(false);
+  const [pannello, setPannello] = useState(
+    // arrivando nella modalità «Che cosa è cambiato?» da un link, il pannello con le quantità è aperto
+    () =>
+      /(^|[#&])m=cambiamenti(&|$)/.test(window.location.hash) &&
+      window.matchMedia('(min-width: 48rem)').matches,
+  );
   const [copiato, setCopiato] = useState(false);
   const [erroreMappa, setErroreMappa] = useState<string | null>(null);
 
@@ -115,11 +137,56 @@ export default function Atlante({
     };
   }, [webgl, confronto, basemap, territori, ridotto]);
 
-  // il layer e l'anno guidano le mappe
+  // un territorio nell'URL (es. dalle schede «Vedi sulla mappa») viene inquadrato all'apertura
   useEffect(() => {
-    if (!layer) return;
+    const t = store.get().territorio;
+    if (mapA && t) mapA.inquadra(t, false);
+    // solo all'apertura della mappa
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapA]);
+
+  // modalità «Che cosa è cambiato?»: scelta valida (dall'URL o predefinita)
+  const inCambiamenti =
+    stato.modalita === 'cambiamenti' && (cambiamenti.length > 0 || quartieri.length > 0);
+  const scelta: SceltaCambiamento = useMemo(() => {
+    const id = stato.cambio;
+    if (id && cambiamenti.some((c) => c.id === id)) {
+      return { tema: cambiamenti.find((c) => c.id === id)?.tema ?? 'edificato', id };
+    }
+    if (id && /^residenti-\d{4}-\d{4}$/.test(id) && quartieri.length)
+      return { tema: 'residenti', id };
+    return sceltaPredefinita(cambiamenti);
+  }, [stato.cambio, cambiamenti, quartieri]);
+  const territorioCambio =
+    stato.territorio && (stato.territorio === 'comune' || /^m\d$/.test(stato.territorio))
+      ? stato.territorio
+      : 'comune';
+
+  // il layer e l'anno guidano le mappe (fuori dalla modalità «Che cosa è cambiato?»)
+  useEffect(() => {
+    if (!layer || inCambiamenti) return;
     ctrlA.current?.impostaLayer(layer, stato.anno);
-  }, [layer, stato.anno, mapA]);
+  }, [layer, stato.anno, mapA, inCambiamenti]);
+  useEffect(() => {
+    const c = ctrlA.current;
+    if (!c) return;
+    if (!inCambiamenti) {
+      c.mostraCambiamento(null);
+      c.mostraVariazioneQuartieri(null);
+      return;
+    }
+    c.svuota();
+    if (scelta.tema === 'residenti') {
+      c.mostraCambiamento(null);
+      const [, da, a] = scelta.id.split('-').map(Number);
+      const val: Record<string, number | null> = {};
+      for (const r of variazioniResidenti(quartieri, da ?? 0, a ?? 0)) val[r.id] = r.pct;
+      c.mostraVariazioneQuartieri(val);
+    } else {
+      c.mostraVariazioneQuartieri(null);
+      c.mostraCambiamento(cambiamenti.find((x) => x.id === scelta.id) ?? null);
+    }
+  }, [inCambiamenti, scelta, mapA, cambiamenti, quartieri]);
   useEffect(() => {
     if (!layer || !confronto) return;
     ctrlB.current?.impostaLayer(layer, stato.annoB);
@@ -213,6 +280,16 @@ export default function Atlante({
       className={`atlante${pannello ? ' atlante--pannello' : ''}${affiancato ? ' atlante--affiancato' : ''}`}
     >
       <aside className="atlante__margine" id="pannello-livelli" aria-label="Livelli e modalità">
+        {indiceRicerca.length > 0 && (
+          <Ricerca
+            indice={indiceRicerca}
+            onScegli={(v) => {
+              store.set({ territorio: v.id });
+              mapA?.inquadra(v.id);
+              if (!window.matchMedia('(min-width: 48rem)').matches) setPannello(false);
+            }}
+          />
+        )}
         <PannelloLivelli layers={layers} attivo={layer.id} onScegli={scegliLayer} />
         <fieldset className="modalita">
           <legend>Modalità</legend>
@@ -241,7 +318,29 @@ export default function Atlante({
               </span>
             )}
           </label>
+          {(cambiamenti.length > 0 || quartieri.length > 0) && (
+            <label>
+              <input
+                type="radio"
+                name="modalita"
+                checked={stato.modalita === 'cambiamenti'}
+                onChange={() => store.set({ modalita: 'cambiamenti' })}
+              />
+              Che cosa è cambiato?
+            </label>
+          )}
         </fieldset>
+        {inCambiamenti && (
+          <PannelloCambiamenti
+            prodotti={cambiamenti}
+            quartieri={quartieri}
+            nomiTerritori={nomiTerritori}
+            scelta={scelta}
+            onScelta={(x) => store.set({ cambio: x.id })}
+            territorio={territorioCambio}
+            onTerritorio={(t) => store.set({ territorio: t })}
+          />
+        )}
         {stato.modalita === 'confronto' && layer.confronto_pixel && (
           <fieldset className="modalita">
             <legend>Confronto</legend>
@@ -381,7 +480,7 @@ export default function Atlante({
           </button>
         </div>
 
-        {istante && (
+        {istante && !inCambiamenti && (
           <Cartiglio
             layer={layer}
             istante={istante}
@@ -389,7 +488,7 @@ export default function Atlante({
             fonti={fonti}
           />
         )}
-        <div className="atlante__legenda">
+        <div className="atlante__legenda" hidden={inCambiamenti}>
           <Legenda legenda={layer.legenda} />
           <p className="atlante__attribuzione">
             {layer.attribuzione}
@@ -404,7 +503,19 @@ export default function Atlante({
       </div>
 
       <div className="atlante__tempo">
-        {confronto ? (
+        {inCambiamenti ? (
+          <p className="atlante__confronto-nota">
+            {scelta.tema === 'residenti'
+              ? `Variazione dei residenti per quartiere, ${scelta.id.split('-').slice(1).join('–')}.`
+              : (() => {
+                  const p = cambiamenti.find((c) => c.id === scelta.id);
+                  return p
+                    ? `Che cosa è cambiato tra ${p.da} e ${p.a}: si colora solo ciò che cambia.`
+                    : '';
+                })()}{' '}
+            Le quantità sono nel pannello «Livelli».
+          </p>
+        ) : confronto ? (
           <p className="atlante__confronto-nota">
             Confronto tra <strong className="num">{istante?.etichetta ?? stato.anno}</strong> e{' '}
             <strong className="num">{istanteB?.etichetta ?? stato.annoB}</strong>. Trascina il

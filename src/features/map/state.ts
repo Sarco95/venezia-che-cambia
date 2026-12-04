@@ -23,6 +23,8 @@ export interface StatoAtlante {
   tipoConfronto: TipoConfronto;
   vista: Vista;
   territorio: string | null;
+  /** modalità «Che cosa è cambiato?»: prodotto o confronto scelto (es. «ghsl-1975-2000», «residenti-1997-2025») */
+  cambio: string | null;
 }
 
 export const VISTA_INIZIALE: Vista = { lng: 12.3155, lat: 45.4408, zoom: 10.4, bearing: 0 };
@@ -113,7 +115,9 @@ export function leggiHash(hash: string, layers: Layer[], predefinito: StatoAtlan
       : predefinito.vista;
   const t = p.get('t');
   const territorio = t && /^[a-z0-9-]{1,40}$/.test(t) ? t : null;
-  return { layerId: layer.id, anno, annoB, modalita, tipoConfronto, vista, territorio };
+  const cc = p.get('cc');
+  const cambio = cc && /^[a-z0-9-]{3,40}$/.test(cc) ? cc : null;
+  return { layerId: layer.id, anno, annoB, modalita, tipoConfronto, vista, territorio, cambio };
 }
 
 export function scriviHash(s: StatoAtlante): string {
@@ -131,5 +135,6 @@ export function scriviHash(s: StatoAtlante): string {
     [v.lng.toFixed(4), v.lat.toFixed(4), v.zoom.toFixed(2), Math.round(v.bearing)].join(','),
   );
   if (s.territorio) p.set('t', s.territorio);
+  if (s.modalita === 'cambiamenti' && s.cambio) p.set('cc', s.cambio);
   return '#' + p.toString().replace(/%2C/g, ',');
 }

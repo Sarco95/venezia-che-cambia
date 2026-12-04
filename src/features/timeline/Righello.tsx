@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Istante } from '../../lib/validation/manifest';
 import {
+  etichetteVisibili,
   posizione,
   precedente,
   successivo,
@@ -108,6 +109,7 @@ export default function Righello({ istanti, anno, onAnno, ridotto, etichetta }: 
     : String(anno);
   const singolo = anni.length < 2;
   const nature = [...new Set(istanti.map((i) => i.natura))];
+  const conEtichetta = etichetteVisibili(anni, anno);
 
   return (
     <div className="righello">
@@ -169,12 +171,13 @@ export default function Righello({ istanti, anno, onAnno, ridotto, etichetta }: 
           const x = posizione(ist.anno, anni) * 100;
           const attivo = ist.anno === anno;
           const estremo = k === 0 || k === istanti.length - 1;
+          const muta = !conEtichetta.has(ist.anno);
           return (
             <button
               type="button"
               key={ist.anno}
               tabIndex={-1}
-              className={`tacca tacca--${ist.natura}${attivo ? ' tacca--attiva' : ''}${estremo ? ' tacca--estremo' : ''}`}
+              className={`tacca tacca--${ist.natura}${attivo ? ' tacca--attiva' : ''}${estremo ? ' tacca--estremo' : ''}${muta ? ' tacca--muta' : ''}${muta ? ' tacca--muta' : ''}`}
               style={{ left: `${x}%` }}
               onClick={() => {
                 ferma();

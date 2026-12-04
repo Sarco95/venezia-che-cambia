@@ -1,9 +1,36 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Atlante from '../../features/map/Atlante';
-import { getManifest } from '../../lib/data/manifest';
+import { getManifest, leggiJsonDati } from '../../lib/data/manifest';
+import type { ProdottoCambiamento, SeriePopolazioneQuartiere } from '../../features/analytics/tipi';
+import type { Indicatori } from '../../lib/data/indicatori';
+import type { VoceIndice } from '../../features/search/Ricerca';
 
 const m = await getManifest();
+const cambiamenti =
+  (m?.cambiamenti ? await leggiJsonDati<ProdottoCambiamento[]>(m.cambiamenti) : null) ?? [];
+const ind = m?.indicatori ? await leggiJsonDati<Indicatori>(m.indicatori) : null;
+const quartieri: SeriePopolazioneQuartiere[] = ind
+  ? Object.entries(ind)
+      .filter(([, v]) => v.tipo === 'quartiere' && v.popolazione_quartiere)
+      .map(([id, v]) => ({ id, nome: v.nome, serie: v.popolazione_quartiere!.serie }))
+  : [];
+const TIPI = { comune: 'Comune', municipalita: 'Municipalità', quartiere: 'Quartiere' } as const;
+const indiceRicerca: VoceIndice[] = ind
+  ? Object.entries(ind).flatMap(([id, v]) => [
+      {
+        id,
+        nome: v.tipo === 'comune' ? 'Comune di Venezia' : v.nome.replace(/\s*\(.*\)$/, ''),
+        tipo: TIPI[v.tipo],
+      },
+      ...(v.localita?.elenco ?? [])
+        .filter((l) => !/non altrove|Laguna Veneta/i.test(l.nome))
+        .map((l) => ({ id, nome: l.nome, tipo: 'Località' as const, dentro: v.nome })),
+    ])
+  : [];
+const nomiTerritori: Record<string, string> = ind
+  ? Object.fromEntries(Object.entries(ind).map(([id, v]) => [id, v.nome]))
+  : {};
 const layers = m?.layers ?? [];
 const idFonti = new Set(layers.flatMap((l) => l.fonti));
 const fonti = (m?.fonti ?? []).filter((f) => idFonti.has(f.id));
@@ -25,6 +52,10 @@ const fonti = (m?.fonti ?? []).filter((f) => idFonti.has(f.id));
       basemap={m?.basemap?.sorgente ?? null}
       territori={m?.territori ?? null}
       attribuzioneBase={m?.basemap?.attribuzione ?? null}
+      cambiamenti={cambiamenti}
+      quartieri={quartieri}
+      nomiTerritori={nomiTerritori}
+      indiceRicerca={indiceRicerca}
     >
       <div slot="fallback" class="attesa-mappa" role="status">
         <p>Caricamento della mappa: {layers.map((l) => l.titolo).join(', ')}.</p>

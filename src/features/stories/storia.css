@@ -1,0 +1,43 @@
+/* Scrollytelling: testo a sinistra, mappa fissa a destra (su mobile: mappa in alto). */
+.storia-mappa {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--antracite);
+}
+.storia-mappa__canvas {
+  position: absolute;
+  inset: 0;
+}
+.storia-mappa__cartiglio {
+  position: absolute;
+  right: var(--s3);
+  bottom: var(--s6);
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  padding: var(--s2) var(--s3);
+  background: var(--antracite);
+  color: var(--carta);
+  border: 1px solid rgb(241 233 218 / 0.5);
+  font-size: 0.82rem;
+  max-width: 16rem;
+}
+.storia-mappa__anno {
+  font-family: var(--serif);
+  font-variation-settings: 'opsz' 96;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--ocra);
+}
+.storia-mappa__attr {
+  position: absolute;
+  left: var(--s3);
+  bottom: var(--s2);
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--grafite);
+}
+.storia-mappa .maplibregl-ctrl-attrib {
+  display: none;
+}
