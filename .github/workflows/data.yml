@@ -1,0 +1,110 @@
+name: Pipeline dati
+
+# Scarica, verifica ed elabora i dati sui server di GitHub (accesso libero alle fonti).
+# I dati originali non entrano mai nel repository: restano nella cache di Actions.
+# - ramo `pipeline-reports`: report, inventari ed estratti di lavoro ritagliati sul Comune
+# - `public/data` su main: aggiornato solo se TUTTI i controlli di validazione sono superati
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'Fino a quale fase eseguire'
+        type: choice
+        options: [inventory, process, publish]
+        default: inventory
+  schedule:
+    - cron: '17 4 3 * *' # il 3 di ogni mese: controllo aggiornamenti
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-pipeline
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      STAGE: ${{ inputs.stage || 'publish' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Dipendenze Python
+        run: pip install -r scripts/requirements.txt
+
+      - name: Strumenti per le tile (tippecanoe, pmtiles)
+        if: env.STAGE != 'inventory'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq tippecanoe
+          curl -fsSL -o /tmp/pmtiles.tgz https://github.com/protomaps/go-pmtiles/releases/download/v1.30.2/go-pmtiles_1.30.2_Linux_x86_64.tar.gz
+          tar -xzf /tmp/pmtiles.tgz -C /tmp && sudo mv /tmp/pmtiles /usr/local/bin/ && pmtiles version
+
+      - name: Cache dei dati originali
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ hashFiles('scripts/etl/datasets.py') }}
+          restore-keys: raw-
+
+      - name: File caricati a mano (fonti protette da anti-bot)
+        run: |
+          mkdir -p data/raw
+          if [ -d data/manual ]; then cp -rn data/manual/. data/raw/ ; fi
+
+      - name: Download
+        run: python3 -u scripts/etl/run.py download
+
+      - name: Inventario
+        run: python3 -u scripts/etl/run.py inventory
+
+      - name: Elaborazione
+        if: env.STAGE != 'inventory'
+        run: python3 -u scripts/etl/run.py process
+
+      - name: Validazione
+        if: env.STAGE != 'inventory'
+        run: python3 -u scripts/etl/run.py validate
+
+      - name: Pubblicazione atomica in public/data
+        if: env.STAGE == 'publish'
+        run: python3 -u scripts/etl/run.py publish
+
+      - name: Report sul ramo pipeline-reports
+        if: always()
+        run: |
+          git config user.name "venezia-che-cambia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin pipeline-reports || true
+          if git rev-parse -q --verify origin/pipeline-reports >/dev/null; then
+            git worktree add /tmp/rep origin/pipeline-reports
+            cd /tmp/rep && git checkout -B pipeline-reports && cd -
+          else
+            git worktree add --detach /tmp/rep && cd /tmp/rep && git checkout --orphan pipeline-reports && git rm -rqf . && cd -
+          fi
+          rm -rf /tmp/rep/reports /tmp/rep/work && mkdir -p /tmp/rep/reports /tmp/rep/work
+          cp -r data/validation/. /tmp/rep/reports/ 2>/dev/null || true
+          cp data/manifests/downloads.json /tmp/rep/reports/ 2>/dev/null || true
+          # estratti di lavoro ritagliati sul Comune (piccoli) per lo sviluppo
+          if [ -d data/processed ]; then find data/processed -type f -size -40M -exec cp --parents {} /tmp/rep/work/ \; ; fi
+          cd /tmp/rep
+          echo "run ${{ github.run_id }} — fase ${STAGE}" > reports/RUN.txt
+          git add -A
+          git commit -qm "Report pipeline: run ${{ github.run_id }} (${STAGE})" || echo "nessuna modifica"
+          git push origin HEAD:refs/heads/pipeline-reports
+
+      - name: Commit di public/data su main
+        if: env.STAGE == 'publish' && success()
+        run: |
+          git add public/data
+          if git diff --cached --quiet; then echo "dati invariati"; exit 0; fi
+          git commit -m "Dati: aggiornamento validato (run ${{ github.run_id }})"
+          git push origin HEAD:main
