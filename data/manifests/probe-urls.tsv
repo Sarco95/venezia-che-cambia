@@ -44,3 +44,30 @@ usgs-landsat	https://www.usgs.gov/landsat-missions
 earth-search	https://earth-search.aws.element84.com/v1/
 # --- OpenStreetMap
 geofabrik-nordest	https://download.geofabrik.de/europe/italy/nord-est.html
+# --- Secondo giro (indicazioni del censimento)
+rv-cond-uso	https://idt2.regione.veneto.it/condizioni_utilizzo_geoportale/
+rv-gs-wms-cap	https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WMS&version=1.3.0&request=GetCapabilities
+rv-gs-wfs-cap	https://idt2-geoserver.regione.veneto.it/geoserver/ows?service=WFS&version=2.0.0&request=GetCapabilities
+rv-wfs-ccs2023-dft	https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=2.0.0&request=DescribeFeatureType&typeNames=rv:c0506191_ccs2023
+rv-wfs-comuni-hits	https://idt2-geoserver.regione.veneto.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rv:c0104011_comuni&resultType=hits
+cve-ods-zone	https://www.comune.venezia.it/sites/comune.venezia.it/files/page/files/A01_T01_ST_Pop_zone_1871_2025.ods
+cve-ods-quartieri	https://www.comune.venezia.it/sites/comune.venezia.it/files/page/files/B02_T05_ST_Pop.res_quartieri_1997_2025.ods
+cve-il-territorio	https://www.comune.venezia.it/it/content/il-territorio
+cve-opendata	https://www.comune.venezia.it/it/content/open-data
+cve-dati-ckan	https://dati.venezia.it/api/3/action/package_list
+cve-portale-urb	https://portale.comune.venezia.it/content/dati-urbanistica
+cnr-cigno	https://cigno.ve.ismar.cnr.it/
+cnr-cigno-wms	https://cigno.ve.ismar.cnr.it/geoserver/ows?service=WMS&request=GetCapabilities
+ispra-xlsx	https://www.snpambiente.it/wp-content/uploads/2026/10/consumo_suolo_2026_dati_principali-1.xlsx
+ispra-groupware	http://groupware.sinanet.isprambiente.it/uso-copertura-e-consumo-di-suolo/library/consumo-di-suolo
+istat-lim2026-g	https://www.istat.it/storage/cartografia/confini_amministrativi/generalizzati/2026/Limiti01012026_g.zip
+istat-asc21	https://www.istat.it/wp-content/uploads/2025/04/ASC_21.zip
+istat-comuni21	https://esploradati.istat.it/databrowser/DWL/PERMPOP/SUBCOM/Comuni_2021.zip
+ghsl-r4c20-2020	https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip
+ghsl-age-dir	https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_AGE_GLOBE_R2025A/V1-0/
+geofabrik-index	https://download.geofabrik.de/index-v1-nogeom.json
+protomaps-builds	https://build-metadata.protomaps.dev/builds.json
+pmtiles-release	https://github.com/protomaps/go-pmtiles/releases/latest
+pc-stac-landsat	https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2
+pc-sas-token	https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2-l2
+es-s2	https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a
