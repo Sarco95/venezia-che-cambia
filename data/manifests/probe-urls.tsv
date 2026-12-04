@@ -71,3 +71,12 @@ pmtiles-release	https://github.com/protomaps/go-pmtiles/releases/latest
 pc-stac-landsat	https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2
 pc-sas-token	https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2-l2
 es-s2	https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a
+# --- Terzo giro: servizio ArcGIS del Comune indicato dalla proprietaria (4/12/2026)
+cve-ags-svc	https://arcgis-prd.comune.venezia.it/arcgis/rest/services/MAPPE_BASE/Cartografia_di_base_a_Colori_WGS84_NEW/MapServer?f=json
+cve-ags-l2	https://arcgis-prd.comune.venezia.it/arcgis/rest/services/MAPPE_BASE/Cartografia_di_base_a_Colori_WGS84_NEW/MapServer/2?f=json
+cve-ags-l2-count	https://arcgis-prd.comune.venezia.it/arcgis/rest/services/MAPPE_BASE/Cartografia_di_base_a_Colori_WGS84_NEW/MapServer/2/query?where=1%3D1&returnCountOnly=true&f=json
+cve-ags-l2-attr	https://arcgis-prd.comune.venezia.it/arcgis/rest/services/MAPPE_BASE/Cartografia_di_base_a_Colori_WGS84_NEW/MapServer/2/query?where=1%3D1&outFields=*&returnGeometry=false&f=json
+cve-ags-srv-svc	https://arcgis-prd.comune.venezia.it/server/rest/services/MAPPE_BASE/Cartografia_di_base_a_Colori_WGS84_NEW/MapServer?f=json
+cve-ags-info	https://arcgis-prd.comune.venezia.it/arcgis/rest/info?f=json
+cve-geocortex-l2	https://geoportale.comune.venezia.it/Geocortex/Essentials/REST/sites/GeoUrbanistica/map/mapservices/1/layers/2?f=json
+istat-asc2011	https://www.istat.it/storage/cartografia/basi_territoriali/aree-subcomunali-xls-shp/ASC2011_WGS84.zip
