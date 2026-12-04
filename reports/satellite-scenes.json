@@ -1,8 +1,15 @@
 {
  "landsat:1984": {
   "esito": "nessuna scena adeguata",
-  "candidate": 0,
-  "migliore_nuvolosita_pct": null
+  "candidate": 1,
+  "tentativi": [
+   "1984 06-01–08-31",
+   "1984 05-15–09-15",
+   "1985 06-01–08-31",
+   "1986 06-01–08-31",
+   "1985 05-15–09-15",
+   "1986 05-15–09-15"
+  ]
  },
  "landsat:1990": {
   "esito": "scelta",
@@ -63,13 +70,31 @@
  },
  "landsat:2005": {
   "esito": "nessuna scena adeguata",
-  "candidate": 0,
-  "migliore_nuvolosita_pct": null
+  "candidate": 3,
+  "tentativi": [
+   "2005 06-01–08-31",
+   "2005 05-15–09-15",
+   "2004 06-01–08-31",
+   "2006 06-01–08-31",
+   "2003 06-01–08-31",
+   "2004 05-15–09-15",
+   "2006 05-15–09-15",
+   "2003 05-15–09-15"
+  ]
  },
  "landsat:2010": {
   "esito": "nessuna scena adeguata",
-  "candidate": 0,
-  "migliore_nuvolosita_pct": null
+  "candidate": 2,
+  "tentativi": [
+   "2010 06-01–08-31",
+   "2010 05-15–09-15",
+   "2009 06-01–08-31",
+   "2011 06-01–08-31",
+   "2008 06-01–08-31",
+   "2009 05-15–09-15",
+   "2011 05-15–09-15",
+   "2008 05-15–09-15"
+  ]
  },
  "landsat:2015": {
   "esito": "scelta",

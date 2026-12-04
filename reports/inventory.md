@@ -847,3 +847,51 @@
   - `wfsrequest.txt` (209 byte)
 - layer `c0506191_ccs2023` (Polygon): 13203 elementi, CRS `EPSG:4326`
   - campi: classid, clc_lvl_1, clc_lvl_2, clc_lvl_3, clc_lvl_4, clc_lvl_5, clc_lv_all, clc_lv_lbl, data, specific
+
+## `satellite/landsat_1990_LT05_L2SP_192028_19900601_02_T1.tif`
+- dimensione: 3,739,116 byte
+- raster 1185×1528, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (30.0, 30.0), bounds (747285.0, 5007855.0, 782835.0, 5053695.0)
+
+## `satellite/landsat_1995_LT05_L2SP_192028_19950802_02_T1.tif`
+- dimensione: 3,433,938 byte
+- raster 1185×1528, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (30.0, 30.0), bounds (747285.0, 5007855.0, 782835.0, 5053695.0)
+
+## `satellite/landsat_2000_LT05_L2SP_192028_20000815_02_T1.tif`
+- dimensione: 3,604,868 byte
+- raster 1185×1528, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (30.0, 30.0), bounds (747285.0, 5007855.0, 782835.0, 5053695.0)
+
+## `satellite/landsat_2015_LC08_L2SP_192028_20150809_02_T1.tif`
+- dimensione: 4,495,970 byte
+- raster 1185×1528, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (30.0, 30.0), bounds (747285.0, 5007855.0, 782835.0, 5053695.0)
+
+## `satellite/landsat_2020_LC08_L2SP_192028_20200806_02_T1.tif`
+- dimensione: 4,754,743 byte
+- raster 1185×1528, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (30.0, 30.0), bounds (747285.0, 5007855.0, 782835.0, 5053695.0)
+
+## `satellite/landsat_2025_LC09_L2SP_192028_20250727_02_T1.tif`
+- dimensione: 4,669,631 byte
+- raster 1185×1528, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (30.0, 30.0), bounds (747285.0, 5007855.0, 782835.0, 5053695.0)
+
+## `satellite/landsat_2026_LC08_L2SP_192028_20260722_02_T1.tif`
+- dimensione: 5,082,407 byte
+- raster 1185×1528, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (30.0, 30.0), bounds (747285.0, 5007855.0, 782835.0, 5053695.0)
+
+## `satellite/sentinel-2_2017_S2B_32TQR_20170708_0_L2A.tif`
+- dimensione: 41,004,674 byte
+- raster 3554×4585, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (10.0, 10.0), bounds (747300.0, 5007840.0, 782840.0, 5053690.0)
+
+## `satellite/sentinel-2_2020_S2B_32TQR_20200622_1_L2A.tif`
+- dimensione: 43,587,676 byte
+- raster 3554×4585, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (10.0, 10.0), bounds (747300.0, 5007840.0, 782840.0, 5053690.0)
+
+## `satellite/sentinel-2_2023_S2B_32TQR_20230617_0_L2A.tif`
+- dimensione: 43,076,577 byte
+- raster 3554×4585, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (10.0, 10.0), bounds (747300.0, 5007840.0, 782840.0, 5053690.0)
+
+## `satellite/sentinel-2_2025_S2B_32TQR_20250626_0_L2A.tif`
+- dimensione: 45,144,957 byte
+- raster 3554×4585, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (10.0, 10.0), bounds (747300.0, 5007840.0, 782840.0, 5053690.0)
+
+## `satellite/sentinel-2_2026_S2C_32TQR_20260805_0_L2A.tif`
+- dimensione: 41,753,380 byte
+- raster 3554×4585, 4 bande, uint8, nodata=None, CRS `EPSG:32632`, risoluzione (10.0, 10.0), bounds (747300.0, 5007840.0, 782840.0, 5053690.0)

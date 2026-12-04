@@ -1,5 +1,5 @@
 {
- "eseguito_il": "2026-12-04T23:00:30.719012+00:00",
+ "eseguito_il": "2026-12-04T23:50:13.517977+00:00",
  "passi": [
   {
    "passo": "confine_comune",
@@ -455,102 +455,6 @@
    }
   },
   {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "LT05_L2SP_192028_19900601_02_T1",
-   "pixel": 1810680,
-   "validi_pct": 100.0,
-   "risoluzione_m": 30.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "LT05_L2SP_192028_19950802_02_T1",
-   "pixel": 1810680,
-   "validi_pct": 100.0,
-   "risoluzione_m": 30.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "LT05_L2SP_192028_20000815_02_T1",
-   "pixel": 1810680,
-   "validi_pct": 100.0,
-   "risoluzione_m": 30.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "LC08_L2SP_192028_20150809_02_T1",
-   "pixel": 1810680,
-   "validi_pct": 100.0,
-   "risoluzione_m": 30.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "LC08_L2SP_192028_20200806_02_T1",
-   "pixel": 1810680,
-   "validi_pct": 100.0,
-   "risoluzione_m": 30.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "LC09_L2SP_192028_20250727_02_T1",
-   "pixel": 1810680,
-   "validi_pct": 99.999,
-   "risoluzione_m": 30.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "LC08_L2SP_192028_20260722_02_T1",
-   "pixel": 1810680,
-   "validi_pct": 100.0,
-   "risoluzione_m": 30.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "S2B_32TQR_20170708_0_L2A",
-   "pixel": 16295090,
-   "validi_pct": 100.0,
-   "risoluzione_m": 10.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "S2B_32TQR_20200622_1_L2A",
-   "pixel": 16295090,
-   "validi_pct": 100.0,
-   "risoluzione_m": 10.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "S2B_32TQR_20230617_0_L2A",
-   "pixel": 16295090,
-   "validi_pct": 100.0,
-   "risoluzione_m": 10.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "S2B_32TQR_20250626_0_L2A",
-   "pixel": 16295090,
-   "validi_pct": 100.0,
-   "risoluzione_m": 10.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "S2C_32TQR_20260805_0_L2A",
-   "pixel": 16295090,
-   "validi_pct": 100.0,
-   "risoluzione_m": 10.0
-  },
-  {
    "passo": "satellite_tile",
    "esito": "ok",
    "landsat": [
@@ -569,7 +473,7 @@
     2025,
     2026
    ],
-   "home": 3
+   "home": 4
   },
   {
    "passo": "ispra",
