@@ -5,7 +5,13 @@
  */
 import { z } from 'zod';
 
-export const Natura = z.enum(['osservazione', 'stima', 'interpolazione', 'proiezione', 'documento']);
+export const Natura = z.enum([
+  'osservazione',
+  'stima',
+  'interpolazione',
+  'proiezione',
+  'documento',
+]);
 export type Natura = z.infer<typeof Natura>;
 
 export const StatoFonte = z.enum([
@@ -66,7 +72,8 @@ export const Istante = z.object({
   natura: Natura,
   /** percorso relativo a /data/ dell'archivio PMTiles, oppure URL tile {z}/{x}/{y} */
   sorgente: z.string().min(1),
-  risoluzione_m: z.number().positive(),
+  /** dimensione della cella per i raster; assente per i dati vettoriali */
+  risoluzione_m: z.number().positive().optional(),
   note: z.string().optional(),
 });
 export type Istante = z.infer<typeof Istante>;

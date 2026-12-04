@@ -99,8 +99,11 @@ def fetch(source_id: str, url: str, filename: str, fmt: str, *, retries: int = 4
 
     if dest.exists() and not refresh:
         check_signature(dest, fmt)
-        return Risultato(source_id, url, dest, sha256(dest), dest.stat().st_size,
-                         datetime.now(timezone.utc).isoformat(), None, True)
+        # data di acquisizione: quella del file in cache (download originale), non quella del run
+        acquisito = datetime.fromtimestamp(dest.stat().st_mtime, timezone.utc).isoformat()
+        res = Risultato(source_id, url, dest, sha256(dest), dest.stat().st_size, acquisito, None, True)
+        registra(res)
+        return res
 
     last_modified = None
     for attempt in range(1, retries + 1):
@@ -149,7 +152,11 @@ def registra(res: Risultato) -> None:
     MANIFESTS.mkdir(parents=True, exist_ok=True)
     reg_path = MANIFESTS / "downloads.json"
     reg = json.loads(reg_path.read_text()) if reg_path.exists() else {}
-    reg[f"{res.source_id}/{res.path.name}"] = {
+    chiave = f"{res.source_id}/{res.path.name}"
+    prec = reg.get(chiave)
+    if prec and prec.get("sha256") == res.sha256:
+        return  # stesso file già registrato: si conserva la data di acquisizione originale
+    reg[chiave] = {
         "url": res.url,
         "sha256": res.sha256,
         "bytes": res.size,

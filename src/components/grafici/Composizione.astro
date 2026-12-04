@@ -3,29 +3,63 @@
  * Composizione per classi in più anni: una barra al 100% per anno (SVG lato server).
  * Le etichette di classe sono anche testuali (tabella), non solo cromatiche.
  */
-interface Classe { id: string; nome: string; colore: string }
-interface Props { titolo: string; classi: Classe[]; anni: { anno: number; valori: Record<string, number>; nota?: string }[]; fonte: string; id: string }
+interface Classe {
+  id: string;
+  nome: string;
+  colore: string;
+}
+interface Props {
+  titolo: string;
+  classi: Classe[];
+  anni: { anno: number; valori: Record<string, number>; nota?: string }[];
+  fonte: string;
+  id: string;
+}
 const { titolo, classi, anni, fonte, id } = Astro.props;
-const W = 640, riga = 30, M = { l: 52, r: 8 };
+const W = 640,
+  riga = 30,
+  M = { l: 52, r: 8 };
 const H = anni.length * riga + 8;
-const fmt = (v: number) => new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' }).format(v);
-const pct = (v: number) => new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(v);
+const fmt = (v: number) =>
+  new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0, useGrouping: 'always' }).format(v);
+const pct = (v: number) =>
+  new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(v);
 ---
+
 <figure class="composizione" aria-labelledby={`${id}-t`}>
   <figcaption id={`${id}-t`}>{titolo}</figcaption>
   <ul class="composizione__legenda">
-    {classi.map((c) => <li><span style={`background:${c.colore}`} aria-hidden="true" />{c.nome}</li>)}
+    {classi.map((c) => (
+      <li>
+        <span style={`background:${c.colore}`} aria-hidden="true" />
+        {c.nome}
+      </li>
+    ))}
   </ul>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${titolo}. Valori nella tabella che segue.`}>
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-label={`${titolo}. Valori nella tabella che segue.`}
+  >
     {anni.map((a, i) => {
       const tot = classi.reduce((s, c) => s + (a.valori[c.id] ?? 0), 0) || 1;
       let x = M.l;
       return (
         <g>
-          <text x={M.l - 8} y={i * riga + 19} text-anchor="end" class="asse">{a.anno}</text>
+          <text x={M.l - 8} y={i * riga + 19} text-anchor="end" class="asse">
+            {a.anno}
+          </text>
           {classi.map((c) => {
             const w = ((a.valori[c.id] ?? 0) / tot) * (W - M.l - M.r);
-            const r = <rect x={x} y={i * riga + 4} width={Math.max(0, w)} height={riga - 8} fill={c.colore} />;
+            const r = (
+              <rect
+                x={x}
+                y={i * riga + 4}
+                width={Math.max(0, w)}
+                height={riga - 8}
+                fill={c.colore}
+              />
+            );
             x += w;
             return r;
           })}
@@ -37,31 +71,112 @@ const pct = (v: number) => new Intl.NumberFormat('it-IT', { maximumFractionDigit
     <summary>Valori in tabella (ettari e quota)</summary>
     <div class="scorri">
       <table>
-        <thead><tr><th scope="col">Anno</th>{classi.map((c) => <th scope="col">{c.nome}</th>)}</tr></thead>
+        <thead>
+          <tr>
+            <th scope="col">Anno</th>
+            {classi.map((c) => (
+              <th scope="col">{c.nome}</th>
+            ))}
+          </tr>
+        </thead>
         <tbody>
           {anni.map((a) => {
             const tot = classi.reduce((s, c) => s + (a.valori[c.id] ?? 0), 0) || 1;
-            return <tr><th scope="row">{a.anno}</th>{classi.map((c) => <td class="num">{fmt(a.valori[c.id] ?? 0)} ha<br /><span>{pct(((a.valori[c.id] ?? 0) / tot) * 100)}%</span></td>)}</tr>;
+            return (
+              <tr>
+                <th scope="row">{a.anno}</th>
+                {classi.map((c) => (
+                  <td class="num">
+                    {fmt(a.valori[c.id] ?? 0)} ha
+                    <br />
+                    <span>{pct(((a.valori[c.id] ?? 0) / tot) * 100)}%</span>
+                  </td>
+                ))}
+              </tr>
+            );
           })}
         </tbody>
       </table>
     </div>
   </details>
-  {anni.some((a) => a.nota) && <ul class="composizione__note">{anni.filter((a) => a.nota).map((a) => <li>{a.anno}: {a.nota}</li>)}</ul>}
+  {anni.some((a) => a.nota) && (
+    <ul class="composizione__note">
+      {anni
+        .filter((a) => a.nota)
+        .map((a) => (
+          <li>
+            {a.anno}: {a.nota}
+          </li>
+        ))}
+    </ul>
+  )}
   <p class="composizione__fonte">{fonte}</p>
 </figure>
 <style>
-  .composizione { margin: 0; max-width: 46rem; }
-  figcaption { font-weight: 600; }
-  .composizione__legenda { list-style: none; padding: 0; margin: var(--s2) 0 var(--s3); display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: var(--t-1); }
-  .composizione__legenda span { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.35rem; vertical-align: -0.12rem; }
-  svg { width: 100%; height: auto; display: block; }
-  .asse { font-size: 12px; fill: currentColor; font-variant-numeric: tabular-nums; }
-  .composizione__tabella summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: var(--t-1); }
-  .scorri { overflow-x: auto; }
-  table { border-collapse: collapse; font-size: var(--t-1); }
-  th, td { padding: 0.3rem 0.6rem; border-bottom: 1px solid var(--riga-carta); text-align: left; vertical-align: top; }
-  td.num { text-align: right; white-space: nowrap; }
-  td span { opacity: 0.7; }
-  .composizione__note, .composizione__fonte { font-size: var(--t-1); opacity: 0.8; }
+  .composizione {
+    margin: 0;
+    max-width: 46rem;
+  }
+  figcaption {
+    font-weight: 600;
+  }
+  .composizione__legenda {
+    list-style: none;
+    padding: 0;
+    margin: var(--s2) 0 var(--s3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s1) var(--s4);
+    font-size: var(--t-1);
+  }
+  .composizione__legenda span {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-right: 0.35rem;
+    vertical-align: -0.12rem;
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .asse {
+    font-size: 12px;
+    fill: currentColor;
+    font-variant-numeric: tabular-nums;
+  }
+  .composizione__tabella summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: var(--t-1);
+  }
+  .scorri {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    font-size: var(--t-1);
+  }
+  th,
+  td {
+    padding: 0.3rem 0.6rem;
+    border-bottom: 1px solid var(--riga-carta);
+    text-align: left;
+    vertical-align: top;
+  }
+  td.num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  td span {
+    opacity: 0.7;
+  }
+  .composizione__note,
+  .composizione__fonte {
+    font-size: var(--t-1);
+    opacity: 0.8;
+  }
 </style>

@@ -51,7 +51,9 @@ jobs:
       - name: Cache dei dati originali
         uses: actions/cache@v4
         with:
-          path: data/raw
+          path: |
+            data/raw
+            data/manifests/downloads.json
           key: raw-${{ hashFiles('scripts/etl/datasets.py') }}
           restore-keys: raw-
 

@@ -1,7 +1,11 @@
 /** Formattazione numerica italiana, coerente in tutto il sito. */
 
 const nf = (max: number, min = 0) =>
-  new Intl.NumberFormat('it-IT', { maximumFractionDigits: max, minimumFractionDigits: min, useGrouping: 'always' });
+  new Intl.NumberFormat('it-IT', {
+    maximumFractionDigits: max,
+    minimumFractionDigits: min,
+    useGrouping: 'always',
+  });
 
 export function formatIntero(v: number | null | undefined): string {
   if (v == null || !Number.isFinite(v)) return 'n.d.';
@@ -44,7 +48,11 @@ export function formatMetri(m: number): string {
 }
 
 /** Variazione percentuale tra due valori; null se il valore iniziale è zero o mancante. */
-export function variazionePercentuale(da: number | null | undefined, a: number | null | undefined): number | null {
-  if (da == null || a == null || !Number.isFinite(da) || !Number.isFinite(a) || da === 0) return null;
+export function variazionePercentuale(
+  da: number | null | undefined,
+  a: number | null | undefined,
+): number | null {
+  if (da == null || a == null || !Number.isFinite(da) || !Number.isFinite(a) || da === 0)
+    return null;
   return ((a - da) / da) * 100;
 }

@@ -358,7 +358,6 @@ def tile_ccs() -> list[dict]:
                         "--simplification=2", "-y", "l1", "-y", "cod", "-y", "descr", "-q", str(geojson)], check=True)
         geojson.unlink()
         istanti.append({"anno": anno, "natura": "osservazione", "sorgente": f"ccs/ccs_{anno}.pmtiles",
-                        "risoluzione_m": 5 if anno >= 2012 else 10,
                         **({"note": "Edizione con metodologia e legenda diverse dalle successive: le variazioni rispetto al 2012 possono dipendere dal metodo."} if anno == 2007 else {}),
                         **({"note": "Dal 2021 la banda dati usa la nuova struttura Corine a 5 livelli: confrontare con cautela con gli anni precedenti."} if anno == 2021 else {})})
     log("tile_ccs", "ok", istanti=len(istanti))

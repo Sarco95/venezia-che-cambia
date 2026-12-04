@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { formatEttari, formatIntero, formatPercentuale, formatPuntiPercentuali, formatVariazione, variazionePercentuale } from '../../src/lib/format/numeri';
+import {
+  formatEttari,
+  formatIntero,
+  formatPercentuale,
+  formatPuntiPercentuali,
+  formatVariazione,
+  variazionePercentuale,
+} from '../../src/lib/format/numeri';
 
 describe('formattazione numerica italiana', () => {
   it('usa il punto per le migliaia e la virgola per i decimali', () => {

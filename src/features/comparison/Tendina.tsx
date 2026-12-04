@@ -2,30 +2,23 @@
  * Tendina del confronto prima/dopo: la mappa «dopo» è sovrapposta e ritagliata.
  * Utilizzabile con trascinamento (mouse e touch) e da tastiera.
  */
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface Props {
-  bersaglio: RefObject<HTMLDivElement | null>;
+  /** riceve la posizione (0–100) a ogni spostamento: il genitore ritaglia la mappa «dopo» */
+  onCambia: (pos: number) => void;
   etichettaA: string;
   etichettaB: string;
 }
 
-export default function Tendina({ bersaglio, etichettaA, etichettaB }: Props) {
+export default function Tendina({ onCambia, etichettaA, etichettaB }: Props) {
   const [pos, setPos] = useState(50);
   const trascina = useRef(false);
   const maniglia = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = bersaglio.current;
-    if (el) el.style.clipPath = `inset(0 0 0 ${pos}%)`;
-  }, [pos, bersaglio]);
-
-  useEffect(() => {
-    const el = bersaglio.current;
-    return () => {
-      if (el) el.style.clipPath = '';
-    };
-  }, [bersaglio]);
+    onCambia(pos);
+  }, [pos, onCambia]);
 
   const daEvento = (clientX: number) => {
     const box = maniglia.current?.parentElement?.getBoundingClientRect();

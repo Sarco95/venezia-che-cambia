@@ -5,12 +5,21 @@ import Composizione from '../../components/grafici/Composizione.astro';
 import { CAPITOLI, type Capitolo } from '../../content/capitoli';
 import { getIndicatori, CLASSI_CCS, NOTE_CCS } from '../../lib/data/territori';
 import { getManifest } from '../../lib/data/manifest';
-import { formatDecimale, formatEttari, formatIntero, formatPercentuale, formatPuntiPercentuali, variazionePercentuale } from '../../lib/format/numeri';
+import {
+  formatDecimale,
+  formatEttari,
+  formatIntero,
+  formatPercentuale,
+  formatPuntiPercentuali,
+  variazionePercentuale,
+} from '../../lib/format/numeri';
 
 export function getStaticPaths() {
   return CAPITOLI.filter((c) => c.pronto).map((c) => ({ params: { slug: c.slug }, props: { c } }));
 }
-interface Props { c: Capitolo }
+interface Props {
+  c: Capitolo;
+}
 const { c } = Astro.props;
 const ind = await getIndicatori();
 const m = await getManifest();
@@ -21,22 +30,39 @@ const layersCap = (m?.layers ?? []).filter((l) => c.layers.includes(l.id));
 // capitolo 01
 const g = comune?.ghsl ?? [];
 const oss = g.filter((x) => x.natura === 'osservazione');
-const g0 = oss[0], g1 = oss[oss.length - 1];
+const g0 = oss[0],
+  g1 = oss[oss.length - 1];
 const g2020 = g.find((x) => x.anno === 2020);
-const perMunic = munic.map(([id, v]) => {
-  const a = v.ghsl?.find((x) => x.anno === g0?.anno)?.edificato_m2 ?? NaN;
-  const b = v.ghsl?.find((x) => x.anno === g1?.anno)?.edificato_m2 ?? NaN;
-  return { id, nome: v.nome, a, b, delta: b - a, pct: variazionePercentuale(a, b) };
-}).sort((x, y) => y.delta - x.delta);
+const perMunic = munic
+  .map(([id, v]) => {
+    const a = v.ghsl?.find((x) => x.anno === g0?.anno)?.edificato_m2 ?? NaN;
+    const b = v.ghsl?.find((x) => x.anno === g1?.anno)?.edificato_m2 ?? NaN;
+    return { id, nome: v.nome, a, b, delta: b - a, pct: variazionePercentuale(a, b) };
+  })
+  .sort((x, y) => y.delta - x.delta);
 
 // capitolo 02
 const ccsAnni = comune?.ccs ? Object.keys(comune.ccs).sort() : [];
-const quota = (anno: string, cl: string) => { const v = comune?.ccs?.[anno]; if (!v) return null; const t = Object.values(v).reduce((s, x) => s + x, 0); return t ? ((v[cl] ?? 0) / t) * 100 : null; };
+const quota = (anno: string, cl: string) => {
+  const v = comune?.ccs?.[anno];
+  if (!v) return null;
+  const t = Object.values(v).reduce((s, x) => s + x, 0);
+  return t ? ((v[cl] ?? 0) / t) * 100 : null;
+};
 const ispra = comune?.ispra;
-const lordoTot = ispra?.flussi.filter((f) => f.voce === 'Incremento lordo').reduce((s, f) => s + f.ettari, 0);
-const riprTot = ispra?.flussi.filter((f) => f.voce === 'Ripristino').reduce((s, f) => s + f.ettari, 0);
-const ispraAnni = ispra ? Object.keys(ispra.stock_ettari).map(Number).sort((a, b) => a - b) : [];
+const lordoTot = ispra?.flussi
+  .filter((f) => f.voce === 'Incremento lordo')
+  .reduce((s, f) => s + f.ettari, 0);
+const riprTot = ispra?.flussi
+  .filter((f) => f.voce === 'Ripristino')
+  .reduce((s, f) => s + f.ettari, 0);
+const ispraAnni = ispra
+  ? Object.keys(ispra.stock_ettari)
+      .map(Number)
+      .sort((a, b) => a - b)
+  : [];
 ---
+
 <Base title={c.titolo} description={c.domanda} corrente="trasformazioni">
   <article class="capitolo">
     <header class="capitolo__testa">
@@ -48,31 +74,74 @@ const ispraAnni = ispra ? Object.keys(ispra.stock_ettari).map(Number).sort((a, b
     {c.slug === 'la-citta-costruita' && comune && g0 && g1 && (
       <div class="corpo">
         <p>
-          Le immagini satellitari permettono di stimare quanta superficie del Comune è coperta da edifici. Secondo il
-          Global Human Settlement Layer della Commissione europea, nel {g0.anno} gli edifici coprivano circa
-          <strong class="num"> {formatEttari(g0.edificato_m2)}</strong>; nel {g1.anno}, ultima epoca osservata,
-          <strong class="num"> {formatEttari(g1.edificato_m2)}</strong>: {formatDecimale(variazionePercentuale(g0.edificato_m2, g1.edificato_m2), 1)}% in più.
-          {g2020 && <> Per il 2020 la fonte, interpolando, stima {formatEttari(g2020.edificato_m2)}.</>}
+          Le immagini satellitari permettono di stimare quanta superficie del Comune è coperta da
+          edifici. Secondo il Global Human Settlement Layer della Commissione europea, nel {g0.anno}{' '}
+          gli edifici coprivano circa
+          <strong class="num"> {formatEttari(g0.edificato_m2)}</strong>; nel {g1.anno}, ultima epoca
+          osservata,
+          <strong class="num"> {formatEttari(g1.edificato_m2)}</strong>:{' '}
+          {formatDecimale(variazionePercentuale(g0.edificato_m2, g1.edificato_m2), 1)}% in più.
+          {g2020 && (
+            <> Per il 2020 la fonte, interpolando, stima {formatEttari(g2020.edificato_m2)}.</>
+          )}
         </p>
-        <Serie id="cap1-ghsl" titolo="Superficie coperta da edifici nel Comune, stima GHSL" unita="ettari" formato={(v) => formatIntero(v)}
+        <Serie
+          id="cap1-ghsl"
+          titolo="Superficie coperta da edifici nel Comune, stima GHSL"
+          unita="ettari"
+          formato={(v) => formatIntero(v)}
           punti={g.map((x) => ({ anno: x.anno, valore: x.edificato_m2 / 1e4, natura: x.natura }))}
-          fonte="GHS-BUILT-S R2023A, European Commission JRC, CC BY 4.0. Punti pieni: epoche osservate; vuoti: interpolate; tratteggio: proiezioni della fonte." />
+          fonte="GHS-BUILT-S R2023A, European Commission JRC, CC BY 4.0. Punti pieni: epoche osservate; vuoti: interpolate; tratteggio: proiezioni della fonte."
+        />
         <h2>Dove è cresciuta</h2>
-        <p>La crescita non è distribuita in modo uniforme tra le sei municipalità ({g0.anno}–{g1.anno}, epoche osservate):</p>
+        <p>
+          La crescita non è distribuita in modo uniforme tra le sei municipalità ({g0.anno}–
+          {g1.anno}, epoche osservate):
+        </p>
         <div class="scorri">
           <table>
-            <thead><tr><th scope="col">Municipalità</th><th scope="col">{g0.anno}</th><th scope="col">{g1.anno}</th><th scope="col">Differenza</th><th scope="col">Variazione</th></tr></thead>
+            <thead>
+              <tr>
+                <th scope="col">Municipalità</th>
+                <th scope="col">{g0.anno}</th>
+                <th scope="col">{g1.anno}</th>
+                <th scope="col">Differenza</th>
+                <th scope="col">Variazione</th>
+              </tr>
+            </thead>
             <tbody>
-              {perMunic.map((r) => <tr><th scope="row"><a href={`/territori/${r.id}/`}>{r.nome}</a></th><td class="num">{formatEttari(r.a)}</td><td class="num">{formatEttari(r.b)}</td><td class="num">{formatEttari(r.delta)}</td><td class="num">{formatDecimale(r.pct, 1)}%</td></tr>)}
+              {perMunic.map((r) => (
+                <tr>
+                  <th scope="row">
+                    <a href={`/territori/${r.id}/`}>{r.nome}</a>
+                  </th>
+                  <td class="num">{formatEttari(r.a)}</td>
+                  <td class="num">{formatEttari(r.b)}</td>
+                  <td class="num">{formatEttari(r.delta)}</td>
+                  <td class="num">{formatDecimale(r.pct, 1)}%</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
         <h2>Leggere bene questi numeri</h2>
         <ul class="limiti">
-          <li>Una cella da 100 m non è un edificio: la mappa mostra quanto è costruita ogni porzione di territorio, non le singole costruzioni.</li>
-          <li>Il centro storico era già edificato ben prima del 1975: il dato misura l'espansione recente, non la storia secolare della città.</li>
-          <li>La stima satellitare tende a sottovalutare il tessuto molto fitto e minuto, come quello di Venezia insulare.</li>
-          <li>L'epoca del costruito (GHS-AGE) indica quando una zona ha raggiunto metà della sua edificazione attuale, non l'anno di costruzione dei singoli edifici.</li>
+          <li>
+            Una cella da 100 m non è un edificio: la mappa mostra quanto è costruita ogni porzione
+            di territorio, non le singole costruzioni.
+          </li>
+          <li>
+            Il centro storico era già edificato ben prima del 1975: il dato misura l'espansione
+            recente, non la storia secolare della città.
+          </li>
+          <li>
+            La stima satellitare tende a sottovalutare il tessuto molto fitto e minuto, come quello
+            di Venezia insulare.
+          </li>
+          <li>
+            L'epoca del costruito (GHS-AGE) indica quando una zona ha raggiunto metà della sua
+            edificazione attuale, non l'anno di costruzione dei singoli edifici.
+          </li>
         </ul>
       </div>
     )}
@@ -82,36 +151,67 @@ const ispraAnni = ispra ? Object.keys(ispra.stock_ettari).map(Number).sort((a, b
         {ispra && ispraAnni.length > 0 && (
           <p>
             Per ISPRA il suolo consumato nel Comune nel {ispraAnni[ispraAnni.length - 1]} è
-            <strong class="num"> {formatIntero(ispra.stock_ettari[ispraAnni[ispraAnni.length - 1]!])} ettari</strong>,
-            pari al {formatPercentuale(ispra.stock_percentuale[ispraAnni[ispraAnni.length - 1]!])} della superficie comunale.
-            Dal {ispraAnni[0]} al {ispraAnni[ispraAnni.length - 1]} sono stati consumati in tutto {formatDecimale(lordoTot, 1)} ettari
-            e ne sono stati ripristinati {formatDecimale(riprTot, 1)}.
+            <strong class="num">
+              {' '}
+              {formatIntero(ispra.stock_ettari[ispraAnni[ispraAnni.length - 1]!])} ettari
+            </strong>
+            , pari al {formatPercentuale(ispra.stock_percentuale[ispraAnni[ispraAnni.length - 1]!])}{' '}
+            della superficie comunale. Dal {ispraAnni[0]} al {ispraAnni[ispraAnni.length - 1]} sono
+            stati consumati in tutto {formatDecimale(lordoTot, 1)} ettari e ne sono stati
+            ripristinati {formatDecimale(riprTot, 1)}.
           </p>
         )}
         {ispra && ispraAnni.length > 1 && (
-          <Serie id="cap2-ispra" titolo="Suolo consumato nel Comune di Venezia" unita="ettari" formato={(v) => formatIntero(v)} zeroBase={false}
-            punti={ispraAnni.map((a) => ({ anno: a, valore: ispra.stock_ettari[a] ?? NaN, natura: 'osservazione' }))}
-            fonte="ISPRA/SNPA, Consumo di suolo — edizione 2026, CC BY 4.0. Lo stock 2025 è pubblicato; gli anni precedenti sono ricavati sottraendo i flussi netti della stessa edizione." />
+          <Serie
+            id="cap2-ispra"
+            titolo="Suolo consumato nel Comune di Venezia"
+            unita="ettari"
+            formato={(v) => formatIntero(v)}
+            zeroBase={false}
+            punti={ispraAnni.map((a) => ({
+              anno: a,
+              valore: ispra.stock_ettari[a] ?? NaN,
+              natura: 'osservazione',
+            }))}
+            fonte="ISPRA/SNPA, Consumo di suolo — edizione 2026, CC BY 4.0. Lo stock 2025 è pubblicato; gli anni precedenti sono ricavati sottraendo i flussi netti della stessa edizione."
+          />
         )}
         {ccsAnni.length > 0 && (
           <>
             <h2>Che cosa copre il territorio</h2>
             <p>
-              La Carta di copertura del suolo della Regione descrive l'intero territorio comunale, laguna compresa. Le acque
-              e le zone umide ne occupano la parte maggiore; le superfici artificiali passano dal {formatPercentuale(quota('2012', '1'))} del 2012
-              al {formatPercentuale(quota('2020', '1'))} del 2020 (stesso metodo, {formatPuntiPercentuali((quota('2020', '1') ?? 0) - (quota('2012', '1') ?? 0))}).
-              Nel 2021 la carta adotta una nuova legenda: il salto tra 2020 e 2021 dipende in parte dal cambio di metodo.
+              La Carta di copertura del suolo della Regione descrive l'intero territorio comunale,
+              laguna compresa. Le acque e le zone umide ne occupano la parte maggiore; le superfici
+              artificiali passano dal {formatPercentuale(quota('2012', '1'))} del 2012 al{' '}
+              {formatPercentuale(quota('2020', '1'))} del 2020 (stesso metodo,{' '}
+              {formatPuntiPercentuali((quota('2020', '1') ?? 0) - (quota('2012', '1') ?? 0))}). Nel
+              2021 la carta adotta una nuova legenda: il salto tra 2020 e 2021 dipende in parte dal
+              cambio di metodo.
             </p>
-            <Composizione id="cap2-ccs" titolo="Composizione del territorio comunale per classe di copertura" classi={CLASSI_CCS}
-              anni={ccsAnni.map((a) => ({ anno: Number(a), valori: comune.ccs?.[a] ?? {}, ...(NOTE_CCS[a] ? { nota: NOTE_CCS[a] } : {}) }))}
-              fonte="Carta di copertura del suolo, Regione del Veneto – L.R. n. 28/76 – Formazione della Carta Tecnica Regionale (IODL 2.0)." />
+            <Composizione
+              id="cap2-ccs"
+              titolo="Composizione del territorio comunale per classe di copertura"
+              classi={CLASSI_CCS}
+              anni={ccsAnni.map((a) => ({
+                anno: Number(a),
+                valori: comune.ccs?.[a] ?? {},
+                ...(NOTE_CCS[a] ? { nota: NOTE_CCS[a] } : {}),
+              }))}
+              fonte="Carta di copertura del suolo, Regione del Veneto – L.R. n. 28/76 – Formazione della Carta Tecnica Regionale (IODL 2.0)."
+            />
           </>
         )}
         <h2>Leggere bene questi numeri</h2>
         <ul class="limiti">
-          <li>Suolo consumato e superfici artificiali non coincidono: ISPRA usa una propria cartografia a 10 m, la Regione una carta vettoriale con altre regole.</li>
+          <li>
+            Suolo consumato e superfici artificiali non coincidono: ISPRA usa una propria
+            cartografia a 10 m, la Regione una carta vettoriale con altre regole.
+          </li>
           <li>Le quote sono calcolate sulla superficie amministrativa, che comprende la laguna.</li>
-          <li>Il ripristino indica suolo tornato non consumato (per esempio cantieri chiusi o aree rinaturalizzate), secondo la classificazione ISPRA.</li>
+          <li>
+            Il ripristino indica suolo tornato non consumato (per esempio cantieri chiusi o aree
+            rinaturalizzate), secondo la classificazione ISPRA.
+          </li>
         </ul>
       </div>
     )}
@@ -119,26 +219,87 @@ const ispraAnni = ispra ? Object.keys(ispra.stock_ettari).map(Number).sort((a, b
     {layersCap.length > 0 && (
       <aside class="vai">
         <h2>Sulla mappa</h2>
-        <ul>{layersCap.map((l) => <li><a href={`/atlante/#l=${l.id}`}>{l.titolo}</a> <span class="num">({l.istanti.map((i) => i.etichetta ?? i.anno).join(', ')})</span></li>)}</ul>
+        <ul>
+          {layersCap.map((l) => (
+            <li>
+              <a href={`/atlante/#l=${l.id}`}>{l.titolo}</a>{' '}
+              <span class="num">({l.istanti.map((i) => i.etichetta ?? i.anno).join(', ')})</span>
+            </li>
+          ))}
+        </ul>
       </aside>
     )}
   </article>
 </Base>
 <style>
-  .capitolo { padding: var(--s7) var(--margine) var(--s9); }
-  .capitolo__testa { max-width: 60rem; padding-bottom: var(--s6); border-bottom: 1px solid var(--inchiostro); }
-  .capitolo__num { color: var(--inchiostro-2); }
-  h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); font-variation-settings: 'opsz' 96; line-height: 0.95; }
-  .capitolo__domanda { font-family: var(--serif); font-style: italic; font-size: var(--t2); font-variation-settings: 'opsz' 40; margin-top: var(--s4); }
-  .corpo { max-width: 46rem; margin-top: var(--s7); }
-  .corpo > p { font-size: var(--t1); line-height: 1.55; }
-  .corpo :global(figure) { margin: var(--s7) 0; }
-  h2 { font-size: var(--t3); font-variation-settings: 'opsz' 60; margin: var(--s8) 0 var(--s4); }
-  .scorri { overflow-x: auto; }
-  table { border-collapse: collapse; font-size: var(--t-1); width: 100%; min-width: 34rem; }
-  th, td { padding: var(--s2) var(--s4) var(--s2) 0; border-bottom: 1px solid var(--riga-carta); text-align: left; }
-  td.num { text-align: right; }
-  .limiti li { margin-bottom: var(--s3); max-width: 62ch; }
-  .vai { margin-top: var(--s8); border-top: 1px solid var(--riga-carta); padding-top: var(--s5); max-width: 46rem; }
-  .vai h2 { margin-top: 0; }
+  .capitolo {
+    padding: var(--s7) var(--margine) var(--s9);
+  }
+  .capitolo__testa {
+    max-width: 60rem;
+    padding-bottom: var(--s6);
+    border-bottom: 1px solid var(--inchiostro);
+  }
+  .capitolo__num {
+    color: var(--inchiostro-2);
+  }
+  h1 {
+    font-size: clamp(2.8rem, 7vw, 5.6rem);
+    font-variation-settings: 'opsz' 96;
+    line-height: 0.95;
+  }
+  .capitolo__domanda {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: var(--t2);
+    font-variation-settings: 'opsz' 40;
+    margin-top: var(--s4);
+  }
+  .corpo {
+    max-width: 46rem;
+    margin-top: var(--s7);
+  }
+  .corpo > p {
+    font-size: var(--t1);
+    line-height: 1.55;
+  }
+  .corpo :global(figure) {
+    margin: var(--s7) 0;
+  }
+  h2 {
+    font-size: var(--t3);
+    font-variation-settings: 'opsz' 60;
+    margin: var(--s8) 0 var(--s4);
+  }
+  .scorri {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    font-size: var(--t-1);
+    width: 100%;
+    min-width: 34rem;
+  }
+  th,
+  td {
+    padding: var(--s2) var(--s4) var(--s2) 0;
+    border-bottom: 1px solid var(--riga-carta);
+    text-align: left;
+  }
+  td.num {
+    text-align: right;
+  }
+  .limiti li {
+    margin-bottom: var(--s3);
+    max-width: 62ch;
+  }
+  .vai {
+    margin-top: var(--s8);
+    border-top: 1px solid var(--riga-carta);
+    padding-top: var(--s5);
+    max-width: 46rem;
+  }
+  .vai h2 {
+    margin-top: 0;
+  }
 </style>

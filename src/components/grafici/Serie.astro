@@ -8,7 +8,11 @@ import { scaleLinear } from 'd3-scale';
 import { line } from 'd3-shape';
 import { extent, max } from 'd3-array';
 
-interface Punto { anno: number; valore: number; natura?: string }
+interface Punto {
+  anno: number;
+  valore: number;
+  natura?: string;
+}
 interface Props {
   titolo: string;
   punti: Punto[];
@@ -19,44 +23,86 @@ interface Props {
   id: string;
 }
 const { titolo, punti, unita, formato, fonte, zeroBase = true, id } = Astro.props;
-const W = 640, H = 300, M = { t: 20, r: 24, b: 34, l: 64 };
+const W = 640,
+  H = 300,
+  M = { t: 20, r: 24, b: 34, l: 64 };
 const validi = punti.filter((p) => Number.isFinite(p.valore));
 const [x0 = 0, x1 = 1] = extent(validi, (p) => p.anno);
 const yMax = max(validi, (p) => p.valore) ?? 1;
 const yMin = zeroBase ? 0 : Math.min(...validi.map((p) => p.valore));
-const x = scaleLinear().domain([x0, x1]).range([M.l, W - M.r]);
-const y = scaleLinear().domain([yMin, yMax]).nice(4).range([H - M.b, M.t]);
-const gen = line<Punto>().x((p) => x(p.anno)).y((p) => y(p.valore));
+const x = scaleLinear()
+  .domain([x0, x1])
+  .range([M.l, W - M.r]);
+const y = scaleLinear()
+  .domain([yMin, yMax])
+  .nice(4)
+  .range([H - M.b, M.t]);
+const gen = line<Punto>()
+  .x((p) => x(p.anno))
+  .y((p) => y(p.valore));
 const reali = validi.filter((p) => p.natura !== 'proiezione');
-const proiez = validi.filter((p, i, a) => p.natura === 'proiezione' || a[i + 1]?.natura === 'proiezione');
+const proiez = validi.filter(
+  (p, i, a) => p.natura === 'proiezione' || a[i + 1]?.natura === 'proiezione',
+);
 const tickY = y.ticks(4);
 const anni = validi.map((p) => p.anno);
 const tickX = anni.length <= 8 ? anni : anni.filter((a, i) => i % 2 === 0 || i === anni.length - 1);
-const NATURA: Record<string, string> = { osservazione: 'osservato', interpolazione: 'interpolato', stima: 'stimato', proiezione: 'proiezione' };
+const NATURA: Record<string, string> = {
+  osservazione: 'osservato',
+  interpolazione: 'interpolato',
+  stima: 'stimato',
+  proiezione: 'proiezione',
+};
 ---
+
 <figure class="grafico" aria-labelledby={`${id}-t`}>
   <figcaption id={`${id}-t`}>{titolo}</figcaption>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${titolo}. I valori sono riportati nella tabella che segue.`}>
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-label={`${titolo}. I valori sono riportati nella tabella che segue.`}
+  >
     {tickY.map((t) => (
       <g>
         <line x1={M.l} x2={W - M.r} y1={y(t)} y2={y(t)} class="griglia" />
-        <text x={M.l - 8} y={y(t)} dy="0.32em" text-anchor="end" class="asse">{formato(t)}</text>
+        <text x={M.l - 8} y={y(t)} dy="0.32em" text-anchor="end" class="asse">
+          {formato(t)}
+        </text>
       </g>
     ))}
-    {tickX.map((a) => <text x={x(a)} y={H - 10} text-anchor="middle" class="asse">{a}</text>)}
+    {tickX.map((a) => (
+      <text x={x(a)} y={H - 10} text-anchor="middle" class="asse">
+        {a}
+      </text>
+    ))}
     <path d={gen(reali) ?? ''} class="linea" />
     {proiez.length > 1 && <path d={gen(proiez) ?? ''} class="linea linea--proiezione" />}
     {validi.map((p) => (
-      <circle cx={x(p.anno)} cy={y(p.valore)} r="4" class:list={['punto', `punto--${p.natura ?? 'osservazione'}`]} />
+      <circle
+        cx={x(p.anno)}
+        cy={y(p.valore)}
+        r="4"
+        class:list={['punto', `punto--${p.natura ?? 'osservazione'}`]}
+      />
     ))}
   </svg>
   <details class="grafico__tabella">
     <summary>Valori in tabella</summary>
     <table>
-      <thead><tr><th scope="col">Anno</th><th scope="col">{unita}</th><th scope="col">Natura del dato</th></tr></thead>
+      <thead>
+        <tr>
+          <th scope="col">Anno</th>
+          <th scope="col">{unita}</th>
+          <th scope="col">Natura del dato</th>
+        </tr>
+      </thead>
       <tbody>
         {punti.map((p) => (
-          <tr><th scope="row">{p.anno}</th><td class="num">{Number.isFinite(p.valore) ? formato(p.valore) : 'n.d.'}</td><td>{NATURA[p.natura ?? 'osservazione'] ?? p.natura}</td></tr>
+          <tr>
+            <th scope="row">{p.anno}</th>
+            <td class="num">{Number.isFinite(p.valore) ? formato(p.valore) : 'n.d.'}</td>
+            <td>{NATURA[p.natura ?? 'osservazione'] ?? p.natura}</td>
+          </tr>
         ))}
       </tbody>
     </table>
@@ -64,22 +110,87 @@ const NATURA: Record<string, string> = { osservazione: 'osservato', interpolazio
   <p class="grafico__fonte">{fonte}</p>
 </figure>
 <style>
-  .grafico { margin: 0; max-width: 46rem; }
-  figcaption { font-weight: 600; margin-bottom: var(--s2); }
-  svg { width: 100%; height: auto; display: block; overflow: visible; }
-  .griglia { stroke: currentColor; stroke-opacity: 0.14; }
-  .asse { font-size: 12px; fill: currentColor; opacity: 0.7; font-variant-numeric: tabular-nums; }
-  .linea { fill: none; stroke: var(--blu-laguna); stroke-width: 2; }
-  :global(.tema-scuro) .linea { stroke: var(--verde-barena); }
-  .linea--proiezione { stroke-dasharray: 5 4; }
-  .punto { fill: var(--blu-laguna); stroke: var(--blu-laguna); stroke-width: 1.5; }
-  :global(.tema-scuro) .punto { fill: var(--verde-barena); stroke: var(--verde-barena); }
-  .punto--interpolazione, .punto--stima, .punto--proiezione { fill: var(--carta); }
-  :global(.tema-scuro) .punto--interpolazione, :global(.tema-scuro) .punto--stima, :global(.tema-scuro) .punto--proiezione { fill: var(--antracite); }
-  .grafico__tabella { margin-top: var(--s2); font-size: var(--t-1); }
-  .grafico__tabella summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
-  table { border-collapse: collapse; width: 100%; max-width: 30rem; }
-  th, td { text-align: left; padding: 0.25rem 0.75rem 0.25rem 0; border-bottom: 1px solid var(--riga-carta); }
-  td.num { text-align: right; }
-  .grafico__fonte { font-size: var(--t-1); opacity: 0.75; margin-top: var(--s2); }
+  .grafico {
+    margin: 0;
+    max-width: 46rem;
+  }
+  figcaption {
+    font-weight: 600;
+    margin-bottom: var(--s2);
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .griglia {
+    stroke: currentColor;
+    stroke-opacity: 0.14;
+  }
+  .asse {
+    font-size: 12px;
+    fill: currentColor;
+    opacity: 0.7;
+    font-variant-numeric: tabular-nums;
+  }
+  .linea {
+    fill: none;
+    stroke: var(--blu-laguna);
+    stroke-width: 2;
+  }
+  :global(.tema-scuro) .linea {
+    stroke: var(--verde-barena);
+  }
+  .linea--proiezione {
+    stroke-dasharray: 5 4;
+  }
+  .punto {
+    fill: var(--blu-laguna);
+    stroke: var(--blu-laguna);
+    stroke-width: 1.5;
+  }
+  :global(.tema-scuro) .punto {
+    fill: var(--verde-barena);
+    stroke: var(--verde-barena);
+  }
+  .punto--interpolazione,
+  .punto--stima,
+  .punto--proiezione {
+    fill: var(--carta);
+  }
+  :global(.tema-scuro) .punto--interpolazione,
+  :global(.tema-scuro) .punto--stima,
+  :global(.tema-scuro) .punto--proiezione {
+    fill: var(--antracite);
+  }
+  .grafico__tabella {
+    margin-top: var(--s2);
+    font-size: var(--t-1);
+  }
+  .grafico__tabella summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 30rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.25rem 0.75rem 0.25rem 0;
+    border-bottom: 1px solid var(--riga-carta);
+  }
+  td.num {
+    text-align: right;
+  }
+  .grafico__fonte {
+    font-size: var(--t-1);
+    opacity: 0.75;
+    margin-top: var(--s2);
+  }
 </style>

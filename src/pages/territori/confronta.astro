@@ -4,46 +4,130 @@ import { getIndicatori } from '../../lib/data/territori';
 const ind = await getIndicatori();
 const voci = ind ? Object.entries(ind).map(([id, v]) => ({ id, nome: v.nome })) : [];
 ---
-<Base title="Confronta due territori" description="Confronto diretto tra due municipalità del Comune di Venezia, o tra una municipalità e l'intero Comune." corrente="territori">
+
+<Base
+  title="Confronta due territori"
+  description="Confronto diretto tra due municipalità del Comune di Venezia, o tra una municipalità e l'intero Comune."
+  corrente="territori"
+>
   <article class="confronta">
-    <p class="briciole"><a href="/territori/">Il tuo quartiere</a></p>
+    <p class="briciole">
+      <a href="/territori/">Il tuo quartiere</a>
+    </p>
     <h1>Confronta due territori</h1>
     {voci.length > 1 ? (
       <>
         <form class="scelta" aria-label="Territori da confrontare">
-          <label>Primo territorio
-            <select name="a">{voci.map((v, i) => <option value={v.id} selected={i === 1}>{v.nome}</option>)}</select>
+          <label>
+            Primo territorio
+            <select name="a">
+              {voci.map((v, i) => (
+                <option value={v.id} selected={i === 1}>
+                  {v.nome}
+                </option>
+              ))}
+            </select>
           </label>
-          <label>Secondo territorio
-            <select name="b">{voci.map((v, i) => <option value={v.id} selected={i === 4}>{v.nome}</option>)}</select>
+          <label>
+            Secondo territorio
+            <select name="b">
+              {voci.map((v, i) => (
+                <option value={v.id} selected={i === 4}>
+                  {v.nome}
+                </option>
+              ))}
+            </select>
           </label>
-          <label>Anno GHSL (osservato)
-            <select name="anno"><option>1975</option><option>1990</option><option selected>2000</option></select>
+          <label>
+            Anno GHSL (osservato)
+            <select name="anno">
+              <option>1975</option>
+              <option>1990</option>
+              <option selected>2000</option>
+            </select>
           </label>
         </form>
-        <div class="scorri"><table id="tabella-confronto" aria-live="polite"></table></div>
+        <div class="scorri">
+          <table id="tabella-confronto" aria-live="polite"></table>
+        </div>
         <p class="nota">
-          Valori assoluti, quote percentuali e differenze in punti percentuali sono indicati come tali. Le quote di
-          copertura del suolo usano come denominatore la superficie amministrativa del territorio.
+          Valori assoluti, quote percentuali e differenze in punti percentuali sono indicati come
+          tali. Le quote di copertura del suolo usano come denominatore la superficie amministrativa
+          del territorio.
         </p>
-        <script is:inline id="dati-confronto" type="application/json" set:html={JSON.stringify(ind).replace(/</g, '\\u003c')} />
+        <script
+          is:inline
+          id="dati-confronto"
+          type="application/json"
+          set:html={JSON.stringify(ind).replace(/</g, '\\u003c')}
+        />
       </>
-    ) : <p>Il confronto si attiva quando gli indicatori territoriali sono stati pubblicati.</p>}
+    ) : (
+      <p>Il confronto si attiva quando gli indicatori territoriali sono stati pubblicati.</p>
+    )}
   </article>
 </Base>
 <style>
-  .confronta { padding: var(--s7) var(--margine) var(--s9); max-width: 64rem; }
-  .briciole { font-size: var(--t-1); }
-  h1 { font-size: var(--t6); font-variation-settings: 'opsz' 96; margin: var(--s4) 0 var(--s6); }
-  .scelta { display: flex; flex-wrap: wrap; gap: var(--s5); margin-bottom: var(--s6); }
-  .scelta label { display: grid; gap: var(--s1); font-size: var(--t-1); }
-  .scelta select { min-height: 44px; font: inherit; font-size: var(--t0); padding: 0 var(--s2); background: var(--carta); border: 1px solid var(--inchiostro); color: var(--inchiostro); }
-  .scorri { overflow-x: auto; }
-  :global(#tabella-confronto) { border-collapse: collapse; width: 100%; min-width: 36rem; }
-  :global(#tabella-confronto th), :global(#tabella-confronto td) { padding: var(--s3) var(--s4) var(--s3) 0; border-bottom: 1px solid var(--riga-carta); text-align: left; }
-  :global(#tabella-confronto td) { text-align: right; font-variant-numeric: tabular-nums; }
-  :global(#tabella-confronto thead th) { font-family: var(--serif); font-size: var(--t1); }
-  .nota { font-size: var(--t-1); color: var(--inchiostro-2); margin-top: var(--s4); }
+  .confronta {
+    padding: var(--s7) var(--margine) var(--s9);
+    max-width: 64rem;
+  }
+  .briciole {
+    font-size: var(--t-1);
+  }
+  h1 {
+    font-size: clamp(2.4rem, 10vw, var(--t6));
+    hyphens: auto;
+    font-variation-settings: 'opsz' 96;
+    margin: var(--s4) 0 var(--s6);
+  }
+  .scelta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s5);
+    margin-bottom: var(--s6);
+  }
+  .scelta label {
+    display: grid;
+    gap: var(--s1);
+    font-size: var(--t-1);
+  }
+  .scelta select {
+    min-height: 44px;
+    font: inherit;
+    font-size: var(--t0);
+    padding: 0 var(--s2);
+    background: var(--carta);
+    border: 1px solid var(--inchiostro);
+    color: var(--inchiostro);
+  }
+  .scorri {
+    overflow-x: auto;
+  }
+  :global(#tabella-confronto) {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 36rem;
+  }
+  :global(#tabella-confronto th),
+  :global(#tabella-confronto td) {
+    padding: var(--s3) var(--s4) var(--s3) 0;
+    border-bottom: 1px solid var(--riga-carta);
+    text-align: left;
+  }
+  :global(#tabella-confronto td) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  :global(#tabella-confronto thead th) {
+    font-family: var(--serif);
+    font-size: var(--t1);
+  }
+  .nota {
+    font-size: var(--t-1);
+    color: var(--inchiostro-2);
+    margin-top: var(--s4);
+  }
 </style>
 <script>
   import { confrontoRighe } from '../../lib/data/confronto';
@@ -55,18 +139,32 @@ const voci = ind ? Object.entries(ind).map(([id, v]) => ({ id, nome: v.nome })) 
     const dati = JSON.parse(el.textContent ?? '{}') as Indicatori;
     const disegna = () => {
       const f = new FormData(form);
-      const a = String(f.get('a')), b = String(f.get('b')), anno = Number(f.get('anno'));
-      const ta = dati[a], tb = dati[b];
+      const a = String(f.get('a')),
+        b = String(f.get('b')),
+        anno = Number(f.get('anno'));
+      const ta = dati[a],
+        tb = dati[b];
       if (!ta || !tb) return;
       const righe = confrontoRighe(ta, tb, anno);
       tab.replaceChildren();
       const thead = tab.createTHead().insertRow();
-      for (const t of ['Indicatore', ta.nome, tb.nome, 'Differenza']) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = t; thead.append(th); }
+      for (const t of ['Indicatore', ta.nome, tb.nome, 'Differenza']) {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = t;
+        thead.append(th);
+      }
       const body = tab.createTBody();
       for (const r of righe) {
         const tr = body.insertRow();
-        const th = document.createElement('th'); th.scope = 'row'; th.textContent = r.etichetta; tr.append(th);
-        for (const v of [r.a, r.b, r.diff]) { const td = tr.insertCell(); td.textContent = v; }
+        const th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = r.etichetta;
+        tr.append(th);
+        for (const v of [r.a, r.b, r.diff]) {
+          const td = tr.insertCell();
+          td.textContent = v;
+        }
       }
     };
     form.addEventListener('change', disegna);

@@ -10,5 +10,7 @@ export function useStato<T>(store: Store, selettore: (s: StatoAtlante) => T): T 
 }
 
 export function preferisceMovimentoRidotto(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return (
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 }

@@ -5,7 +5,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Fonte, Layer } from '../../lib/validation/manifest';
 import { ControlloreMappa, sincronizza, webglDisponibile } from './controller';
-import { createStore, leggiHash, scriviHash, VISTA_INIZIALE, annoValido, type StatoAtlante } from './state';
+import {
+  createStore,
+  leggiHash,
+  scriviHash,
+  VISTA_INIZIALE,
+  annoValido,
+  type StatoAtlante,
+} from './state';
 import { preferisceMovimentoRidotto, useStato } from './useStore';
 import { Cartiglio, Graduazioni, Legenda, PannelloLivelli } from './Pannelli';
 import Righello from '../timeline/Righello';
@@ -17,11 +24,19 @@ export interface PropsAtlante {
   layers: Layer[];
   fonti: Fonte[];
   basemap: string | null;
+  territori: string | null;
   attribuzioneBase: string | null;
   layerIniziale?: string;
 }
 
-export default function Atlante({ layers, fonti, basemap, attribuzioneBase, layerIniziale }: PropsAtlante) {
+export default function Atlante({
+  layers,
+  fonti,
+  basemap,
+  territori,
+  attribuzioneBase,
+  layerIniziale,
+}: PropsAtlante) {
   const [webgl] = useState(() => webglDisponibile());
   const ridotto = useMemo(() => preferisceMovimentoRidotto(), []);
   const store = useMemo(() => {
@@ -55,7 +70,13 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
   // mappa principale: creata una sola volta
   useEffect(() => {
     if (!webgl || !contA.current) return;
-    const c = new ControlloreMappa({ container: contA.current, basemap, vista: store.get().vista, ridotto });
+    const c = new ControlloreMappa({
+      container: contA.current,
+      basemap,
+      territori,
+      vista: store.get().vista,
+      ridotto,
+    });
     ctrlA.current = c;
     setMapA(c);
     const salva = () => store.set({ vista: c.vista() });
@@ -70,13 +91,19 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
       c.distruggi();
       ctrlA.current = null;
     };
-  }, [webgl, basemap, ridotto, store]);
+  }, [webgl, basemap, territori, ridotto, store]);
 
   // seconda mappa: esiste solo in modalità confronto
   const confronto = stato.modalita === 'confronto' && layer?.confronto_pixel;
   useEffect(() => {
     if (!webgl || !confronto || !contB.current || !ctrlA.current) return;
-    const c = new ControlloreMappa({ container: contB.current, basemap, vista: ctrlA.current.vista(), ridotto });
+    const c = new ControlloreMappa({
+      container: contB.current,
+      basemap,
+      territori,
+      vista: ctrlA.current.vista(),
+      ridotto,
+    });
     ctrlB.current = c;
     setMapB(c);
     const annulla = sincronizza(ctrlA.current.map, c.map);
@@ -86,7 +113,7 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
       ctrlB.current = null;
       setMapB(null);
     };
-  }, [webgl, confronto, basemap, ridotto]);
+  }, [webgl, confronto, basemap, territori, ridotto]);
 
   // il layer e l'anno guidano le mappe
   useEffect(() => {
@@ -112,6 +139,16 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
     });
   }, [stato.modalita, stato.tipoConfronto, pannello]);
 
+  // ritaglio della mappa «dopo» per la tendina; azzerato quando si passa all'affiancato
+  const ritaglia = useCallback((pos: number) => {
+    const el = contB.current;
+    if (el) el.style.clipPath = `inset(0 0 0 ${pos}%)`;
+  }, []);
+  useEffect(() => {
+    const el = contB.current;
+    if (el && stato.tipoConfronto === 'affiancato') el.style.clipPath = '';
+  }, [stato.tipoConfronto, mapB]);
+
   const scegliLayer = useCallback(
     (id: string) => {
       const l = layers.find((x) => x.id === id);
@@ -121,7 +158,10 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
         layerId: id,
         anno: annoValido(l, store.get().anno),
         annoB: anni[anni.length - 1] ?? 0,
-        modalita: l.confronto_pixel || store.get().modalita !== 'confronto' ? store.get().modalita : 'esplora',
+        modalita:
+          l.confronto_pixel || store.get().modalita !== 'confronto'
+            ? store.get().modalita
+            : 'esplora',
       });
     },
     [layers, store],
@@ -153,9 +193,10 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
       <div className="atlante-senza-webgl">
         <h2>La mappa richiede WebGL</h2>
         <p>
-          Il browser in uso non supporta WebGL, necessario per la mappa interattiva. Tutti i dati restano
-          consultabili in forma di tabelle nelle pagine dei <a href="/territori/">territori</a> e in{' '}
-          <a href="/metodologia/">Dati e metodologia</a>, da cui si possono anche scaricare.
+          Il browser in uso non supporta WebGL, necessario per la mappa interattiva. Tutti i dati
+          restano consultabili in forma di tabelle nelle pagine dei{' '}
+          <a href="/territori/">territori</a> e in <a href="/metodologia/">Dati e metodologia</a>,
+          da cui si possono anche scaricare.
         </p>
       </div>
     );
@@ -163,17 +204,25 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
 
   if (!layer) return null;
   const istante = layer.istanti.find((i) => i.anno === stato.anno) ?? layer.istanti[0];
-  const istanteB = layer.istanti.find((i) => i.anno === stato.annoB) ?? layer.istanti[layer.istanti.length - 1];
+  const istanteB =
+    layer.istanti.find((i) => i.anno === stato.annoB) ?? layer.istanti[layer.istanti.length - 1];
   const affiancato = confronto && stato.tipoConfronto === 'affiancato';
 
   return (
-    <div className={`atlante${pannello ? ' atlante--pannello' : ''}${affiancato ? ' atlante--affiancato' : ''}`}>
+    <div
+      className={`atlante${pannello ? ' atlante--pannello' : ''}${affiancato ? ' atlante--affiancato' : ''}`}
+    >
       <aside className="atlante__margine" id="pannello-livelli" aria-label="Livelli e modalità">
         <PannelloLivelli layers={layers} attivo={layer.id} onScegli={scegliLayer} />
         <fieldset className="modalita">
           <legend>Modalità</legend>
           <label>
-            <input type="radio" name="modalita" checked={stato.modalita === 'esplora'} onChange={() => store.set({ modalita: 'esplora' })} />
+            <input
+              type="radio"
+              name="modalita"
+              checked={stato.modalita === 'esplora'}
+              onChange={() => store.set({ modalita: 'esplora' })}
+            />
             Viaggia nel tempo
           </label>
           <label className={layer.confronto_pixel ? '' : 'disattivo'}>
@@ -185,7 +234,12 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
               onChange={() => store.set({ modalita: 'confronto' })}
             />
             Prima e dopo
-            {!layer.confronto_pixel && <span className="nota"> — non disponibile: le immagini non sono georeferenziate con precisione sufficiente</span>}
+            {!layer.confronto_pixel && (
+              <span className="nota">
+                {' '}
+                — non disponibile: le immagini non sono georeferenziate con precisione sufficiente
+              </span>
+            )}
           </label>
         </fieldset>
         {stato.modalita === 'confronto' && layer.confronto_pixel && (
@@ -193,7 +247,10 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
             <legend>Confronto</legend>
             <label className="campo">
               <span>Prima</span>
-              <select value={stato.anno} onChange={(e) => store.set({ anno: Number(e.target.value) })}>
+              <select
+                value={stato.anno}
+                onChange={(e) => store.set({ anno: Number(e.target.value) })}
+              >
                 {layer.istanti.map((i) => (
                   <option key={i.anno} value={i.anno}>
                     {i.etichetta ?? i.anno}
@@ -203,7 +260,10 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
             </label>
             <label className="campo">
               <span>Dopo</span>
-              <select value={stato.annoB} onChange={(e) => store.set({ annoB: Number(e.target.value) })}>
+              <select
+                value={stato.annoB}
+                onChange={(e) => store.set({ annoB: Number(e.target.value) })}
+              >
                 {layer.istanti.map((i) => (
                   <option key={i.anno} value={i.anno}>
                     {i.etichetta ?? i.anno}
@@ -212,7 +272,12 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
               </select>
             </label>
             <label>
-              <input type="radio" name="tipo" checked={stato.tipoConfronto === 'tendina'} onChange={() => store.set({ tipoConfronto: 'tendina' })} />
+              <input
+                type="radio"
+                name="tipo"
+                checked={stato.tipoConfronto === 'tendina'}
+                onChange={() => store.set({ tipoConfronto: 'tendina' })}
+              />
               Tendina
             </label>
             <label>
@@ -232,11 +297,27 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
       <div className="atlante__foglio">
         <Graduazioni map={mapA?.map ?? null} />
         <div className="atlante__mappe">
-          <div ref={contA} className="atlante__mappa" role="region" aria-label={`Mappa: ${layer.titolo}, ${istante?.etichetta ?? stato.anno}`} />
+          <div
+            ref={contA}
+            className="atlante__mappa"
+            role="region"
+            aria-label={`Mappa: ${layer.titolo}, ${istante?.etichetta ?? stato.anno}`}
+          />
           {confronto && (
-            <div ref={contB} className={`atlante__mappa atlante__mappa--b${affiancato ? '' : ' atlante__mappa--sovrapposta'}`} role="region" aria-label={`Mappa di confronto: ${istanteB?.etichetta ?? stato.annoB}`} />
+            <div
+              ref={contB}
+              className={`atlante__mappa atlante__mappa--b${affiancato ? '' : ' atlante__mappa--sovrapposta'}`}
+              role="region"
+              aria-label={`Mappa di confronto: ${istanteB?.etichetta ?? stato.annoB}`}
+            />
           )}
-          {confronto && !affiancato && mapB && <Tendina bersaglio={contB} etichettaA={String(istante?.etichetta ?? stato.anno)} etichettaB={String(istanteB?.etichetta ?? stato.annoB)} />}
+          {confronto && !affiancato && mapB && (
+            <Tendina
+              onCambia={ritaglia}
+              etichettaA={String(istante?.etichetta ?? stato.anno)}
+              etichettaB={String(istanteB?.etichetta ?? stato.annoB)}
+            />
+          )}
           {confronto && (
             <div className="etichette-confronto num" aria-hidden="true">
               <span>{istante?.etichetta ?? stato.anno}</span>
@@ -246,23 +327,52 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
         </div>
 
         <div className="atlante__comandi" role="toolbar" aria-label="Comandi della mappa">
-          <button type="button" className="tasto tasto--icona" onClick={() => setPannello((p) => !p)} aria-expanded={pannello} aria-controls="pannello-livelli">
+          <button
+            type="button"
+            className="tasto tasto--icona"
+            onClick={() => setPannello((p) => !p)}
+            aria-expanded={pannello}
+            aria-controls="pannello-livelli"
+          >
             Livelli
           </button>
-          <button type="button" className="tasto tasto--icona" aria-label="Ingrandisci" onClick={() => mapA?.map.zoomIn()}>
+          <button
+            type="button"
+            className="tasto tasto--icona tasto--solo-ampio"
+            aria-label="Ingrandisci"
+            onClick={() => mapA?.map.zoomIn()}
+          >
             +
           </button>
-          <button type="button" className="tasto tasto--icona" aria-label="Riduci" onClick={() => mapA?.map.zoomOut()}>
+          <button
+            type="button"
+            className="tasto tasto--icona tasto--solo-ampio"
+            aria-label="Riduci"
+            onClick={() => mapA?.map.zoomOut()}
+          >
             −
           </button>
-          <button type="button" className="tasto tasto--icona" aria-label="Orienta a nord" onClick={() => mapA?.map.resetNorth()}>
+          <button
+            type="button"
+            className="tasto tasto--icona tasto--solo-ampio"
+            aria-label="Orienta a nord"
+            onClick={() => mapA?.map.resetNorth()}
+          >
             N
           </button>
-          <button type="button" className="tasto tasto--icona" onClick={() => mapA?.vaiA(VISTA_INIZIALE)}>
+          <button
+            type="button"
+            className="tasto tasto--icona tasto--solo-ampio"
+            onClick={() => mapA?.vaiA(VISTA_INIZIALE)}
+          >
             Vista iniziale
           </button>
           {document.fullscreenEnabled && (
-            <button type="button" className="tasto tasto--icona" onClick={schermoIntero}>
+            <button
+              type="button"
+              className="tasto tasto--icona tasto--solo-ampio"
+              onClick={schermoIntero}
+            >
               Schermo intero
             </button>
           )}
@@ -290,11 +400,12 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
         {confronto ? (
           <p className="atlante__confronto-nota">
             Confronto tra <strong className="num">{istante?.etichetta ?? stato.anno}</strong> e{' '}
-            <strong className="num">{istanteB?.etichetta ?? stato.annoB}</strong>. Trascina il cursore sulla mappa o usa le frecce
-            della tastiera.
+            <strong className="num">{istanteB?.etichetta ?? stato.annoB}</strong>. Trascina il
+            cursore sulla mappa o usa le frecce della tastiera.
           </p>
         ) : (
           <Righello
+            key={layer.id}
             istanti={layer.istanti}
             anno={stato.anno}
             onAnno={(a) => store.set({ anno: a })}
@@ -302,6 +413,10 @@ export default function Atlante({ layers, fonti, basemap, attribuzioneBase, laye
             etichetta={`Anno del livello ${layer.titolo}`}
           />
         )}
+        <p className="atlante__attribuzione atlante__attribuzione--stretto">
+          {layer.attribuzione}
+          {attribuzioneBase ? ` · Base: ${attribuzioneBase}` : ''}
+        </p>
       </div>
     </div>
   );

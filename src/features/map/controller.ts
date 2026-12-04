@@ -2,11 +2,17 @@
  * Controllo imperativo di un'istanza MapLibre. Una sola istanza per riquadro, mai
  * reinizializzata: al cambio di anno o di layer si modificano sorgenti e opacità.
  */
-import { Map as MapLibreMap, addProtocol, setWorkerUrl, type Map as MLMap, type LayerSpecification } from 'maplibre-gl';
+import {
+  Map as MapLibreMap,
+  addProtocol,
+  setWorkerUrl,
+  type Map as MLMap,
+  type LayerSpecification,
+} from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { Istante, Layer } from '../../lib/validation/manifest';
-import { layerSuperiori, PRIMO_SUPERIORE, stileBase } from './style';
+import { layerConfini, layerSuperiori, PRIMO_SUPERIORE, stileBase } from './style';
 import type { Vista } from './state';
 
 let protocolloRegistrato = false;
@@ -39,6 +45,7 @@ const idSorgente = (layer: Layer, ist: Istante) => `d-${layer.id}-${ist.anno}`;
 export interface OpzioniMappa {
   container: HTMLElement;
   basemap: string | null;
+  territori: string | null;
   vista: Vista;
   interattiva?: boolean;
   /** riduzione del movimento: niente dissolvenze né voli animati */
@@ -59,7 +66,10 @@ export class ControlloreMappa {
     this.basemap = !!o.basemap;
     this.map = new MapLibreMap({
       container: o.container,
-      style: stileBase(o.basemap ? urlDati(o.basemap) : null, `${window.location.origin}/glyphs/{fontstack}/{range}.pbf`),
+      style: stileBase(
+        o.basemap ? urlDati(o.basemap) : null,
+        `${window.location.origin}/glyphs/{fontstack}/{range}.pbf`,
+      ),
       center: [o.vista.lng, o.vista.lat],
       zoom: o.vista.zoom,
       bearing: o.vista.bearing,
@@ -79,6 +89,15 @@ export class ControlloreMappa {
     this.map.touchZoomRotate.enableRotation();
     this.pronta = new Promise((resolve) => {
       this.map.once('load', () => {
+        const confini = layerConfini(o.territori ? urlDati(o.territori) : null);
+        if (confini) {
+          this.map.addSource('territori', {
+            type: 'geojson',
+            data: confini.sorgente,
+            attribution: 'Confini: Istat (CC BY 4.0)',
+          });
+          for (const l of confini.layers) this.map.addLayer(l);
+        }
         for (const l of layerSuperiori(this.basemap)) this.map.addLayer(l);
         resolve();
       });
@@ -136,7 +155,12 @@ export class ControlloreMappa {
           source: id,
           'source-layer': sourceLayer,
           paint: {
-            'fill-color': ['match', ['to-string', ['get', proprieta]], ...colori, 'rgba(0,0,0,0)'] as unknown as string,
+            'fill-color': [
+              'match',
+              ['to-string', ['get', proprieta]],
+              ...colori,
+              'rgba(0,0,0,0)',
+            ] as unknown as string,
             'fill-opacity': 0,
             'fill-opacity-transition': { duration: durata, delay: 0 },
             'fill-antialias': false,
@@ -156,7 +180,8 @@ export class ControlloreMappa {
           },
         };
       }
-      this.map.addLayer(spec, this.map.getLayer(PRIMO_SUPERIORE) ? PRIMO_SUPERIORE : undefined);
+      const prima = ['confini-municipalita', PRIMO_SUPERIORE].find((id) => this.map.getLayer(id));
+      this.map.addLayer(spec, prima);
     }
     return id;
   }
@@ -179,7 +204,11 @@ export class ControlloreMappa {
       const id = idSorgente(layer, ist);
       if (vicini.has(k)) {
         this.assicuraIstante(layer, ist);
-        this.map.setPaintProperty(id, this.opacita(layer), k === i ? (layer.tipo === 'vettoriale' ? 0.82 : 1) : 0);
+        this.map.setPaintProperty(
+          id,
+          this.opacita(layer),
+          k === i ? (layer.tipo === 'vettoriale' ? 0.82 : 1) : 0,
+        );
       } else if (this.map.getLayer(id) && ist.anno !== this.anno) {
         // libera memoria GPU per gli istanti lontani
         this.map.removeLayer(id);
@@ -214,7 +243,12 @@ export function sincronizza(a: MLMap, b: MLMap): () => void {
   const copia = (da: MLMap, a2: MLMap) => () => {
     if (attivo && attivo !== da) return;
     attivo = da;
-    a2.jumpTo({ center: da.getCenter(), zoom: da.getZoom(), bearing: da.getBearing(), pitch: da.getPitch() });
+    a2.jumpTo({
+      center: da.getCenter(),
+      zoom: da.getZoom(),
+      bearing: da.getBearing(),
+      pitch: da.getPitch(),
+    });
     attivo = null;
   };
   const ab = copia(a, b);

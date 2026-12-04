@@ -35,15 +35,16 @@
   min-height: 0;
   padding: var(--margine-foglio) 0 0 var(--margine-foglio);
   /* il bordo del foglio: filetto doppio come nelle tavole tecniche */
-  background:
-    linear-gradient(var(--antracite), var(--antracite)) padding-box;
+  background: linear-gradient(var(--antracite), var(--antracite)) padding-box;
 }
 .atlante__mappe {
   position: relative;
   height: 100%;
   outline: 1px solid rgb(241 233 218 / 0.45);
   outline-offset: 0;
-  box-shadow: 0 0 0 4px var(--antracite), 0 0 0 5px rgb(241 233 218 / 0.18);
+  box-shadow:
+    0 0 0 4px var(--antracite),
+    0 0 0 5px rgb(241 233 218 / 0.18);
   overflow: hidden;
 }
 .atlante--affiancato .atlante__mappe {
@@ -215,6 +216,9 @@
   max-height: 14rem;
   overflow: auto;
 }
+.cartiglio__legenda {
+  display: none;
+}
 .cartiglio__attr {
   color: var(--grafite);
 }
@@ -265,6 +269,9 @@
   justify-content: space-between;
   font-size: 0.8rem;
   color: var(--grafite);
+}
+.atlante__attribuzione--stretto {
+  display: none;
 }
 .atlante__attribuzione {
   margin: var(--s2) 0 0;
@@ -572,19 +579,75 @@
     left: var(--s2);
     top: calc(var(--margine-foglio) + var(--s2));
   }
+  /* cartiglio compatto: anno e natura su una riga, il resto a richiesta */
   .cartiglio {
+    left: var(--s2);
     right: var(--s2);
     bottom: var(--s2);
+    width: auto;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--s3);
     padding: var(--s2) var(--s3);
   }
-  .cartiglio__righe > div {
-    grid-template-columns: 5rem 1fr;
+  .cartiglio__anno {
+    font-size: 2rem;
+    border: 0;
+    margin: 0;
+    padding: 0;
   }
+  .cartiglio__righe {
+    background: none;
+  }
+  .cartiglio__righe > div {
+    display: none;
+  }
+  .cartiglio__righe > .cartiglio__natura {
+    display: block;
+    padding: 0;
+  }
+  .cartiglio__natura dt,
   .cartiglio__spiega {
     display: none;
   }
+  .cartiglio__altro {
+    margin: 0;
+    font-size: 0.82rem;
+  }
+  .cartiglio--aperto .cartiglio__righe > div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+  }
+  .cartiglio--aperto .cartiglio__fonti,
+  .cartiglio--aperto .cartiglio__righe {
+    grid-column: 1 / -1;
+  }
+  .cartiglio--aperto .cartiglio__natura dt {
+    display: block;
+  }
+  .atlante__comandi .tasto--solo-ampio {
+    display: none;
+  }
+  .tacca__anno {
+    visibility: hidden;
+  }
+  .tacca--attiva .tacca__anno,
+  .tacca--estremo .tacca__anno {
+    visibility: visible;
+  }
+  .tacca--estremo:not(.tacca--attiva) .tacca__anno {
+    font-size: 0.7rem;
+  }
   .atlante__legenda {
     display: none;
+  }
+  .cartiglio__legenda {
+    display: block;
+    margin: var(--s2) 0 var(--s3);
+  }
+  .atlante__attribuzione--stretto {
+    display: block;
   }
   .righello {
     grid-template-columns: 1fr;
@@ -592,7 +655,7 @@
     row-gap: var(--s2);
   }
   .righello__scala {
-    overflow-x: auto;
+    margin: 0 1.8rem;
   }
   .atlante--affiancato .atlante__mappe {
     grid-template-columns: 1fr;

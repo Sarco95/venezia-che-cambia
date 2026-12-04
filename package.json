@@ -19,7 +19,9 @@
     "data:download": "python3 scripts/etl/run.py download",
     "data:process": "python3 scripts/etl/run.py process",
     "data:validate": "python3 scripts/etl/run.py validate",
-    "data:publish": "python3 scripts/etl/run.py publish"
+    "data:publish": "python3 scripts/etl/run.py publish",
+    "test:etl": "python3 -m pytest -q tests/etl",
+    "data:sources": "python3 scripts/etl/run.py sources"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

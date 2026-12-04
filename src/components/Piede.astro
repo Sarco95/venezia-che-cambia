@@ -3,11 +3,15 @@ import Marchio from './Marchio.astro';
 import { getAggiornamento } from '../lib/data/manifest';
 const agg = await getAggiornamento();
 ---
+
 <footer class="piede">
-  <div class="piede__marchio"><Marchio size={22} /> Venezia che cambia</div>
+  <div class="piede__marchio">
+    <Marchio size={22} /> Venezia che cambia
+  </div>
   <p>
     Progetto civico indipendente, apartitico e senza scopo di lucro. Non è un sito del Comune di
-    Venezia né di altri enti: i dati provengono da fonti pubbliche, citate accanto a ogni mappa e grafico.
+    Venezia né di altri enti: i dati provengono da fonti pubbliche, citate accanto a ogni mappa e
+    grafico.
   </p>
   <p class="num">{agg ? `Dati aggiornati al ${agg}.` : 'Dati non ancora acquisiti.'}</p>
   <nav aria-label="Informazioni">
@@ -17,8 +21,26 @@ const agg = await getAggiornamento();
   </nav>
 </footer>
 <style>
-  .piede { padding: var(--s8) var(--margine) var(--s7); border-top: 1px solid var(--riga-carta); display: grid; gap: var(--s4); font-size: var(--t-1); }
-  .piede__marchio { display: flex; gap: var(--s2); align-items: center; font-family: var(--serif); font-size: var(--t1); }
-  nav { display: flex; flex-wrap: wrap; gap: var(--s5); }
-  :global(.tema-scuro) .piede { border-top-color: var(--riga); }
+  .piede {
+    padding: var(--s8) var(--margine) var(--s7);
+    border-top: 1px solid var(--riga-carta);
+    display: grid;
+    gap: var(--s4);
+    font-size: var(--t-1);
+  }
+  .piede__marchio {
+    display: flex;
+    gap: var(--s2);
+    align-items: center;
+    font-family: var(--serif);
+    font-size: var(--t1);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s5);
+  }
+  :global(.tema-scuro) .piede {
+    border-top-color: var(--riga);
+  }
 </style>

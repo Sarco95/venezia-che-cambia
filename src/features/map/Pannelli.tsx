@@ -8,19 +8,41 @@ const NATURA: Record<Istante['natura'], { testo: string; spiegazione: string }> 
   osservazione: { testo: 'Dato osservato', spiegazione: 'Ricavato da rilevazioni di quell’anno.' },
   interpolazione: {
     testo: 'Dato interpolato',
-    spiegazione: 'Stimato dalla fonte tra due rilevazioni effettive: non è una misura di quell’anno.',
+    spiegazione:
+      'Stimato dalla fonte tra due rilevazioni effettive: non è una misura di quell’anno.',
   },
-  stima: { testo: 'Stima modellistica', spiegazione: 'Prodotto da un modello statistico della fonte.' },
-  proiezione: { testo: 'Proiezione', spiegazione: 'Scenario futuro calcolato dalla fonte, non un’osservazione.' },
-  documento: { testo: 'Documento storico', spiegazione: 'Immagine d’archivio, non confrontabile pixel per pixel.' },
+  stima: {
+    testo: 'Stima modellistica',
+    spiegazione: 'Prodotto da un modello statistico della fonte.',
+  },
+  proiezione: {
+    testo: 'Proiezione',
+    spiegazione: 'Scenario futuro calcolato dalla fonte, non un’osservazione.',
+  },
+  documento: {
+    testo: 'Documento storico',
+    spiegazione: 'Immagine d’archivio, non confrontabile pixel per pixel.',
+  },
 };
 
-export function Cartiglio({ layer, istante, fonti }: { layer: Layer; istante: Istante; fonti: Fonte[] }) {
+export function Cartiglio({
+  layer,
+  istante,
+  fonti,
+}: {
+  layer: Layer;
+  istante: Istante;
+  fonti: Fonte[];
+}) {
+  // su schermi stretti la legenda vive dentro il cartiglio espanso
   const [aperto, setAperto] = useState(false);
   const natura = NATURA[istante.natura];
   const fontiLayer = fonti.filter((f) => layer.fonti.includes(f.id));
   return (
-    <section className={`cartiglio${aperto ? ' cartiglio--aperto' : ''}`} aria-label="Cartiglio: fonte e qualità del dato">
+    <section
+      className={`cartiglio${aperto ? ' cartiglio--aperto' : ''}`}
+      aria-label="Cartiglio: fonte e qualità del dato"
+    >
       <div className="cartiglio__anno num" aria-live="polite">
         {istante.etichetta ?? istante.anno}
       </div>
@@ -38,20 +60,31 @@ export function Cartiglio({ layer, istante, fonti }: { layer: Layer; istante: Is
         </div>
         <div>
           <dt>Risoluzione</dt>
-          <dd className="num">{formatMetri(istante.risoluzione_m)}</dd>
+          <dd className="num">
+            {istante.risoluzione_m ? formatMetri(istante.risoluzione_m) : 'cartografia vettoriale'}
+          </dd>
         </div>
       </dl>
-      <button type="button" className="cartiglio__altro" aria-expanded={aperto} onClick={() => setAperto((a) => !a)}>
-        {aperto ? 'Nascondi fonte e licenza' : 'Fonte e licenza'}
+      <button
+        type="button"
+        className="cartiglio__altro"
+        aria-expanded={aperto}
+        onClick={() => setAperto((a) => !a)}
+      >
+        {aperto ? 'Chiudi' : 'Legenda e fonte'}
       </button>
       {aperto && (
         <div className="cartiglio__fonti">
+          <div className="cartiglio__legenda">
+            <Legenda legenda={layer.legenda} />
+          </div>
           {fontiLayer.map((f) => (
             <p key={f.id}>
               <a href={f.url_pagina} rel="noopener" target="_blank">
                 {f.nome}
               </a>{' '}
-              — {f.ente}. Licenza {f.licenza}. Acquisito il {new Date(f.acquisito_il).toLocaleDateString('it-IT')}.
+              — {f.ente}. Licenza {f.licenza}. Acquisito il{' '}
+              {new Date(f.acquisito_il).toLocaleDateString('it-IT')}.
               <br />
               <span className="cartiglio__attr">{f.attribuzione}</span>
             </p>
@@ -75,7 +108,11 @@ export function Legenda({ legenda }: { legenda: TLegenda }) {
         <ol className="legenda__strati">
           {legenda.classi.map((c) => (
             <li key={String(c.valore)}>
-              <span className="legenda__campione" style={{ background: c.colore }} aria-hidden="true" />
+              <span
+                className="legenda__campione"
+                style={{ background: c.colore }}
+                aria-hidden="true"
+              />
               {c.etichetta}
             </li>
           ))}
@@ -144,12 +181,14 @@ export function Graduazioni({ map }: { map: MLMap | null }) {
       const x: Tacca[] = [];
       for (let lng = Math.ceil(b.getWest() / passo) * passo; lng <= b.getEast(); lng += passo) {
         const px = map.project([lng, b.getNorth()]).x;
-        if (px > 30 && px < w - 30) x.push({ pos: px / w, testo: gradiPrimi(lng, 'lng', passo * 60) });
+        if (px > 30 && px < w - 30)
+          x.push({ pos: px / w, testo: gradiPrimi(lng, 'lng', passo * 60) });
       }
       const y: Tacca[] = [];
       for (let lat = Math.ceil(b.getSouth() / passo) * passo; lat <= b.getNorth(); lat += passo) {
         const py = map.project([b.getWest(), lat]).y;
-        if (py > 30 && py < h - 30) y.push({ pos: py / h, testo: gradiPrimi(lat, 'lat', passo * 60) });
+        if (py > 30 && py < h - 30)
+          y.push({ pos: py / h, testo: gradiPrimi(lat, 'lat', passo * 60) });
       }
       setTacche({ x, y });
     };
@@ -218,11 +257,19 @@ export function PannelloLivelli({
             const anni = l.istanti.map((i) => i.anno);
             return (
               <label key={l.id} className="livelli__voce">
-                <input type="radio" name="livello" value={l.id} checked={attivo === l.id} onChange={() => onScegli(l.id)} />
+                <input
+                  type="radio"
+                  name="livello"
+                  value={l.id}
+                  checked={attivo === l.id}
+                  onChange={() => onScegli(l.id)}
+                />
                 <span>
                   {l.titolo}
                   <span className="livelli__anni num">
-                    {anni.length > 1 ? `${anni[0]}–${anni[anni.length - 1]}, ${anni.length} istanti` : anni[0]}
+                    {anni.length > 1
+                      ? `${anni[0]}–${anni[anni.length - 1]}, ${anni.length} istanti`
+                      : anni[0]}
                   </span>
                 </span>
               </label>

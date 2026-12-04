@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { posizione, precedente, successivo, tempiDiPermanenza } from '../../src/features/timeline/logic';
+import {
+  posizione,
+  precedente,
+  successivo,
+  tempiDiPermanenza,
+} from '../../src/features/timeline/logic';
 
 const anni = [1975, 1990, 2000, 2020, 2030];
 

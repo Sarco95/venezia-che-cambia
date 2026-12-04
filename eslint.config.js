@@ -5,7 +5,17 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 
 export default defineConfig(
-  { ignores: ['dist/**', '.astro/**', 'node_modules/**', 'public/**', 'data/**', 'research/**', '**/*.astro'] },
+  {
+    ignores: [
+      'dist/**',
+      '.astro/**',
+      'node_modules/**',
+      'public/**',
+      'data/**',
+      'research/**',
+      '**/*.astro',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.strict,
   {
@@ -17,5 +27,8 @@ export default defineConfig(
       '@typescript-eslint/no-explicit-any': 'error',
     },
   },
-  { files: ['*.config.{js,mjs,ts}', 'tests/**'], languageOptions: { globals: { ...globals.node } } },
+  {
+    files: ['*.config.{js,mjs,ts}', 'tests/**'],
+    languageOptions: { globals: { ...globals.node } },
+  },
 );

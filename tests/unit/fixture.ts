@@ -14,7 +14,11 @@ export const layerProva: Layer = {
     sorgente: `prova/${anno}.pmtiles`,
     risoluzione_m: 100,
   })),
-  legenda: { tipo: 'classi', titolo: 'Classi', classi: [{ valore: 1, etichetta: 'uno', colore: '#000000' }] },
+  legenda: {
+    tipo: 'classi',
+    titolo: 'Classi',
+    classi: [{ valore: 1, etichetta: 'uno', colore: '#000000' }],
+  },
   confronto_pixel: true,
   bounds: [12.1, 45.1, 12.6, 45.6],
   minzoom: 8,

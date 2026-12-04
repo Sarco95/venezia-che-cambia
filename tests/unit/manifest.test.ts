@@ -3,10 +3,23 @@ import { controllaCoerenza, Manifest } from '../../src/lib/validation/manifest';
 import { layerProva } from './fixture';
 
 const fonte = {
-  id: 'fonte-prova', nome: 'Fonte di prova', ente: 'Ente', url_pagina: 'https://example.org/', licenza: 'CC BY 4.0',
-  attribuzione: 'Ente', acquisito_il: '2026-12-04', stato: 'acquisita e validata' as const, redistribuibile: true,
+  id: 'fonte-prova',
+  nome: 'Fonte di prova',
+  ente: 'Ente',
+  url_pagina: 'https://example.org/',
+  licenza: 'CC BY 4.0',
+  attribuzione: 'Ente',
+  acquisito_il: '2026-12-04',
+  stato: 'acquisita e validata' as const,
+  redistribuibile: true,
 };
-const base = { schema: 1 as const, generato_il: '2026-12-04T10:00:00Z', build_id: 'x', fonti: [fonte], layers: [layerProva] };
+const base = {
+  schema: 1 as const,
+  generato_il: '2026-12-04T10:00:00Z',
+  build_id: 'x',
+  fonti: [fonte],
+  layers: [layerProva],
+};
 
 describe('manifest dei dati', () => {
   it('accetta un manifest coerente', () => {

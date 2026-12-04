@@ -1,15 +1,35 @@
 import { describe, expect, it } from 'vitest';
-import { annoValido, createStore, leggiHash, scriviHash, VISTA_INIZIALE, type StatoAtlante } from '../../src/features/map/state';
+import {
+  annoValido,
+  createStore,
+  leggiHash,
+  scriviHash,
+  VISTA_INIZIALE,
+  type StatoAtlante,
+} from '../../src/features/map/state';
 import { layerProva } from './fixture';
 
 const pred: StatoAtlante = {
-  layerId: 'prova', anno: 1975, annoB: 2030, modalita: 'esplora', tipoConfronto: 'tendina', vista: VISTA_INIZIALE, territorio: null,
+  layerId: 'prova',
+  anno: 1975,
+  annoB: 2030,
+  modalita: 'esplora',
+  tipoConfronto: 'tendina',
+  vista: VISTA_INIZIALE,
+  territorio: null,
 };
 
 describe('stato dell’atlante e URL condivisibili', () => {
   it('va e torna dall’hash senza perdite', () => {
-    const s: StatoAtlante = { ...pred, anno: 1990, annoB: 2020, modalita: 'confronto', tipoConfronto: 'affiancato',
-      vista: { lng: 12.25, lat: 45.48, zoom: 13.5, bearing: 30 }, territorio: 'marghera' };
+    const s: StatoAtlante = {
+      ...pred,
+      anno: 1990,
+      annoB: 2020,
+      modalita: 'confronto',
+      tipoConfronto: 'affiancato',
+      vista: { lng: 12.25, lat: 45.48, zoom: 13.5, bearing: 30 },
+      territorio: 'marghera',
+    };
     const r = leggiHash(scriviHash(s), [layerProva], pred);
     expect(r).toEqual({ ...s, vista: { lng: 12.25, lat: 45.48, zoom: 13.5, bearing: 30 } });
   });

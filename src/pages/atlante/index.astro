@@ -8,6 +8,7 @@ const layers = m?.layers ?? [];
 const idFonti = new Set(layers.flatMap((l) => l.fonti));
 const fonti = (m?.fonti ?? []).filter((f) => idFonti.has(f.id));
 ---
+
 <Base
   title="Esplora l'atlante"
   description="Mappa interattiva del Comune di Venezia: viaggia nel tempo tra gli anni documentati, confronta prima e dopo, risali a fonte e risoluzione di ogni livello."
@@ -17,21 +18,47 @@ const fonti = (m?.fonti ?? []).filter((f) => idFonti.has(f.id));
 >
   <h1 class="sr-only">Esplora l'atlante</h1>
   {layers.length > 0 ? (
-    <Atlante client:only="react" layers={layers} fonti={fonti} basemap={m?.basemap?.sorgente ?? null} attribuzioneBase={m?.basemap?.attribuzione ?? null} />
+    <Atlante
+      client:only="react"
+      layers={layers}
+      fonti={fonti}
+      basemap={m?.basemap?.sorgente ?? null}
+      territori={m?.territori ?? null}
+      attribuzioneBase={m?.basemap?.attribuzione ?? null}
+    >
+      <div slot="fallback" class="attesa-mappa" role="status">
+        <p>Caricamento della mappa: {layers.map((l) => l.titolo).join(', ')}.</p>
+      </div>
+    </Atlante>
   ) : (
     <section class="vuoto">
       <h2>I dati cartografici sono in fase di acquisizione</h2>
       <p>
-        La mappa si attiva quando la pipeline ha scaricato, verificato e pubblicato i livelli. Lo stato di ogni fonte
-        è descritto in <a href="/metodologia/">Dati e metodologia</a>.
+        La mappa si attiva quando la pipeline ha scaricato, verificato e pubblicato i livelli. Lo
+        stato di ogni fonte è descritto in <a href="/metodologia/">Dati e metodologia</a>.
       </p>
     </section>
   )}
   <noscript>
-    <p class="vuoto">La mappa interattiva richiede JavaScript. I dati sono consultabili in forma di tabella nelle pagine dei territori.</p>
+    <p class="vuoto">
+      La mappa interattiva richiede JavaScript. I dati sono consultabili in forma di tabella nelle
+      pagine dei territori.
+    </p>
   </noscript>
 </Base>
 <style>
-  .vuoto { padding: var(--s8) var(--margine); max-width: 46rem; }
-  .vuoto h2 { font-size: var(--t4); margin-bottom: var(--s4); }
+  .attesa-mappa {
+    height: calc(100dvh - 3.6rem);
+    display: grid;
+    place-items: center;
+    color: var(--grafite);
+  }
+  .vuoto {
+    padding: var(--s8) var(--margine);
+    max-width: 46rem;
+  }
+  .vuoto h2 {
+    font-size: var(--t4);
+    margin-bottom: var(--s4);
+  }
 </style>

@@ -4,7 +4,13 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Istante } from '../../lib/validation/manifest';
-import { posizione, precedente, successivo, tempiDiPermanenza, type DurataRiproduzione } from './logic';
+import {
+  posizione,
+  precedente,
+  successivo,
+  tempiDiPermanenza,
+  type DurataRiproduzione,
+} from './logic';
 
 interface Props {
   istanti: Istante[];
@@ -30,7 +36,9 @@ export default function Righello({ istanti, anno, onAnno, ridotto, etichetta }: 
   const [loop, setLoop] = useState(false);
   const timer = useRef<number | null>(null);
   const annoRef = useRef(anno);
-  annoRef.current = anno;
+  useEffect(() => {
+    annoRef.current = anno;
+  }, [anno]);
 
   const ferma = useCallback(() => {
     if (timer.current !== null) window.clearTimeout(timer.current);
@@ -60,10 +68,7 @@ export default function Righello({ istanti, anno, onAnno, ridotto, etichetta }: 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inRiproduzione, durata, velocita, loop]);
 
-  // cambio di layer: interrompe la riproduzione
-  const chiave = anni.join(',');
-  useEffect(() => ferma(), [chiave, ferma]);
-
+  // al cambio di layer il componente viene ricreato (key nel genitore): la riproduzione si ferma
   // sospende quando la scheda non è visibile
   useEffect(() => {
     const vis = () => document.hidden && ferma();
@@ -81,19 +86,26 @@ export default function Righello({ istanti, anno, onAnno, ridotto, etichetta }: 
   };
 
   const onKey = (e: React.KeyboardEvent) => {
-    let nuovo: number | null = null;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') nuovo = successivo(anno, anni, false);
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') nuovo = precedente(anno, anni);
-    else if (e.key === 'Home') nuovo = anni[0] ?? null;
-    else if (e.key === 'End') nuovo = anni[anni.length - 1] ?? null;
-    else return;
+    const azioni: Record<string, () => number | null> = {
+      ArrowRight: () => successivo(anno, anni, false),
+      ArrowUp: () => successivo(anno, anni, false),
+      ArrowLeft: () => precedente(anno, anni),
+      ArrowDown: () => precedente(anno, anni),
+      Home: () => anni[0] ?? null,
+      End: () => anni[anni.length - 1] ?? null,
+    };
+    const azione = azioni[e.key];
+    if (!azione) return;
+    const nuovo = azione();
     e.preventDefault();
     ferma();
     if (nuovo !== null) onAnno(nuovo);
   };
 
   const corrente = istanti.find((i) => i.anno === anno);
-  const testoValore = corrente ? `${corrente.etichetta ?? corrente.anno}, ${ETICHETTE_NATURA[corrente.natura]}` : String(anno);
+  const testoValore = corrente
+    ? `${corrente.etichetta ?? corrente.anno}, ${ETICHETTE_NATURA[corrente.natura]}`
+    : String(anno);
   const singolo = anni.length < 2;
   const nature = [...new Set(istanti.map((i) => i.natura))];
 
@@ -105,7 +117,12 @@ export default function Righello({ istanti, anno, onAnno, ridotto, etichetta }: 
             Pausa
           </button>
         ) : (
-          <button type="button" className="tasto tasto--primario" onClick={avvia} disabled={singolo}>
+          <button
+            type="button"
+            className="tasto tasto--primario"
+            onClick={avvia}
+            disabled={singolo}
+          >
             Riproduci
           </button>
         )}
@@ -114,7 +131,10 @@ export default function Righello({ istanti, anno, onAnno, ridotto, etichetta }: 
         </button>
         <label className="campo">
           <span>Durata</span>
-          <select value={durata} onChange={(e) => setDurata(Number(e.target.value) as DurataRiproduzione)}>
+          <select
+            value={durata}
+            onChange={(e) => setDurata(Number(e.target.value) as DurataRiproduzione)}
+          >
             <option value={20}>20 secondi</option>
             <option value={60}>60 secondi</option>
           </select>
@@ -145,15 +165,16 @@ export default function Righello({ istanti, anno, onAnno, ridotto, etichetta }: 
         onKeyDown={onKey}
       >
         <div className="righello__linea" aria-hidden="true" />
-        {istanti.map((ist) => {
+        {istanti.map((ist, k) => {
           const x = posizione(ist.anno, anni) * 100;
           const attivo = ist.anno === anno;
+          const estremo = k === 0 || k === istanti.length - 1;
           return (
             <button
               type="button"
               key={ist.anno}
               tabIndex={-1}
-              className={`tacca tacca--${ist.natura}${attivo ? ' tacca--attiva' : ''}`}
+              className={`tacca tacca--${ist.natura}${attivo ? ' tacca--attiva' : ''}${estremo ? ' tacca--estremo' : ''}`}
               style={{ left: `${x}%` }}
               onClick={() => {
                 ferma();

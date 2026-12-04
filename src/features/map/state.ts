@@ -42,7 +42,12 @@ export function createStore(iniziale: StatoAtlante): Store {
     get: () => stato,
     set(patch) {
       const prossimo = { ...stato, ...patch };
-      if (Object.keys(patch).every((k) => Object.is(prossimo[k as keyof StatoAtlante], stato[k as keyof StatoAtlante]))) return;
+      if (
+        Object.keys(patch).every((k) =>
+          Object.is(prossimo[k as keyof StatoAtlante], stato[k as keyof StatoAtlante]),
+        )
+      )
+        return;
       stato = prossimo;
       ascoltatori.forEach((l) => l());
     },
@@ -83,7 +88,10 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
  */
 export function leggiHash(hash: string, layers: Layer[], predefinito: StatoAtlante): StatoAtlante {
   const p = new URLSearchParams(hash.replace(/^#/, ''));
-  const layer = layers.find((l) => l.id === p.get('l')) ?? layers.find((l) => l.id === predefinito.layerId) ?? layers[0];
+  const layer =
+    layers.find((l) => l.id === p.get('l')) ??
+    layers.find((l) => l.id === predefinito.layerId) ??
+    layers[0];
   if (!layer) return predefinito;
   const anni = anniDi(layer);
   const ultimo = anni[anni.length - 1] ?? predefinito.anno;
@@ -118,7 +126,10 @@ export function scriviHash(s: StatoAtlante): string {
     if (s.tipoConfronto === 'affiancato') p.set('c', 'affiancato');
   }
   const v = s.vista;
-  p.set('v', [v.lng.toFixed(4), v.lat.toFixed(4), v.zoom.toFixed(2), Math.round(v.bearing)].join(','));
+  p.set(
+    'v',
+    [v.lng.toFixed(4), v.lat.toFixed(4), v.zoom.toFixed(2), Math.round(v.bearing)].join(','),
+  );
   if (s.territorio) p.set('t', s.territorio);
   return '#' + p.toString().replace(/%2C/g, ',');
 }
