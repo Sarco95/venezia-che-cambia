@@ -69,32 +69,12 @@
   "tile": "192/028"
  },
  "landsat:2005": {
-  "esito": "nessuna scena adeguata",
-  "candidate": 3,
-  "tentativi": [
-   "2005 06-01–08-31",
-   "2005 05-15–09-15",
-   "2004 06-01–08-31",
-   "2006 06-01–08-31",
-   "2003 06-01–08-31",
-   "2004 05-15–09-15",
-   "2006 05-15–09-15",
-   "2003 05-15–09-15"
-  ]
+  "esito": "sostituita",
+  "sostituita_da": "landsat:2003"
  },
  "landsat:2010": {
-  "esito": "nessuna scena adeguata",
-  "candidate": 2,
-  "tentativi": [
-   "2010 06-01–08-31",
-   "2010 05-15–09-15",
-   "2009 06-01–08-31",
-   "2011 06-01–08-31",
-   "2008 06-01–08-31",
-   "2009 05-15–09-15",
-   "2011 05-15–09-15",
-   "2008 05-15–09-15"
-  ]
+  "esito": "sostituita",
+  "sostituita_da": "landsat:2009"
  },
  "landsat:2015": {
   "esito": "scelta",
@@ -266,5 +246,47 @@
   "processing_baseline": "05.12",
   "boa_offset_applied": true,
   "tile": "MGRS-32TQR"
+ },
+ "landsat:2003": {
+  "esito": "scelta",
+  "id": "LT05_L2SP_192028_20030808_02_T1",
+  "sensore": "landsat",
+  "piattaforma": "landsat-5",
+  "strumento": "tm",
+  "datetime": "2003-08-08T09:35:12.615006Z",
+  "nuvolosita_scena_pct": 5.0,
+  "nuvolosita_area_pct": 0.014,
+  "candidate": 1,
+  "obiettivo": 2005,
+  "stagione": "06-01–08-31",
+  "assets": {
+   "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2003/192/028/LT05_L2SP_192028_20030808_20200904_02_T1/LT05_L2SP_192028_20030808_20200904_02_T1_SR_B3.TIF",
+   "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2003/192/028/LT05_L2SP_192028_20030808_20200904_02_T1/LT05_L2SP_192028_20030808_20200904_02_T1_SR_B2.TIF",
+   "blue": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2003/192/028/LT05_L2SP_192028_20030808_20200904_02_T1/LT05_L2SP_192028_20030808_20200904_02_T1_SR_B1.TIF"
+  },
+  "processing_baseline": null,
+  "boa_offset_applied": null,
+  "tile": "192/028"
+ },
+ "landsat:2009": {
+  "esito": "scelta",
+  "id": "LT05_L2SP_192028_20090824_02_T2",
+  "sensore": "landsat",
+  "piattaforma": "landsat-5",
+  "strumento": "tm",
+  "datetime": "2009-08-24T09:47:49.174025Z",
+  "nuvolosita_scena_pct": 18.0,
+  "nuvolosita_area_pct": 0.012,
+  "candidate": 1,
+  "obiettivo": 2010,
+  "stagione": "06-01–08-31",
+  "assets": {
+   "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2009/192/028/LT05_L2SP_192028_20090824_20200827_02_T2/LT05_L2SP_192028_20090824_20200827_02_T2_SR_B3.TIF",
+   "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2009/192/028/LT05_L2SP_192028_20090824_20200827_02_T2/LT05_L2SP_192028_20090824_20200827_02_T2_SR_B2.TIF",
+   "blue": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2009/192/028/LT05_L2SP_192028_20090824_20200827_02_T2/LT05_L2SP_192028_20090824_20200827_02_T2_SR_B1.TIF"
+  },
+  "processing_baseline": null,
+  "boa_offset_applied": null,
+  "tile": "192/028"
  }
 }

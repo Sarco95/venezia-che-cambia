@@ -1,5 +1,5 @@
 {
- "eseguito_il": "2026-12-04T23:50:13.517977+00:00",
+ "eseguito_il": "2026-12-05T00:06:22.919764+00:00",
  "passi": [
   {
    "passo": "confine_comune",
@@ -446,13 +446,31 @@
     "sentinel-2:2020": "sentinel-2b 2020-06-22 nuvole 0.0%",
     "sentinel-2:2023": "sentinel-2b 2023-06-17 nuvole 0.005%",
     "sentinel-2:2025": "sentinel-2b 2025-06-26 nuvole 0.001%",
-    "sentinel-2:2026": "sentinel-2c 2026-08-05 nuvole 0.002%"
+    "sentinel-2:2026": "sentinel-2c 2026-08-05 nuvole 0.002%",
+    "landsat:2003": "landsat-5 2003-08-08 nuvole 0.014%",
+    "landsat:2009": "landsat-5 2009-08-24 nuvole 0.012%"
    },
    "escluse": {
     "landsat:1984": "nessuna scena adeguata",
-    "landsat:2005": "nessuna scena adeguata",
-    "landsat:2010": "nessuna scena adeguata"
+    "landsat:2005": "sostituita",
+    "landsat:2010": "sostituita"
    }
+  },
+  {
+   "passo": "satellite_resa",
+   "esito": "ok",
+   "scena": "LT05_L2SP_192028_20030808_02_T1",
+   "pixel": 1810680,
+   "validi_pct": 100.0,
+   "risoluzione_m": 30.0
+  },
+  {
+   "passo": "satellite_resa",
+   "esito": "ok",
+   "scena": "LT05_L2SP_192028_20090824_02_T2",
+   "pixel": 1810680,
+   "validi_pct": 100.0,
+   "risoluzione_m": 30.0
   },
   {
    "passo": "satellite_tile",
@@ -461,6 +479,8 @@
     1990,
     1995,
     2000,
+    2003,
+    2009,
     2015,
     2020,
     2025,
@@ -474,6 +494,109 @@
     2026
    ],
    "home": 4
+  },
+  {
+   "passo": "cambiamenti_ghsl",
+   "esito": "ok",
+   "coppia": "1975-1990",
+   "comune": {
+    "aumenti_m2": 826384,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 826384
+   }
+  },
+  {
+   "passo": "cambiamenti_ghsl",
+   "esito": "ok",
+   "coppia": "1975-2000",
+   "comune": {
+    "aumenti_m2": 2583836,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 2583836
+   }
+  },
+  {
+   "passo": "cambiamenti_ghsl",
+   "esito": "ok",
+   "coppia": "1990-2000",
+   "comune": {
+    "aumenti_m2": 1757452,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 1757452
+   }
+  },
+  {
+   "passo": "cambiamenti_ccs",
+   "esito": "ok",
+   "coppia": "2012-2015",
+   "comune": {
+    "agricolo-naturale": 0.04,
+    "altre": 0.92,
+    "artificializzazione": 50.95,
+    "rinaturalizzazione": 1.11
+   }
+  },
+  {
+   "passo": "cambiamenti_ccs",
+   "esito": "ok",
+   "coppia": "2015-2018",
+   "comune": {
+    "agricolo-naturale": 4.79,
+    "altre": 0.12,
+    "artificializzazione": 48.77,
+    "naturale-agricolo": 0.03,
+    "rinaturalizzazione": 2.36
+   }
+  },
+  {
+   "passo": "cambiamenti_ccs",
+   "esito": "ok",
+   "coppia": "2018-2020",
+   "comune": {
+    "artificializzazione": 21.07,
+    "rinaturalizzazione": 0.15
+   }
+  },
+  {
+   "passo": "cambiamenti_ccs",
+   "esito": "ok",
+   "coppia": "2012-2020",
+   "comune": {
+    "agricolo-naturale": 4.84,
+    "altre": 1.05,
+    "artificializzazione": 118.69,
+    "naturale-agricolo": 0.93,
+    "rinaturalizzazione": 1.51
+   }
+  },
+  {
+   "passo": "cambiamenti_ccs",
+   "esito": "ok",
+   "coppia": "2021-2022",
+   "comune": {
+    "agricolo-naturale": 0.52,
+    "artificializzazione": 29.18,
+    "naturale-agricolo": 0.34,
+    "rinaturalizzazione": 1.57
+   }
+  },
+  {
+   "passo": "cambiamenti_ccs",
+   "esito": "ok",
+   "coppia": "2022-2023",
+   "comune": {
+    "artificializzazione": 24.35
+   }
+  },
+  {
+   "passo": "cambiamenti_ccs",
+   "esito": "ok",
+   "coppia": "2021-2023",
+   "comune": {
+    "agricolo-naturale": 0.52,
+    "artificializzazione": 53.53,
+    "rinaturalizzazione": 1.57
+   }
   },
   {
    "passo": "ispra",
@@ -513,6 +636,18 @@
    "scarti": {}
   },
   {
+   "passo": "popolazione_quartieri",
+   "esito": "ok",
+   "quartieri": 13,
+   "localita": 95,
+   "anni": "1997–2025"
+  },
+  {
+   "passo": "statistiche_quartieri",
+   "esito": "ok",
+   "quartieri": 12
+  },
+  {
    "passo": "territori",
    "esito": "ok",
    "territori": [
@@ -522,7 +657,19 @@
     "m3",
     "m4",
     "m5",
-    "m6"
+    "m6",
+    "q1",
+    "q10",
+    "q11",
+    "q12",
+    "q13",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q8",
+    "q9"
    ]
   },
   {
@@ -536,7 +683,7 @@
    "passo": "manifest",
    "esito": "ok",
    "layers": 5,
-   "fonti": 11
+   "fonti": 12
   }
  ]
 }
