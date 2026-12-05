@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generato_il": "2026-12-05T00:18:55+00:00",
- "build_id": "47452152397",
+ "generato_il": "2026-12-05T00:44:53+00:00",
+ "build_id": "47455435536",
  "fonti": [
   {
    "id": "ghsl-built-s",
@@ -690,6 +690,7 @@
  "indicatori": "indicatori.json",
  "territori": "territori.geojson",
  "cambiamenti": "cambiamenti/indice.json",
+ "griglia_ghsl": "ghsl/griglia_edificato.json",
  "basemap": {
   "sorgente": "base/osm-venezia.pmtiles",
   "attribuzione": "© OpenStreetMap contributors (ODbL), build Protomaps 20261203",
