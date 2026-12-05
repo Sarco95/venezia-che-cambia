@@ -6,3 +6,4 @@ data
 research
 package-lock.json
 *.md
+public/images
