@@ -131,6 +131,8 @@ def scrivi_manifest(r: dict, log) -> None:
         manifest["territori"] = r["territori"]
     if r.get("cambiamenti"):
         manifest["cambiamenti"] = r["cambiamenti"]
+    if r.get("griglia_ghsl"):
+        manifest["griglia_ghsl"] = r["griglia_ghsl"]
     if r.get("basemap"):
         manifest["basemap"] = r["basemap"]
     dst = STAGING / "data" / "manifest.json"

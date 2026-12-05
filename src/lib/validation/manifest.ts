@@ -119,6 +119,8 @@ export const Manifest = z.object({
   territori: z.string().optional(),
   /** indice dei prodotti di variazione tra due date (modalità «Che cosa è cambiato?») */
   cambiamenti: z.string().optional(),
+  /** griglia GHSL per misurare aree disegnate (metodo del centro della cella) */
+  griglia_ghsl: z.string().optional(),
   basemap: z
     .object({ sorgente: z.string(), attribuzione: z.string(), fonte: z.string() })
     .optional(),

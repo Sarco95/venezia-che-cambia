@@ -65,6 +65,16 @@ def controlla() -> list[str]:
                         errori.append(f"cambiamenti {c['id']}: fonte {f} non dichiarata")
                 if c["tema"] == "edificato" and not ({c["da"], c["a"]} <= {1975, 1990, 2000}):
                     errori.append(f"cambiamenti {c['id']}: confronto con epoche non osservate")
+    if m.get("griglia_ghsl"):
+        import gzip
+
+        g = json.loads((radice / m["griglia_ghsl"]).read_text())
+        attesi = g["larghezza"] * g["altezza"] * len(g["epoche"]) * 2
+        grezzi = gzip.decompress((radice / g["file"]).read_bytes())
+        if len(grezzi) != attesi:
+            errori.append(f"griglia GHSL: {len(grezzi)} byte invece di {attesi}")
+        if any(g["natura"][str(a)] != "osservazione" for a in g["epoche"] if a != 2020):
+            errori.append("griglia GHSL: epoca non osservata senza dichiarazione")
     for rel in ("indicatori", "territori"):
         if m.get(rel) and not (radice / m[rel]).exists():
             errori.append(f"{rel}: file {m[rel]} mancante")

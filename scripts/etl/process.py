@@ -333,6 +333,65 @@ def ghsl(comune, munic=None) -> dict:
     return {"serie": serie, "finestra_moll": finestra}
 
 
+def griglia_ghsl(comune) -> dict:
+    """Griglia GHSL per la misura di aree disegnate dall'utente (metodo del centro della cella).
+
+    Pubblica, per le epoche osservate e per il 2020 (interpolato, dichiarato), la superficie
+    edificata di ogni cella da 100 m il cui centro cade nel Comune; le altre celle valgono 65535
+    (nessun dato). Formato: uint16 little-endian, epoche in sequenza, righe dall'alto, compresso
+    gzip. Il JSON descrive la griglia in Mollweide (ESRI:54009) e contiene punti di controllo per
+    verificare nel browser la proiezione usata per le aree disegnate.
+    """
+    import gzip
+
+    import numpy as np
+    import rasterio
+    from pyproj import Transformer
+    from rasterio.features import geometry_mask
+
+    from sources import GHSL_NATURA
+
+    epoche = [1975, 1990, 2000, 2020]
+    ve_moll = comune.to_crs(MOLLWEIDE)
+    with rasterio.open(PROCESSED / "ghsl" / f"built_s_{epoche[0]}.tif") as s:
+        transform, h, w = s.transform, s.height, s.width
+    # una cella è nel Comune se il suo centro è nel poligono (all_touched=False)
+    dentro = ~geometry_mask(ve_moll.geometry, out_shape=(h, w), transform=transform, all_touched=False)
+    righe = np.where(dentro.any(axis=1))[0]
+    col = np.where(dentro.any(axis=0))[0]
+    r0, r1, c0, c1 = int(righe[0]), int(righe[-1]) + 1, int(col[0]), int(col[-1]) + 1
+    blocchi = []
+    for anno in epoche:
+        with rasterio.open(PROCESSED / "ghsl" / f"built_s_{anno}.tif") as s:
+            a = s.read(1).astype("float64")
+            nd = s.nodata
+        v = np.where((a == nd) | ~dentro, 65535, np.clip(np.rint(a), 0, 10000)) if nd is not None else \
+            np.where(~dentro, 65535, np.clip(np.rint(a), 0, 10000))
+        blocchi.append(v[r0:r1, c0:c1].astype("<u2"))
+    x0 = transform.c + c0 * transform.a
+    y0 = transform.f + r0 * transform.e
+    dati = np.stack(blocchi).tobytes()
+    dst = STAGING / "data" / "ghsl"
+    dst.mkdir(parents=True, exist_ok=True)
+    (dst / "griglia_edificato.u16z").write_bytes(gzip.compress(dati, 9))
+    tr = Transformer.from_crs("EPSG:4326", MOLLWEIDE, always_xy=True)
+    controllo = []
+    for lng, lat in ((12.10, 45.20), (12.34, 45.44), (12.60, 45.62), (12.24, 45.49)):
+        x, y = tr.transform(lng, lat)
+        controllo.append([lng, lat, round(x, 3), round(y, 3)])
+    meta = {
+        "crs": "ESRI:54009", "x0": x0, "y0": y0, "cella_m": transform.a,
+        "larghezza": c1 - c0, "altezza": r1 - r0, "epoche": epoche,
+        "natura": {str(a): GHSL_NATURA[a] for a in epoche},
+        "nessun_dato": 65535, "unita": "m² edificati per cella", "file": "ghsl/griglia_edificato.u16z",
+        "metodo": "centro della cella", "controllo": controllo,
+        "fonte": "GHS-BUILT-S R2023A, European Commission JRC (CC BY 4.0)",
+    }
+    (dst / "griglia_edificato.json").write_text(json.dumps(meta, indent=1))
+    log("griglia_ghsl", "ok", celle=int(dentro.sum()), kb=round(len(gzip.compress(dati, 9)) / 1e3))
+    return meta
+
+
 def ghsl_age(comune) -> list[dict]:
     """GHS-AGE: epoca in cui ogni cella ha raggiunto metà della superficie edificata del 2020."""
     import csv
@@ -908,6 +967,8 @@ def main(argv: list[str]) -> int:
         if info:
             risultati["ghsl_serie"] = info["serie"]
             risultati["ghsl_istanti"] = passo("tile_ghsl", lambda: tile_ghsl(info))
+            if passo("griglia_ghsl", lambda: griglia_ghsl(comune)):
+                risultati["griglia_ghsl"] = "ghsl/griglia_edificato.json"
         if passo("ghsl_age", lambda: ghsl_age(comune)) is not None:
             layer_age = passo("tile_ghsl_age", tile_ghsl_age)
             if layer_age:

@@ -197,6 +197,36 @@ test('esportazione: genera una vera immagine PNG', async ({ page, isMobile }) =>
   expect(b.readUInt32BE(16)).toBe(1080);
 });
 
+test('misura di un’area: solo superficie edificata, metodo dichiarato', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'disegno verificato sul desktop');
+  const m = await (await page.request.get('/data/manifest.json')).json();
+  test.skip(!m.griglia_ghsl, 'griglia GHSL non ancora pubblicata');
+  await page.goto('/atlante/#l=edificato-ghsl&a=2000&m=area');
+  await expect(page.locator('.maplibregl-canvas')).toBeVisible();
+  await page.getByRole('button', { name: 'Livelli' }).click();
+  const box = await page.locator('.atlante__mappa').first().boundingBox();
+  if (!box) throw new Error('mappa assente');
+  const cx = box.x + box.width / 2 - 120;
+  const cy = box.y + box.height / 2 - 40;
+  for (const [dx, dy] of [
+    [-150, -120],
+    [150, -120],
+    [150, 120],
+    [-150, 120],
+  ] as const) {
+    await page.mouse.click(cx + dx, cy + dy);
+    await page.waitForTimeout(250);
+  }
+  await page.getByRole('button', { name: "Chiudi l'area" }).click();
+  const area = page.locator('.area');
+  await expect(area).toContainText('Metodo del centro della cella');
+  await expect(area).toContainText('Nessuna stima di popolazione');
+  await expect(area.locator('tbody tr')).toHaveCount(4);
+});
+
 test('nessun overflow orizzontale', async ({ page }) => {
   for (const p of [
     '/',

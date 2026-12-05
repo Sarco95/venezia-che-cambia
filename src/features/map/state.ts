@@ -4,7 +4,7 @@
  */
 import type { Layer } from '../../lib/validation/manifest';
 
-export type Modalita = 'esplora' | 'confronto' | 'cambiamenti';
+export type Modalita = 'esplora' | 'confronto' | 'cambiamenti' | 'area';
 export type TipoConfronto = 'tendina' | 'affiancato';
 
 export interface Vista {
@@ -100,7 +100,8 @@ export function leggiHash(hash: string, layers: Layer[], predefinito: StatoAtlan
   const anno = annoValido(layer, num(p.get('a')) ?? predefinito.anno);
   const annoB = annoValido(layer, num(p.get('b')) ?? ultimo);
   const m = p.get('m');
-  const modalita: Modalita = m === 'confronto' || m === 'cambiamenti' ? m : 'esplora';
+  const modalita: Modalita =
+    m === 'confronto' || m === 'cambiamenti' || m === 'area' ? m : 'esplora';
   const tipoConfronto: TipoConfronto = p.get('c') === 'affiancato' ? 'affiancato' : 'tendina';
   const v = (p.get('v') ?? '').split(',').map((x) => num(x));
   const [lng, lat, zoom, bearing] = v;

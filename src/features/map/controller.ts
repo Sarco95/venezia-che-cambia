@@ -8,6 +8,7 @@ import {
   setWorkerUrl,
   type Map as MLMap,
   type LayerSpecification,
+  type GeoJSONSource,
 } from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
@@ -414,6 +415,66 @@ export class ControlloreMappa {
       },
       this.map.getLayer(PRIMO_SUPERIORE) ? PRIMO_SUPERIORE : undefined,
     );
+  }
+
+  /** Disegna l'area tracciata dall'utente: linea aperta mentre si disegna, poligono quando chiusa. */
+  async mostraArea(punti: [number, number][], chiusa: boolean): Promise<void> {
+    await this.pronta;
+    const anello = chiusa && punti.length >= 3 ? [...punti, punti[0] as [number, number]] : punti;
+    const dati: GeoJSON.FeatureCollection = {
+      type: 'FeatureCollection',
+      features: [
+        ...(anello.length >= 2
+          ? [
+              {
+                type: 'Feature' as const,
+                properties: {},
+                geometry:
+                  chiusa && punti.length >= 3
+                    ? { type: 'Polygon' as const, coordinates: [anello] }
+                    : { type: 'LineString' as const, coordinates: anello },
+              },
+            ]
+          : []),
+        ...punti.map((c) => ({
+          type: 'Feature' as const,
+          properties: { vertice: 1 },
+          geometry: { type: 'Point' as const, coordinates: c },
+        })),
+      ],
+    };
+    const src = this.map.getSource('area') as GeoJSONSource | undefined;
+    if (src) {
+      src.setData(dati);
+      return;
+    }
+    this.map.addSource('area', { type: 'geojson', data: dati });
+    this.map.addLayer({
+      id: 'area-riempimento',
+      type: 'fill',
+      source: 'area',
+      filter: ['==', ['geometry-type'], 'Polygon'],
+      paint: { 'fill-color': '#D9AE72', 'fill-opacity': 0.12 },
+    });
+    this.map.addLayer({
+      id: 'area-linea',
+      type: 'line',
+      source: 'area',
+      filter: ['!=', ['geometry-type'], 'Point'],
+      paint: { 'line-color': '#D9AE72', 'line-width': 2, 'line-dasharray': [3, 1.5] },
+    });
+    this.map.addLayer({
+      id: 'area-vertici',
+      type: 'circle',
+      source: 'area',
+      filter: ['==', ['geometry-type'], 'Point'],
+      paint: {
+        'circle-radius': 4,
+        'circle-color': '#151C20',
+        'circle-stroke-color': '#D9AE72',
+        'circle-stroke-width': 2,
+      },
+    });
   }
 
   vaiA(v: Vista, animato = true): void {

@@ -897,3 +897,21 @@
   width: 100%;
   margin-top: var(--s4);
 }
+
+/* Misura un'area */
+.area {
+  border-top: 1px solid var(--riga);
+  padding: var(--s4) 0;
+  margin-bottom: var(--s5);
+}
+.area__titolo {
+  font-family: var(--serif);
+  font-size: var(--t1);
+  font-variation-settings: 'opsz' 30;
+  font-weight: 400;
+  margin: 0 0 var(--s3);
+}
+.area .nota {
+  color: var(--grafite);
+  font-size: 0.85rem;
+}

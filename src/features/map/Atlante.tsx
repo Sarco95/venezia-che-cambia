@@ -24,6 +24,7 @@ import PannelloCambiamenti, {
 } from '../analytics/PannelloCambiamenti';
 import type { ProdottoCambiamento, SeriePopolazioneQuartiere } from '../analytics/tipi';
 import PannelloEsporta from '../export/PannelloEsporta';
+import PannelloArea from '../area/PannelloArea';
 import Ricerca, { type VoceIndice } from '../search/Ricerca';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './atlante.css';
@@ -40,6 +41,8 @@ export interface PropsAtlante {
   quartieri?: SeriePopolazioneQuartiere[];
   nomiTerritori?: Record<string, string>;
   indiceRicerca?: VoceIndice[];
+  /** griglia GHSL per «Misura un'area» (assente: funzione non offerta) */
+  grigliaGhsl?: string | null;
 }
 
 export default function Atlante({
@@ -53,6 +56,7 @@ export default function Atlante({
   quartieri = [],
   nomiTerritori = {},
   indiceRicerca = [],
+  grigliaGhsl = null,
 }: PropsAtlante) {
   const [webgl] = useState(() => webglDisponibile());
   const ridotto = useMemo(() => preferisceMovimentoRidotto(), []);
@@ -193,6 +197,35 @@ export default function Atlante({
     ctrlB.current?.impostaLayer(layer, stato.annoB);
   }, [layer, stato.annoB, confronto, mapB]);
 
+  // «Misura un'area»: vertici aggiunti toccando la mappa
+  const inArea = stato.modalita === 'area' && !!grigliaGhsl;
+  const [punti, setPunti] = useState<[number, number][]>([]);
+  const [chiusa, setChiusa] = useState(false);
+  const chiusaRif = useRef(false);
+  useEffect(() => {
+    chiusaRif.current = chiusa;
+  }, [chiusa]);
+  useEffect(() => {
+    const c = ctrlA.current;
+    if (!c || !inArea) return;
+    const clic = (e: { lngLat: { lng: number; lat: number } }) => {
+      if (!chiusaRif.current) setPunti((pp) => [...pp, [e.lngLat.lng, e.lngLat.lat]]);
+    };
+    c.map.on('click', clic);
+    // tocchi ravvicinati sono vertici, non uno zoom
+    c.map.doubleClickZoom.disable();
+    c.map.getCanvas().style.cursor = 'crosshair';
+    return () => {
+      c.map.off('click', clic);
+      c.map.doubleClickZoom.enable();
+      c.map.getCanvas().style.cursor = '';
+      void c.mostraArea([], false);
+    };
+  }, [inArea, mapA]);
+  useEffect(() => {
+    if (inArea) void ctrlA.current?.mostraArea(punti, chiusa);
+  }, [inArea, punti, chiusa, mapA]);
+
   // l'URL riflette sempre la vista corrente (senza aggiungere voci alla cronologia)
   useEffect(() => {
     const id = window.setTimeout(() => history.replaceState(null, '', scriviHash(stato)), 250);
@@ -330,7 +363,31 @@ export default function Atlante({
               Che cosa è cambiato?
             </label>
           )}
+          {grigliaGhsl && (
+            <label>
+              <input
+                type="radio"
+                name="modalita"
+                checked={stato.modalita === 'area'}
+                onChange={() => store.set({ modalita: 'area' })}
+              />
+              Misura un'area
+            </label>
+          )}
         </fieldset>
+        {inArea && grigliaGhsl && (
+          <PannelloArea
+            urlGriglia={new URL(`/data/${grigliaGhsl}`, window.location.origin).href}
+            punti={punti}
+            chiusa={chiusa}
+            onChiudi={() => setChiusa(true)}
+            onAnnullaUltimo={() => setPunti((pp) => pp.slice(0, -1))}
+            onRicomincia={() => {
+              setPunti([]);
+              setChiusa(false);
+            }}
+          />
+        )}
         {inCambiamenti && (
           <PannelloCambiamenti
             prodotti={cambiamenti}
