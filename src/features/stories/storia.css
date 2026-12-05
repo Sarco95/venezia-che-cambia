@@ -37,8 +37,29 @@
   bottom: var(--s2);
   margin: 0;
   font-size: 0.7rem;
-  color: var(--grafite);
+  color: var(--carta);
+  background: rgb(21 28 32 / 0.72);
+  padding: 1px var(--s2);
 }
 .storia-mappa .maplibregl-ctrl-attrib {
   display: none;
+}
+@media (max-width: 52rem) {
+  /* mappa bassa: cartiglio compatto in alto, attribuzione libera in basso */
+  .storia-mappa__cartiglio {
+    top: var(--s2);
+    bottom: auto;
+    right: var(--s2);
+    padding: var(--s1) var(--s2);
+    font-size: 0.72rem;
+    max-width: 13rem;
+  }
+  .storia-mappa__anno {
+    font-size: 1.5rem;
+  }
+  .storia-mappa__attr {
+    right: var(--s3);
+    font-size: 0.62rem;
+    line-height: 1.3;
+  }
 }
