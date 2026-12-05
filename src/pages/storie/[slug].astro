@@ -1,0 +1,334 @@
+---
+/**
+ * Pagina di una storia. Il racconto è interamente nel HTML generato al build: la mappa
+ * (StoriaMappa) lo accompagna dove WebGL è disponibile, ma non è mai necessaria per leggerlo.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GraficoStoria from '../../components/GraficoStoria.astro';
+import StoriaMappa from '../../features/stories/StoriaMappa';
+import { getManifest } from '../../lib/data/manifest';
+import { inline, paragrafi } from '../../features/stories/markdown';
+
+export async function getStaticPaths() {
+  const storie = (await getCollection('storie')).sort((a, b) => a.data.ordine - b.data.ordine);
+  return storie.map((s, i) => ({
+    params: { slug: s.id },
+    props: { s, seguente: storie[i + 1] ?? null },
+  }));
+}
+interface Props {
+  s: CollectionEntry<'storie'>;
+  seguente: CollectionEntry<'storie'> | null;
+}
+const { s, seguente } = Astro.props;
+const d = s.data;
+const m = await getManifest();
+const layers = m?.layers ?? [];
+
+// coerenza interna: fonti citate esistenti, livelli e anni documentati nel manifest
+for (const p of d.passi) {
+  for (const n of p.fonti)
+    if (n > d.fonti.length) throw new Error(`${s.id}/${p.id}: fonte ${n} inesistente`);
+  if (p.layer) {
+    const l = layers.find((x) => x.id === p.layer);
+    if (!l) throw new Error(`${s.id}/${p.id}: livello ${p.layer} non pubblicato`);
+    if (p.anno != null && !l.istanti.some((i) => i.anno === p.anno))
+      throw new Error(`${s.id}/${p.id}: ${p.layer} non ha l'anno ${p.anno}`);
+  }
+}
+const passiMappa = d.passi.map((p) => ({
+  id: p.id,
+  vista: p.vista,
+  layer: p.layer,
+  anno: p.anno,
+  evidenzia: p.evidenzia,
+}));
+const etichettaLayer = (id?: string, anno?: number) => {
+  const l = id ? layers.find((x) => x.id === id) : undefined;
+  if (!l) return null;
+  const ist = l.istanti.find((i) => i.anno === anno) ?? l.istanti[l.istanti.length - 1];
+  return `${l.titolo}${ist ? `, ${ist.etichetta ?? ist.anno}` : ''}`;
+};
+---
+
+<Base title={d.titolo} description={d.sintesi} corrente="storie">
+  <article class="storia" data-storia={s.id}>
+    <header class="storia__testa">
+      <p class="storia__ritorno">
+        <a href="/storie/">Le storie</a>
+      </p>
+      <h1>{d.titolo}</h1>
+      <p class="storia__sottotitolo">{d.sottotitolo}</p>
+      <p class="storia__sintesi">{d.sintesi}</p>
+      <button type="button" class="storia__modo" aria-pressed="false" data-solo-testo>
+        Leggi senza mappa
+      </button>
+    </header>
+
+    <div class="storia__corpo">
+      <div class="storia__mappa">
+        <StoriaMappa
+          client:only="react"
+          passi={passiMappa}
+          layers={layers}
+          basemap={m?.basemap?.sorgente ?? null}
+          territori={m?.territori ?? null}
+        />
+      </div>
+      <ol class="storia__passi">
+        {d.passi.map((p, i) => {
+          const livello = etichettaLayer(p.layer, p.anno);
+          return (
+            <li class="passo" data-passo={p.id} id={p.id}>
+              <div class="passo__scheda">
+                <p class="passo__num num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+                <div class="passo__testo" set:html={paragrafi(p.testo)} />
+                {p.grafico && (
+                  <div class="passo__grafico">
+                    <GraficoStoria codice={p.grafico} id={`${s.id}-${p.id}`} />
+                  </div>
+                )}
+                <p class="passo__nota">
+                  {livello && <span>Sulla mappa: {livello}. </span>}
+                  <span>
+                    Fonti:{' '}
+                    {p.fonti.map((n, k) => (
+                      <>
+                        {k > 0 && ', '}
+                        <a
+                          href={`#fonte-${n}`}
+                          aria-label={`fonte ${n}: ${d.fonti[n - 1]?.titolo}`}
+                        >
+                          {n}
+                        </a>
+                      </>
+                    ))}
+                  </span>
+                </p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+
+    <footer class="storia__piede">
+      {d.avvertenze.length > 0 && (
+        <section aria-labelledby="avvertenze">
+          <h2 id="avvertenze">Che cosa non sappiamo con certezza</h2>
+          <ul class="storia__avvertenze">
+            {d.avvertenze.map((a) => (
+              <li set:html={inline(a)} />
+            ))}
+          </ul>
+        </section>
+      )}
+      <section aria-labelledby="fonti">
+        <h2 id="fonti">Fonti</h2>
+        <ol class="storia__fonti">
+          {d.fonti.map((f, i) => (
+            <li id={`fonte-${i + 1}`}>
+              <a href={f.url} rel="noopener">
+                {f.titolo}
+              </a>
+              {f.note && <span class="storia__fonte-nota"> — {f.note}</span>}
+            </li>
+          ))}
+        </ol>
+      </section>
+      {seguente && (
+        <p class="storia__seguente">
+          Storia successiva: <a href={`/storie/${seguente.id}/`}>{seguente.data.titolo}</a>
+        </p>
+      )}
+    </footer>
+  </article>
+</Base>
+
+<script>
+  // Lettura senza mappa: nasconde la colonna della mappa e lascia il testo a tutta misura.
+  const art = document.querySelector<HTMLElement>('.storia');
+  const btn = document.querySelector<HTMLButtonElement>('[data-solo-testo]');
+  btn?.addEventListener('click', () => {
+    const on = !art?.classList.contains('storia--solo-testo');
+    art?.classList.toggle('storia--solo-testo', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'Mostra la mappa' : 'Leggi senza mappa';
+  });
+</script>
+
+<style>
+  .storia {
+    --colonna: minmax(20rem, 34rem);
+  }
+  .storia__testa {
+    padding: var(--s8) var(--margine) var(--s7);
+    max-width: 52rem;
+  }
+  .storia__ritorno {
+    margin-bottom: var(--s5);
+    font-size: var(--t-1);
+  }
+  h1 {
+    font-size: clamp(2.3rem, 8vw, var(--t6));
+    font-variation-settings: 'opsz' 96;
+    line-height: 1.02;
+    hyphens: auto;
+    margin-bottom: var(--s4);
+  }
+  .storia__sottotitolo {
+    font-family: var(--serif);
+    font-size: var(--t2);
+    font-variation-settings: 'opsz' 40;
+    color: var(--inchiostro-2);
+    margin-bottom: var(--s5);
+  }
+  .storia__sintesi {
+    font-size: var(--t1);
+    max-width: var(--misura);
+  }
+  .storia__modo {
+    margin-top: var(--s5);
+    font: inherit;
+    font-size: var(--t-1);
+    background: none;
+    border: 1px solid var(--riga-carta);
+    color: var(--inchiostro);
+    padding: var(--s2) var(--s4);
+    cursor: pointer;
+  }
+  .storia__modo:hover {
+    border-color: var(--inchiostro);
+  }
+  .storia__modo:focus-visible {
+    outline: none;
+    box-shadow: var(--focus);
+  }
+
+  .storia__corpo {
+    display: grid;
+    grid-template-columns: var(--colonna) 1fr;
+    grid-template-areas: 'passi mappa';
+    border-top: 1px solid var(--riga-carta);
+  }
+  .storia__mappa {
+    grid-area: mappa;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+  }
+  .storia__passi {
+    grid-area: passi;
+    list-style: none;
+    margin: 0;
+    padding: 30vh var(--margine) 40vh;
+  }
+  .passo {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+  }
+  .passo__scheda {
+    border-left: 2px solid var(--riga-carta);
+    padding: var(--s3) 0 var(--s3) var(--s5);
+    transition: border-color 0.4s var(--ease);
+  }
+  .passo.passo--attivo .passo__scheda {
+    border-left-color: var(--ocra);
+  }
+  .passo__num {
+    font-family: var(--serif);
+    font-variation-settings: 'opsz' 96;
+    font-size: var(--t3);
+    line-height: 1;
+    color: var(--inchiostro-2);
+    margin-bottom: var(--s3);
+  }
+  .passo__testo :global(p) {
+    font-size: var(--t0);
+    line-height: 1.6;
+    margin-bottom: var(--s4);
+  }
+  .passo__grafico {
+    margin: var(--s5) 0;
+  }
+  .passo__nota {
+    font-size: var(--t-1);
+    color: var(--inchiostro-2);
+    margin: 0;
+  }
+
+  .storia--solo-testo .storia__corpo {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'passi';
+  }
+  .storia--solo-testo .storia__mappa {
+    display: none;
+  }
+  .storia--solo-testo .storia__passi {
+    padding: var(--s7) var(--margine);
+    max-width: 46rem;
+  }
+  .storia--solo-testo .passo {
+    min-height: 0;
+    margin-bottom: var(--s6);
+  }
+
+  .storia__piede {
+    padding: var(--s8) var(--margine) var(--s9);
+    max-width: 52rem;
+    border-top: 1px solid var(--riga-carta);
+  }
+  .storia__piede h2 {
+    font-size: var(--t2);
+    font-variation-settings: 'opsz' 40;
+    margin: var(--s6) 0 var(--s4);
+  }
+  .storia__avvertenze li,
+  .storia__fonti li {
+    margin-bottom: var(--s3);
+    max-width: var(--misura);
+  }
+  .storia__fonti li:target {
+    background: rgb(217 174 114 / 0.25);
+  }
+  .storia__fonte-nota {
+    color: var(--inchiostro-2);
+  }
+  .storia__seguente {
+    margin-top: var(--s7);
+    font-family: var(--serif);
+    font-size: var(--t1);
+  }
+
+  @media (max-width: 52rem) {
+    .storia__corpo {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'mappa' 'passi';
+    }
+    .storia__mappa {
+      height: 42vh;
+      height: 42svh;
+      z-index: 1;
+    }
+    .storia__passi {
+      padding: var(--s6) var(--margine) 30vh;
+    }
+    .passo {
+      min-height: 60vh;
+      align-items: flex-start;
+    }
+    .passo__scheda {
+      background: var(--carta);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .passo__scheda {
+      transition: none;
+    }
+  }
+</style>

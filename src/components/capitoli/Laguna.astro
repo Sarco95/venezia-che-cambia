@@ -1,0 +1,224 @@
+---
+/**
+ * Capitolo 05: la laguna. Ogni serie resta nella propria tabella, con la propria fonte e il
+ * proprio metodo: nessun grafico unico mette insieme misure non confrontabili.
+ */
+const SERIE = [
+  {
+    titolo: 'Profondità media dei bassifondi della laguna centrale',
+    unita: 'cm',
+    righe: [
+      ['1901', '49'],
+      ['1932', '60'],
+      ['1970', '102'],
+      ['2003', '146'],
+    ],
+    fonte: 'D’Alpaos 2010, confronto delle carte idrografiche (p. 99 circa)',
+    url: 'https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf',
+  },
+  {
+    titolo: 'Profondità media dei canali presso la bocca di Malamocco (circa 1 km²)',
+    unita: 'm',
+    righe: [
+      ['1915', '11,1'],
+      ['1932', '11,4'],
+      ['1970', '14,7'],
+      ['2003', '15,5'],
+    ],
+    fonte: 'D’Alpaos 2010',
+    url: 'https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf',
+  },
+  {
+    titolo: 'Profondità media dei canali presso la bocca di Chioggia (circa 1 km²)',
+    unita: 'm',
+    righe: [
+      ['1932', '7,1'],
+      ['1970', '8,0'],
+      ['2003', '8,9'],
+    ],
+    fonte: 'D’Alpaos 2010',
+    url: 'https://www.comune.venezia.it/sites/default/files/publicCPSM2/pubblicazioni/D_Alpaos_ICPSM_L_evoluzione_morfologica_della_laguna_di_Venezia_2010.pdf',
+  },
+  {
+    titolo: 'Confronto delle batimetrie 1927–2002 (intera laguna)',
+    unita: '',
+    righe: [
+      ['Barene', '68 → 32 km²'],
+      ['Bassifondi tra −0,75 e −2 m', '88 → 206 km²'],
+      ['Profondità modale', '−0,62 → −0,88 m'],
+    ],
+    fonte: 'Sarretta et al. 2010, Continental Shelf Research (abstract)',
+    url: 'https://iris.cnr.it/handle/20.500.14243/72511',
+  },
+];
+const OPERE = [
+  ['1808–1927', 'Costruzione dei moli alle tre bocche di porto', 'Madricardo et al. 2019'],
+  [
+    '1839–1872',
+    'Moli di Malamocco: il molo nord dal 1839 al 1845, completamento nel 1872',
+    'D’Alpaos 2010',
+  ],
+  ['1882–1910', 'Moli del Lido: tre canali riuniti in un’unica bocca', 'Toso et al. 2019'],
+  [
+    '1964–1970',
+    'Scavo del canale Malamocco–Marghera (data diversa secondo la fonte)',
+    'D’Alpaos 2010; Longhin; Madricardo et al. 2019',
+  ],
+  [
+    '1963–1969',
+    'Terza Zona industriale e casse di colmata; solo la Cassa A viene colmata',
+    'Longhin; D’Alpaos 2010',
+  ],
+  [
+    '2003',
+    'Avvio delle barriere mobili alle bocche (MOSE), 3 aprile e 14 maggio',
+    'Cecconi 2011; Camera dei Deputati',
+  ],
+  ['2020', 'Primo sollevamento del MOSE contro l’acqua alta, 3 ottobre', 'Sky TG24'],
+];
+---
+
+<div class="corpo-laguna">
+  <p class="intro">
+    La laguna è il territorio che cambia di più e che si misura peggio. Moli alle bocche, canali
+    navigabili e colmate hanno modificato il modo in cui l'acqua entra, esce e trasporta sedimenti.
+    Gli studi lo misurano con metodi diversi: per questo ogni serie è presentata da sola.
+  </p>
+  <h2>Le misure</h2>
+  <div class="serie">
+    {SERIE.map((s) => (
+      <figure>
+        <figcaption>{s.titolo}</figcaption>
+        <table>
+          <tbody>
+            {s.righe.map(([a, v]) => (
+              <tr>
+                <th scope="row">{a}</th>
+                <td class="num">
+                  {v}
+                  {s.unita ? ` ${s.unita}` : ''}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="fonte">
+          Fonte:{' '}
+          <a href={s.url} rel="noopener">
+            {s.fonte}
+          </a>
+        </p>
+      </figure>
+    ))}
+  </div>
+  <h2>Le opere</h2>
+  <ol class="opere">
+    {OPERE.map(([a, e, f]) => (
+      <li>
+        <span class="num anno">{a}</span>
+        <span>
+          {e}
+          <span class="fonte"> — {f}</span>
+        </span>
+      </li>
+    ))}
+  </ol>
+  <h2>Leggere bene questi numeri</h2>
+  <ul class="limiti">
+    <li>
+      Le barene sono state misurate con definizioni e perimetri diversi: circa 180 km² intorno al
+      1810 e circa 170 km² nel 1901 (D'Alpaos), 68 km² nel 1927 e 32 km² nel 2002 (Sarretta), oggi
+      circa 70 km² o circa 35 km² secondo la fonte. Non sono punti di una stessa serie.
+    </li>
+    <li>
+      Un passo di D'Alpaos 2010 riporta «dai 158 km² del 1901 ai 64 km² del 1970», in contrasto con
+      altre cifre dello stesso testo: non lo usiamo finché non è chiarito.
+    </li>
+    <li>
+      Non esiste, a nostra conoscenza, una cartografia delle barene con licenza aperta: l'atlante
+      non disegna perimetri di barene che non può documentare.
+    </li>
+    <li>
+      Le immagini satellitari della macchina del tempo mostrano la laguna con maree e torbidità
+      diverse da una scena all'altra: non servono a misurare le barene.
+    </li>
+  </ul>
+  <p class="rimando">
+    Il racconto completo, con le fonti di ogni data, è nella storia
+    <a href="/storie/una-laguna-ridisegnata/">Una laguna ridisegnata</a>.
+  </p>
+</div>
+
+<style>
+  .corpo-laguna {
+    max-width: 52rem;
+    margin-top: var(--s7);
+  }
+  .intro {
+    font-size: var(--t1);
+    line-height: 1.55;
+  }
+  h2 {
+    font-size: var(--t3);
+    font-variation-settings: 'opsz' 60;
+    margin: var(--s8) 0 var(--s4);
+  }
+  .serie {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--s6) var(--s5);
+  }
+  figure {
+    margin: 0;
+    border-top: 2px solid var(--blu-laguna);
+    padding-top: var(--s3);
+  }
+  figcaption {
+    font-family: var(--serif);
+    font-variation-settings: 'opsz' 30;
+    font-size: var(--t0);
+    margin-bottom: var(--s3);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: var(--t-1);
+  }
+  th,
+  td {
+    padding: var(--s2) 0;
+    border-bottom: 1px solid var(--riga-carta);
+    text-align: left;
+    font-weight: normal;
+  }
+  td.num {
+    text-align: right;
+  }
+  .fonte {
+    font-size: 0.8rem;
+    color: var(--inchiostro-2);
+  }
+  .opere {
+    list-style: none;
+    padding: 0;
+  }
+  .opere li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: var(--s4);
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--riga-carta);
+  }
+  .anno {
+    font-family: var(--serif);
+    font-variation-settings: 'opsz' 40;
+  }
+  .limiti li {
+    margin-bottom: var(--s3);
+  }
+  .rimando {
+    margin-top: var(--s7);
+    font-family: var(--serif);
+    font-size: var(--t1);
+  }
+</style>

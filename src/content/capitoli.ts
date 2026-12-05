@@ -40,16 +40,16 @@ export const CAPITOLI: Capitolo[] = [
     slug: 'la-citta-che-produce',
     titolo: 'La città che produce',
     domanda: 'Come sono cambiati i luoghi del lavoro?',
-    layers: [],
-    pronto: false,
+    layers: ['copertura-suolo', 'landsat', 'sentinel-2'],
+    pronto: true,
   },
   {
     numero: '05',
     slug: 'la-laguna-che-cambia',
     titolo: 'La laguna che cambia',
     domanda: 'Come si è trasformato il rapporto tra terra e acqua?',
-    layers: [],
-    pronto: false,
+    layers: ['landsat', 'sentinel-2'],
+    pronto: true,
   },
   {
     numero: '06',
@@ -57,6 +57,6 @@ export const CAPITOLI: Capitolo[] = [
     titolo: 'La città scomparsa',
     domanda: 'Che cosa non esiste più?',
     layers: [],
-    pronto: false,
+    pronto: true,
   },
 ];

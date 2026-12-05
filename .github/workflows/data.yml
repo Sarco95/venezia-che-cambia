@@ -119,4 +119,6 @@ jobs:
           git add public/data
           if git diff --cached --quiet; then echo "dati invariati"; exit 0; fi
           git commit -m "Dati: aggiornamento validato (run ${{ github.run_id }})"
+          # il ramo può essere avanzato durante l'elaborazione: si riallinea senza toccare public/data
+          git pull --rebase origin main
           git push origin HEAD:main

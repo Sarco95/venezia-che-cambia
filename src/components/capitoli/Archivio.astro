@@ -1,0 +1,242 @@
+---
+/**
+ * Capitolo 06: archivio dei luoghi scomparsi o trasformati. Le immagini compaiono solo se
+ * lo script delle immagini d'archivio le ha scaricate con licenza verificata; i dati di autore e
+ * licenza vengono dalla API di Wikimedia Commons, non da testo scritto a mano.
+ */
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { ARCHIVIO } from '../../content/archivio';
+
+interface MetaImmagine {
+  file: string;
+  pagina: string;
+  autore: string;
+  licenza: string;
+  url_licenza?: string | null;
+  data?: string | null;
+  larghezza: number;
+  altezza: number;
+}
+let immagini: Record<string, MetaImmagine> = {};
+try {
+  immagini = JSON.parse(
+    await readFile(join(process.cwd(), 'public', 'images', 'archivio', 'indice.json'), 'utf8'),
+  );
+} catch {
+  immagini = {};
+}
+const STATO = {
+  scomparso: 'Scomparso',
+  trasformato: 'Trasformato',
+  'in attesa': 'In attesa di un nuovo uso',
+} as const;
+const osm = (lat: number, lng: number) =>
+  `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`;
+---
+
+<div class="archivio">
+  <p class="intro">
+    Una città cambia anche per sottrazione. Questo archivio raccoglie luoghi che non esistono più
+    nella forma o nella funzione originale. Ogni voce ha una cronologia con le sue fonti; le
+    immagini sono fotografie o stampe autentiche con licenza libera, mai ricostruzioni.
+  </p>
+  <ol class="voci">
+    {ARCHIVIO.map((v) => {
+      const img = v.immagine ? immagini[v.immagine] : undefined;
+      return (
+        <li class="voce" id={v.id}>
+          <article>
+            <header>
+              <p class="stato">{STATO[v.stato]}</p>
+              <h2>{v.nome}</h2>
+              <p class="dove">
+                {v.dove} —{' '}
+                <a href={osm(v.lat, v.lng)} rel="noopener">
+                  posizione su OpenStreetMap
+                </a>
+              </p>
+            </header>
+            {img ? (
+              <figure>
+                <img
+                  src={img.file}
+                  width={img.larghezza}
+                  height={img.altezza}
+                  alt={`${v.nome}: immagine d'archivio`}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  {img.autore}
+                  {img.data ? `, ${img.data}` : ''}.{' '}
+                  {img.url_licenza ? (
+                    <a href={img.url_licenza} rel="noopener license">
+                      {img.licenza}
+                    </a>
+                  ) : (
+                    img.licenza
+                  )}
+                  , via{' '}
+                  <a href={img.pagina} rel="noopener">
+                    Wikimedia Commons
+                  </a>
+                  .
+                </figcaption>
+              </figure>
+            ) : (
+              <p class="senza">
+                {v.immagine
+                  ? 'Immagine in attesa della verifica della licenza.'
+                  : 'Non abbiamo trovato immagini di questo luogo con una licenza che ne permetta la pubblicazione.'}
+              </p>
+            )}
+            <p class="descrizione">{v.descrizione}</p>
+            <ol class="cronologia">
+              {v.cronologia.map((c) => (
+                <li>
+                  <span class="num anno">{c.anno}</span>
+                  <span>
+                    {c.evento}{' '}
+                    <a href={v.fonti[c.fonte - 1]?.url} rel="noopener" class="rif">
+                      [{c.fonte}]
+                    </a>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <ol class="fonti">
+              {v.fonti.map((f) => (
+                <li>
+                  <a href={f.url} rel="noopener">
+                    {f.titolo}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </article>
+        </li>
+      );
+    })}
+  </ol>
+  <p class="nota">
+    Altri luoghi, come l'Ospedale al Mare del Lido o il tram sul ponte della Libertà, entreranno
+    nell'archivio quando avremo fonti e immagini con licenza verificata. Il racconto completo è
+    nella storia <a href="/storie/i-vuoti-della-citta/">I vuoti della città</a>.
+  </p>
+</div>
+
+<style>
+  .archivio {
+    max-width: 62rem;
+    margin-top: var(--s7);
+  }
+  .intro {
+    font-size: var(--t1);
+    line-height: 1.55;
+    max-width: 46rem;
+  }
+  .voci {
+    list-style: none;
+    padding: 0;
+    margin: var(--s7) 0 0;
+  }
+  .voce {
+    border-top: 1px solid var(--inchiostro);
+    padding: var(--s6) 0 var(--s7);
+  }
+  .voce article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'testa testa' 'figura descrizione' 'figura cronologia' 'figura fonti';
+    column-gap: var(--s6);
+    align-items: start;
+  }
+  header {
+    grid-area: testa;
+    margin-bottom: var(--s5);
+  }
+  figure,
+  .senza {
+    grid-area: figura;
+    margin: 0;
+  }
+  .descrizione {
+    grid-area: descrizione;
+    margin-top: 0;
+  }
+  .cronologia {
+    grid-area: cronologia;
+  }
+  .fonti {
+    grid-area: fonti;
+    font-size: var(--t-1);
+    color: var(--inchiostro-2);
+  }
+  .stato {
+    font-size: var(--t-1);
+    color: var(--inchiostro-2);
+    margin: 0 0 var(--s1);
+  }
+  h2 {
+    font-size: var(--t3);
+    font-variation-settings: 'opsz' 60;
+    line-height: 1.05;
+    margin: 0 0 var(--s2);
+  }
+  .dove {
+    margin: 0;
+    font-size: var(--t-1);
+  }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: saturate(0.9);
+  }
+  figcaption {
+    font-size: 0.78rem;
+    color: var(--inchiostro-2);
+    margin-top: var(--s2);
+  }
+  .senza {
+    border: 1px dashed var(--riga-carta);
+    padding: var(--s5);
+    font-size: var(--t-1);
+    color: var(--inchiostro-2);
+  }
+  .cronologia {
+    list-style: none;
+    padding: 0;
+    margin: var(--s4) 0;
+  }
+  .cronologia li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: var(--s3);
+    padding: var(--s2) 0;
+    border-bottom: 1px solid var(--riga-carta);
+  }
+  .anno {
+    font-family: var(--serif);
+    font-variation-settings: 'opsz' 40;
+    color: var(--inchiostro);
+  }
+  .rif {
+    font-size: var(--t-1);
+  }
+  .nota {
+    margin-top: var(--s7);
+    max-width: 46rem;
+    color: var(--inchiostro-2);
+  }
+  @media (max-width: 46rem) {
+    .voce article {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'testa' 'figura' 'descrizione' 'cronologia' 'fonti';
+    }
+    .descrizione {
+      margin-top: var(--s4);
+    }
+  }
+</style>

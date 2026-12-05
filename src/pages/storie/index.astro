@@ -1,13 +1,7 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-const PERCORSI = [
-  'La grande espansione di Mestre',
-  'Porto Marghera: nascita e trasformazione di un gigante',
-  'La rinascita di San Giuliano',
-  'Quando Venezia costruiva nuovi quartieri',
-  'I vuoti della città',
-  'Una laguna ridisegnata',
-];
+const storie = (await getCollection('storie')).sort((a, b) => a.data.ordine - b.data.ordine);
 ---
 
 <Base
@@ -22,12 +16,21 @@ const PERCORSI = [
       affermazione rimanda alla sua fonte; nessuna data, superficie o decisione viene ricostruita
       senza documenti.
     </p>
-    <p>I percorsi in lavorazione, pubblicati man mano che la ricerca documentale è completa:</p>
-    <ul>
-      {PERCORSI.map((p) => (
-        <li>{p}</li>
+    <p class="nota">
+      Ogni storia si legge anche senza mappa: il testo, i grafici e le fonti sono sempre nella
+      pagina, e le date in conflitto tra fonti sono dichiarate in fondo.
+    </p>
+    <ol class="elenco">
+      {storie.map((s) => (
+        <li>
+          <h2>
+            <a href={`/storie/${s.id}/`}>{s.data.titolo}</a>
+          </h2>
+          <p class="sotto">{s.data.sottotitolo}</p>
+          <p>{s.data.sintesi}</p>
+        </li>
       ))}
-    </ul>
+    </ol>
   </article>
 </Base>
 <style>
@@ -44,11 +47,35 @@ const PERCORSI = [
   .intro {
     font-size: var(--t1);
   }
-  li {
-    font-family: var(--serif);
-    font-size: var(--t2);
-    font-variation-settings: 'opsz' 40;
-    margin-bottom: var(--s2);
+  .nota {
     color: var(--inchiostro-2);
+    max-width: var(--misura);
+  }
+  .elenco {
+    list-style: none;
+    padding: 0;
+    margin: var(--s7) 0 0;
+  }
+  .elenco li {
+    border-top: 1px solid var(--riga-carta);
+    padding: var(--s5) 0 var(--s6);
+    max-width: var(--misura);
+  }
+  h2 {
+    font-size: var(--t3);
+    font-variation-settings: 'opsz' 60;
+    line-height: 1.1;
+    margin-bottom: var(--s2);
+  }
+  h2 a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .sotto {
+    font-family: var(--serif);
+    font-size: var(--t1);
+    color: var(--inchiostro-2);
+    margin-bottom: var(--s3);
   }
 </style>

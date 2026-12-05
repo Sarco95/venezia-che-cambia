@@ -2,6 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Serie from '../../components/grafici/Serie.astro';
 import Composizione from '../../components/grafici/Composizione.astro';
+import Produzione from '../../components/capitoli/Produzione.astro';
+import Laguna from '../../components/capitoli/Laguna.astro';
+import Archivio from '../../components/capitoli/Archivio.astro';
 import { CAPITOLI, type Capitolo } from '../../content/capitoli';
 import { getIndicatori, CLASSI_CCS, NOTE_CCS } from '../../lib/data/territori';
 import { getManifest } from '../../lib/data/manifest';
@@ -365,6 +368,9 @@ const confrontoOss = oss
       </div>
     )}
 
+    {c.slug === 'la-citta-che-produce' && <Produzione />}
+    {c.slug === 'la-laguna-che-cambia' && <Laguna />}
+    {c.slug === 'la-citta-scomparsa' && <Archivio />}
     {layersCap.length > 0 && (
       <aside class="vai">
         <h2>Sulla mappa</h2>

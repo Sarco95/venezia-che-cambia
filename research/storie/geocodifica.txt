@@ -1,0 +1,28 @@
+bissuola NESSUN RISULTATO
+bocca-lido (12.4266, 45.4241, 'Bocca di Porto di Lido, Lido-Pellestrina, Lido, Venezia, Veneto, 30013')
+bocca-malamocco (12.3352, 45.3334, 'Porto di Malamocco, Lido-Pellestrina, Alberoni, Venezia, Veneto, Itali')
+bottenighi NESSUN RISULTATO
+campalto-cep (12.295, 45.4864, 'Campalto, Venezia, Veneto, 30100, Italia')
+canale-petroli (12.297, 45.3409, 'Canale Malamocco Marghera, Lido-Pellestrina, Alberoni, Venezia, Veneto')
+celestia NESSUN RISULTATO
+forte-marghera (12.2616, 45.4752, 'Forte Marghera, Via Amerigo Vespucci, Quartiere San Giuseppe, Rione Pe')
+giardini (12.3579, 45.429, 'Giardini della Biennale, Viale Trieste, Castello, Venezia-Murano-Buran')
+marittima (12.3069, 45.436, 'Stazione Marittima, Venezia-Murano-Burano, Venezia, Veneto, 30142, Ita')
+ospedale-al-mare NESSUN RISULTATO
+ospedale-angelo (12.2227, 45.5132, "Ospedale dell'Angelo, Via Don Luigi Giussani, Cipressina, Chirignago-Z")
+parco-san-giuliano (12.2771, 45.4727, 'Parco San Giuliano, Mestre-Carpenedo, Campalto, Venezia, Veneto, 30175')
+petrolchimico (12.2149, 45.4441, 'Via della Chimica, Rana, Marghera, Malcontenta, Venezia, Veneto, 30176')
+piazza-ferretto (12.2412, 45.4938, 'Piazza Erminio Ferretto, Quartiere San Paolo, Mestre-Carpenedo, Mestre')
+ponte-liberta (12.2959, 45.4554, 'Ponte della Libertà, Venezia-Murano-Burano, Mestre, Venezia, Veneto, 3')
+porto-marghera (12.2559, 45.4724, 'Venezia Porto Marghera, Via della Libertà, Marghera, Mestre, Venezia, ')
+punta-san-giuliano NESSUN RISULTATO
+sacca-fisola (12.3148, 45.427, 'Sacca Fisola, Venezia-Murano-Burano, Venezia, Veneto, 30142, Italia')
+san-leonardo NESSUN RISULTATO
+sant-elena (12.363, 45.4286, "Sant'Elena, Venezia-Murano-Burano, Lido, Venezia, Veneto, 30142, Itali")
+sant-erasmo (12.4155, 45.459, "Sant'Erasmo, Venezia, Veneto, Italia")
+santa-marta NESSUN RISULTATO
+tessera (12.3315, 45.5059, 'Aeroporto Marco Polo, Viale Galileo Galilei, Favaro Veneto, Tessera, V')
+torcello (12.4153, 45.4971, 'Isola Torcello, Venezia-Murano-Burano, Burano, Venezia, Veneto, 30142,')
+umberto-primo (12.2378, 45.4954, 'Area ex Ospedale Umberto I, Quattro Cantoni, Mestre-Carpenedo, Mestre,')
+vega NESSUN RISULTATO
+villaggio-san-marco (12.2588, 45.4853, 'Villaggio San Marco, Mestre-Carpenedo, Mestre, Venezia, Veneto, 30170,')

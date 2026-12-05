@@ -32,6 +32,11 @@ export default function StoriaMappa({ passi, layers, basemap, territori }: Props
   const [attivo, setAttivo] = useState<string | null>(passi[0]?.id ?? null);
 
   useEffect(() => {
+    // senza WebGL la storia passa da sola alla lettura del solo testo
+    if (!webgl) document.querySelector('.storia')?.classList.add('storia--solo-testo');
+  }, [webgl]);
+
+  useEffect(() => {
     if (!webgl || !cont.current || !passi[0]) return;
     const ridotto = preferisceMovimentoRidotto();
     const c = new ControlloreMappa({
