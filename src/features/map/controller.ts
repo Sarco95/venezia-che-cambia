@@ -51,6 +51,9 @@ export interface OpzioniMappa {
   interattiva?: boolean;
   /** riduzione del movimento: niente dissolvenze né voli animati */
   ridotto: boolean;
+  /** esportazione: densità di pixel fissa e buffer conservato per leggere il canvas */
+  pixelRatio?: number;
+  conservaBuffer?: boolean;
 }
 
 export class ControlloreMappa {
@@ -89,6 +92,10 @@ export class ControlloreMappa {
       dragRotate: true,
       pitchWithRotate: false,
       touchPitch: false,
+      ...(o.pixelRatio ? { pixelRatio: o.pixelRatio } : {}),
+      ...(o.conservaBuffer
+        ? { canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true } }
+        : {}),
     });
     this.map.touchZoomRotate.enableRotation();
     this.pronta = new Promise((resolve) => {

@@ -817,3 +817,83 @@
   font-size: 0.78rem;
   color: var(--grafite);
 }
+
+/* Esportazione per i social */
+.esporta {
+  border-top: 1px solid var(--riga);
+  padding: var(--s4) 0;
+  margin-bottom: var(--s5);
+}
+.esporta summary {
+  font-family: var(--serif);
+  font-size: var(--t1);
+  font-variation-settings: 'opsz' 30;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.esporta summary:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.esporta__etichetta {
+  margin: var(--s4) 0 0;
+  color: var(--verde-barena);
+  font-size: 0.85rem;
+}
+.esporta__titolo input {
+  width: 100%;
+  font: inherit;
+  padding: var(--s2);
+  background: var(--antracite);
+  color: var(--carta);
+  border: 1px solid var(--riga);
+}
+.esporta .nota {
+  color: var(--grafite);
+  font-size: 0.85rem;
+}
+.esporta__azioni {
+  display: flex;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s4);
+  font: inherit;
+  background: var(--ocra);
+  color: var(--antracite);
+  border: 1px solid var(--ocra);
+  cursor: pointer;
+  text-decoration: none;
+}
+.bottone:hover {
+  background: var(--carta);
+  border-color: var(--carta);
+}
+.bottone:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+.bottone:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+.bottone--secondario {
+  background: transparent;
+  color: var(--carta);
+  border-color: var(--riga);
+}
+.esporta__stato {
+  min-height: 1.5em;
+  font-size: 0.9rem;
+}
+.esporta__titolo {
+  display: grid;
+  width: 100%;
+  margin-top: var(--s4);
+}

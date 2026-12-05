@@ -23,6 +23,7 @@ import PannelloCambiamenti, {
   type SceltaCambiamento,
 } from '../analytics/PannelloCambiamenti';
 import type { ProdottoCambiamento, SeriePopolazioneQuartiere } from '../analytics/tipi';
+import PannelloEsporta from '../export/PannelloEsporta';
 import Ricerca, { type VoceIndice } from '../search/Ricerca';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './atlante.css';
@@ -389,6 +390,21 @@ export default function Atlante({
               Affiancato
             </label>
           </fieldset>
+        )}
+        {stato.modalita === 'esplora' && (
+          <PannelloEsporta
+            key={layer.id}
+            layer={layer}
+            anno={stato.anno}
+            vista={() => mapA?.vista() ?? null}
+            latoVista={() => {
+              const el = contA.current;
+              return el ? Math.min(el.clientWidth, el.clientHeight) : 800;
+            }}
+            basemap={basemap}
+            territori={territori}
+            attribuzioneBase={attribuzioneBase}
+          />
         )}
         <p className="atlante__descrizione">{layer.descrizione}</p>
       </aside>

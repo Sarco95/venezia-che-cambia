@@ -31,6 +31,28 @@ const STATO = {
   trasformato: 'Trasformato',
   'in attesa': 'In attesa di un nuovo uso',
 } as const;
+const MESI: Record<string, string> = {
+  January: 'gennaio',
+  February: 'febbraio',
+  March: 'marzo',
+  April: 'aprile',
+  May: 'maggio',
+  June: 'giugno',
+  July: 'luglio',
+  August: 'agosto',
+  September: 'settembre',
+  October: 'ottobre',
+  November: 'novembre',
+  December: 'dicembre',
+};
+/** Data dello scatto come la riporta Commons, in italiano e senza l'ora. */
+const dataScatto = (s?: string | null) => {
+  if (!s) return null;
+  const d = s.replace(/^Taken on\s+/i, '').replace(/\s+\d{1,2}:\d{2}(:\d{2})?$/, '');
+  const iso = d.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (iso) return `${Number(iso[3])} ${Object.values(MESI)[Number(iso[2]) - 1]} ${iso[1]}`;
+  return d.replace(/[A-Z][a-z]+/g, (m) => MESI[m] ?? m);
+};
 const osm = (lat: number, lng: number) =>
   `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`;
 ---
@@ -69,7 +91,7 @@ const osm = (lat: number, lng: number) =>
                 />
                 <figcaption>
                   {img.autore}
-                  {img.data ? `, ${img.data}` : ''}.{' '}
+                  {dataScatto(img.data) ? `, ${dataScatto(img.data)}` : ''}.{' '}
                   {img.url_licenza ? (
                     <a href={img.url_licenza} rel="noopener license">
                       {img.licenza}
