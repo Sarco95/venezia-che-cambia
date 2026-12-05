@@ -1,5 +1,5 @@
 {
- "eseguito_il": "2026-12-05T00:18:55.148632+00:00",
+ "eseguito_il": "2026-12-05T00:44:53.728066+00:00",
  "passi": [
   {
    "passo": "confine_comune",
@@ -191,6 +191,12 @@
    "passo": "tile_ghsl",
    "esito": "ok",
    "istanti": 12
+  },
+  {
+   "passo": "griglia_ghsl",
+   "esito": "ok",
+   "celle": 41803,
+   "kb": 97
   },
   {
    "passo": "ghsl_age",
