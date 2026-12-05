@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generato_il": "2026-12-04T23:50:13+00:00",
- "build_id": "47448775671",
+ "generato_il": "2026-12-05T00:18:55+00:00",
+ "build_id": "47452152397",
  "fonti": [
   {
    "id": "ghsl-built-s",
@@ -93,7 +93,7 @@
    "url_licenza": "https://www.comune.venezia.it/it/content/statistica-statistiche-popolazione-0",
    "periodo": "1871–2025 (zone); 1997–2025 (quartieri); 2001–2025 (località)",
    "note": "Popolazione anagrafica, non censuaria (1871–1936 di fonte censuaria). File caricati a mano: il sito comunale blocca i download automatici.",
-   "acquisito_il": "2026-12-04",
+   "acquisito_il": "2026-12-05",
    "stato": "acquisita e validata"
   },
   {
@@ -125,6 +125,20 @@
    "stato": "acquisita e validata"
   },
   {
+   "id": "istat-basi-2011",
+   "nome": "Aree subcomunali 2011",
+   "ente": "Istat",
+   "url_pagina": "https://www.istat.it/notizia/basi-territoriali-e-variabili-censuarie/",
+   "licenza": "CC BY 4.0",
+   "attribuzione": "Fonte: Istat",
+   "redistribuibile": true,
+   "url_download": "https://www.istat.it/storage/cartografia/basi_territoriali/aree-subcomunali-xls-shp/ASC2011_WGS84.zip",
+   "url_licenza": "https://www.istat.it/note-legali/",
+   "periodo": "censimento 2011",
+   "acquisito_il": "2026-12-04",
+   "stato": "acquisita e validata"
+  },
+  {
    "id": "landsat",
    "nome": "Landsat Collection 2 Level-2, riflettanza di superficie (Landsat 5, 8, 9)",
    "ente": "NASA / U.S. Geological Survey; distribuzione Microsoft Planetary Computer",
@@ -136,7 +150,7 @@
    "url_licenza": "https://www.usgs.gov/information-policies-and-instructions/crediting-usgs",
    "periodo": "scene estive 1984–2026",
    "note": "Una scena per anno, scelta per minima nuvolosità misurata nel riquadro del Comune.",
-   "acquisito_il": "2026-12-04",
+   "acquisito_il": "2026-12-05",
    "stato": "acquisita e validata"
   },
   {
@@ -150,7 +164,7 @@
    "url_download": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a",
    "url_licenza": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
    "periodo": "scene estive 2017–2026",
-   "acquisito_il": "2026-12-04",
+   "acquisito_il": "2026-12-05",
    "stato": "acquisita e validata"
   },
   {
@@ -164,7 +178,7 @@
    "url_download": "https://build.protomaps.com/",
    "url_licenza": "https://opendatacommons.org/licenses/odbl/1-0/",
    "periodo": "stato attuale alla data di acquisizione",
-   "acquisito_il": "2026-12-04",
+   "acquisito_il": "2026-12-05",
    "stato": "acquisita e validata"
   }
  ],
@@ -675,6 +689,7 @@
  ],
  "indicatori": "indicatori.json",
  "territori": "territori.geojson",
+ "cambiamenti": "cambiamenti/indice.json",
  "basemap": {
   "sorgente": "base/osm-venezia.pmtiles",
   "attribuzione": "© OpenStreetMap contributors (ODbL), build Protomaps 20261203",
