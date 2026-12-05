@@ -1,5 +1,17 @@
 # CHANGELOG.md
 
+## 0.2.0 — 5 dicembre 2026
+### Dati
+- Macchina del tempo satellitare: Landsat 1990–2026 (30 m) e Sentinel-2 2017–2026 (10 m).
+- Prodotti di variazione: GHSL tra epoche osservate, transizioni CCS entro serie omogenee.
+- Residenti per quartiere 1997–2025 e per località 2001–2025; statistiche GHSL e CCS per quartiere.
+- Griglia GHSL per la misura di aree; immagini d'archivio Commons con licenza verificata.
+### Sito
+- «Che cosa è cambiato?», ricerca locale, «Misura un'area», esportazione PNG e video.
+- Sei storie a scorrimento; capitoli 04, 05 e 06.
+- Correzione: mappe ridotte a 300 px quando l'ordine dei CSS cambiava.
+- Test: 28 unitari, 9 pipeline, 46 end-to-end (2 saltati su mobile per scelta) con axe.
+
 ## 0.1.0 — 4 dicembre 2026
 Prima versione funzionante, non ancora pubblicata.
 

@@ -1,24 +1,28 @@
-# TEST_REPORT.md — 4 dicembre 2026
+# TEST_REPORT.md — 5 dicembre 2026
 
-Ambiente: build di produzione (`astro build` + `astro preview`), Chrome for Testing 158 con
-WebGL software (SwiftShader). Dati reali pubblicati dal run 47404120507.
+Ambiente: build di produzione (`astro build` + `astro preview`), Chrome con WebGL software
+(SwiftShader). Dati reali pubblicati dalla pipeline (griglia GHSL compresa).
 
 | Suite | Strumento | Esito |
 |---|---|---|
-| Lint e formattazione | ESLint 10 (typescript-eslint strict, react-hooks), Prettier | 0 errori |
-| Tipi | `astro check`, TypeScript 5.9 `strictest` | 0 errori, 0 avvisi |
-| Unitari | Vitest: timeline, stato/URL, formattazione, manifest, confronto | 21/21 |
-| Pipeline | pytest: path traversal, HTML al posto di ZIP/CSV, natura GHSL, coerenza manifest, somme municipalità, coerenza stock/flussi ISPRA | 9/9 |
-| End-to-end | Playwright, desktop 1440×900 e mobile 390×844 | 30/30 (anche in CI su GitHub) |
-| Accessibilità | axe-core (WCAG 2.0/2.1/2.2 A e AA) su 7 pagine × 2 viewport | 0 violazioni |
-| Sicurezza dipendenze | `npm audit` | 0 vulnerabilità |
+| Lint e formattazione | ESLint, Prettier | 0 errori |
+| Tipi | `astro check`, TypeScript `strictest` | 0 errori, 0 avvisi |
+| Unitari | Vitest: timeline, stato/URL, formattazione, manifest, confronto, esportazione, misura di aree | 28/28 |
+| Pipeline | pytest | 9/9 |
+| End-to-end | Playwright, desktop 1440×900 e mobile 390×844 | 46/46, 2 saltati (esportazione e disegno solo desktop) |
+| Accessibilità | axe-core (WCAG 2.2 AA) su 12 pagine × 2 viewport | 0 violazioni |
+| Sicurezza dipendenze | `npm audit --omit=dev` | 0 vulnerabilità |
+
+Verifiche manuali di questa sessione: video MP4 1080×1080 di 20 s generato nel browser (h264,
+30 fps, 19,998 s), PNG 1080×1920; screenshot di storie, cambiamenti, misura di un'area.
 
 ## Coperto dai test e2e
 Homepage e salto dell'introduzione (e mancata ripetizione alla seconda visita); apertura mappa;
 cambio d'anno da tastiera; natura del dato nel cartiglio (osservato/interpolato/proiezione);
 URL condivisibile; riproduzione, pausa, stop, loop, velocità; confronto prima/dopo con due mappe
 e tendina da tastiera; confronto affiancato; cambio di livello; schede territoriali; confronto tra
-territori; risposta 206 alle richieste Range sui PMTiles; overflow orizzontale; console senza errori.
+territori; storie (fonti citate esistenti, lettura senza mappa); capitoli 04–06; «Che cosa è
+cambiato?»; esportazione PNG reale; misura di un'area; altezza della mappa; risposta 206 alle richieste Range sui PMTiles; overflow orizzontale; console senza errori.
 
 ## Non ancora coperto
 - Durata 60 s (solo 20 s e velocità 2× testate), perdita di connessione, indisponibilità di una

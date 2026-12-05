@@ -1,27 +1,34 @@
 # KNOWN_LIMITATIONS.md
 
 ## Dati
-- **Nessuna fotografia aerea storica nella mappa**: le ortofoto regionali non sono riutilizzabili;
-  i fotogrammi aperti (voli regionali 1978–2013) non sono ortorettificati e non sono ancora acquisiti.
-  La «macchina del tempo» per immagini richiede Landsat/Sentinel-2 (da acquisire).
+- **Nessuna fotografia aerea storica**: le ortofoto regionali (AGEA, TerraItaly) non sono
+  riutilizzabili; i voli regionali sul Comune (`rv:1982veneziabn`, `rv:1982veneziacol`,
+  `rv:1983venezia`, `rv:1994venezia`, `rv:1999venezia`) sono solo indici di fotogrammi su stampa,
+  senza immagini scaricabili né licenza dichiarata (verifica WFS del 5/12/2026; il server regionale
+  non risponde ai runner GitHub).
+- **Satellite**: nessuna scena Landsat estiva adeguata per il 1984, il 2005 e il 2010 nemmeno con
+  gli anni vicini (1985–86, 2003–06, 2008–11) e la stagione 15 maggio–15 settembre; quegli anni
+  mancano dalla macchina del tempo. La risoluzione è 30 m (Landsat) o 10 m (Sentinel-2): marea,
+  torbidità e stagione cambiano l'aspetto della laguna da una scena all'altra.
 - **GHSL a 100 m**: non mostra singoli edifici; sottostima il tessuto minuto di Venezia insulare;
-  solo 1975, 1990, 2000 sono osservati.
-- **Copertura del suolo**: cambi di metodo nel 2007 e dal 2021; i confronti sono affidabili solo
-  entro la serie 2012–2020 e entro 2021–2023.
-- **ISPRA**: stock 2006–2024 ricavati dai flussi netti dell'edizione 2026 (identità contabile);
-  denominatore ISPRA (416,78 km²) diverso da quello Istat usato altrove (418,03 km²).
-- **Popolazione**: le serie anagrafiche comunali non sono ancora caricate (sito protetto da anti-bot);
-  il capitolo 03 è sospeso. GHS-POP non è mostrato come popolazione.
-- **Quartieri**: nessun confine ufficiale riutilizzabile trovato; le schede sono per municipalità.
-- **Laguna**: l'Atlante della Laguna non è raggiungibile dai runner; il capitolo 05 è sospeso.
-- **Superfici**: le densità usano la superficie amministrativa (laguna compresa).
-
-## Funzioni non ancora realizzate
-Modalità «Che cosa è cambiato?» (mappe differenziali), selezione personalizzata di un'area,
-ricerca di indirizzi, esportazione di immagini e animazioni, motore delle storie in
-scrollytelling, capitoli 03–06, archivio partecipato. Nessuna di queste è mostrata nell'interfaccia.
+  solo 1975, 1990 e 2000 sono osservati. La mappa delle variazioni copre anche i comuni vicini,
+  ma le quantità riguardano solo il Comune.
+- **Copertura del suolo**: cambi di metodo nel 2007 e dal 2021; confronti solo entro 2012–2020 e
+  2021–2023.
+- **ISPRA**: stock 2006–2024 ricavati dai flussi netti; denominatore diverso da quello Istat.
+- **Quartieri**: 12 poligoni Istat 2011; il quartiere 7 delle serie comunali (Cavallino-Treporti)
+  è comune autonomo dal 2 aprile 1999 ed è escluso. Lido-Pellestrina ha superficie diversa tra
+  2011 e 2021: la differenza è dichiarata, la causa non è documentata.
+- **Laguna**: nessuna cartografia delle barene con licenza aperta; le serie morfologiche vengono da
+  studi diversi e non sono messe in un'unica serie.
+- **SIN di Porto Marghera**: si mostra il perimetro come ambito amministrativo; non esistono nel
+  sito dati sulle aree effettivamente contaminate o bonificate.
+- **Misura di un'area**: solo superficie edificata GHSL, metodo del centro della cella, almeno 20
+  celle; nessuna stima di popolazione. Il disegno richiede mouse o tocco; con la tastiera si
+  usano i territori della ricerca.
 
 ## Tecnici
-- Atlante: prestazioni misurate solo con WebGL software (vedi PERFORMANCE_REPORT.md).
-- Le graduazioni delle coordinate si nascondono quando la mappa è ruotata (non sarebbero esatte).
-- In modalità confronto il righello del tempo è sostituito dai due selettori di anno.
+- Il video si registra in tempo reale: la scheda deve restare in primo piano. Il formato è MP4 dove
+  il browser lo supporta, altrimenti WebM.
+- Prestazioni misurate solo con WebGL software (PERFORMANCE_REPORT.md).
+- Le graduazioni delle coordinate si nascondono quando la mappa è ruotata.

@@ -86,10 +86,16 @@ checksum SHA-256, è in `data/manifests/sources.json`.
 | Copernicus CLMS (CORINE, Urban Atlas, HRL) | Download con account (EU Login/CDSE); da valutare con la proprietaria |
 | USGS Landsat su AWS | Bucket a pagamento per il richiedente (requester-pays) |
 
+## Acquisite nella seconda sessione
+- Landsat Collection 2 L2 (Planetary Computer) e Sentinel-2 L2A (Earth Search): acquisite, scene
+  documentate nel ramo `pipeline-reports` (`satellite-scenes.json`).
+- Voli regionali 1982–1999 sul Comune: esclusi (solo indice di fotogrammi su stampa, senza licenza).
+- Fonti delle storie e dei capitoli 04–06: elencate, con numero di pagina dove disponibile, nel
+  frontmatter di ogni storia (`src/content/storie/*.md`), in `src/content/archivio.ts` e nelle
+  schede di ricerca `research/storie/`. Conflitti tra fonti dichiarati nelle pagine.
+- Immagini d'archivio: Wikimedia Commons, licenza (pubblico dominio, CC BY-SA 3.0/4.0) e autore
+  letti dalla API a ogni aggiornamento (`scripts/etl/immagini.py`, `public/images/archivio/indice.json`).
+
 ## Fonti candidate (non ancora acquisite)
-- Landsat Collection 2 L2 tramite Microsoft Planetary Computer (STAC anonimo, token SAS gratuito):
-  immagini dal 1984 per la «macchina del tempo» a 30 m. Verificato raggiungibile.
-- Sentinel-2 L2A tramite Earth Search (Element84, anonimo): immagini a 10 m dal 2015.
-- Atlante della Laguna (CNR-ISMAR, `cigno.ve.ismar.cnr.it`): non raggiungibile dai runner.
-- Fonti storiche per i capitoli 04–06 e per le storie: Insula Quaderni (San Giuliano, Sant'Elena),
-  Masterplan Castelvecchio (ex Umberto I), Regione Veneto su SIN Porto Marghera.
+- Atlante della Laguna (CNR-ISMAR, `cigno.ve.ismar.cnr.it`): non raggiungibile, licenza non dichiarata.
+- Batimetria multibeam 2013 di canali e bocche (IEDA, CC BY 4.0): utile per il capitolo 05.
