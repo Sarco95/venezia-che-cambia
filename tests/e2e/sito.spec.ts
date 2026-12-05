@@ -32,6 +32,15 @@ test('atlante: mappa, cambio anno, cartiglio e URL condivisibile', async ({ page
   page.on('requestfailed', (r) => falliti.push(`${r.url()} ${r.failure()?.errorText}`));
   await page.goto('/atlante/#l=edificato-ghsl&a=1975');
   await expect(page.locator('.maplibregl-canvas')).toBeVisible();
+  // la mappa occupa tutto il foglio (regressione: l'ordine dei CSS la riduceva a 300 px)
+  const altezza = (s: string) =>
+    page
+      .locator(s)
+      .first()
+      .evaluate((e) => e.getBoundingClientRect().height);
+  expect(await altezza('.maplibregl-canvas')).toBeGreaterThan(
+    (await altezza('.atlante__mappe')) - 2,
+  );
   const cartiglio = page.getByRole('region', { name: /Cartiglio/ });
   await expect(cartiglio.locator('.cartiglio__anno')).toHaveText('1975');
   await expect(cartiglio).toContainText('Dato osservato');
@@ -86,7 +95,7 @@ test('atlante: cambio di livello', async ({ page }) => {
 
 test('schede territoriali e confronto', async ({ page }) => {
   await page.goto('/territori/');
-  await page.getByRole('link', { name: 'Marghera' }).click();
+  await page.locator('a[href="/territori/m6/"]').first().click();
   await expect(page.getByRole('heading', { level: 1, name: 'Marghera' })).toBeVisible();
   await expect(page.getByText('Residenti al censimento 2021')).toBeVisible();
   await page.goto('/territori/confronta/');
@@ -116,6 +125,11 @@ for (const percorso of [
   '/progetto/',
   '/trasformazioni/la-citta-costruita/',
   '/trasformazioni/la-citta-delle-persone/',
+  '/trasformazioni/la-citta-che-produce/',
+  '/trasformazioni/la-laguna-che-cambia/',
+  '/trasformazioni/la-citta-scomparsa/',
+  '/storie/',
+  '/storie/porto-marghera/',
 ]) {
   test(`accessibilità ${percorso}`, async ({ page }) => {
     await page.goto(percorso);
@@ -134,8 +148,64 @@ for (const percorso of [
   });
 }
 
+test('storie: testo completo, fonti e lettura senza mappa', async ({ page }) => {
+  const errori = erroriConsole(page);
+  await page.goto('/storie/');
+  await expect(page.getByRole('link', { name: /Una laguna ridisegnata/ })).toBeVisible();
+  await page.goto('/storie/una-laguna-ridisegnata/');
+  // ogni passo è nel HTML e rimanda a fonti esistenti
+  const passi = page.locator('[data-passo]');
+  expect(await passi.count()).toBeGreaterThanOrEqual(3);
+  for (const href of await page
+    .locator('.passo__nota a')
+    .evaluateAll((a) => a.map((x) => x.getAttribute('href')))) {
+    await expect(page.locator(href as string)).toHaveCount(1);
+  }
+  await expect(page.locator('.storia__mappa .maplibregl-canvas')).toBeVisible();
+  await page.getByRole('button', { name: 'Leggi senza mappa' }).click();
+  await expect(page.locator('.storia__mappa')).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Mostra la mappa' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  expect(errori.filter((e) => !/WebGL|GPU|swiftshader/i.test(e))).toEqual([]);
+});
+
+test('che cosa è cambiato: quantità per territorio', async ({ page, isMobile }) => {
+  await page.goto('/atlante/#m=cambiamenti');
+  if (isMobile) await page.getByRole('button', { name: 'Livelli' }).click();
+  await expect(page.getByText(/ettari|ha\b/).first()).toBeVisible();
+});
+
+test('esportazione: genera una vera immagine PNG', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'esportazione verificata sul desktop');
+  test.setTimeout(150_000);
+  await page.goto('/atlante/#l=edificato-ghsl&a=2000');
+  await expect(page.locator('.maplibregl-canvas')).toBeVisible();
+  await page.getByRole('button', { name: 'Livelli' }).click();
+  await page.getByText('Esporta immagine o video').click();
+  await page.getByLabel('Quadrato 1:1').check();
+  await page.getByRole('button', { name: 'Crea il file' }).click();
+  const link = page.getByRole('link', { name: /Scarica: Immagine PNG/ });
+  await expect(link).toBeVisible({ timeout: 90_000 });
+  const [d] = await Promise.all([page.waitForEvent('download'), link.click()]);
+  expect(d.suggestedFilename()).toBe('venezia-che-cambia_edificato-ghsl_2000_1x1.png');
+  const percorso = await d.path();
+  const { readFile } = await import('node:fs/promises');
+  const b = await readFile(percorso);
+  expect(b.subarray(1, 4).toString()).toBe('PNG');
+  expect(b.readUInt32BE(16)).toBe(1080);
+});
+
 test('nessun overflow orizzontale', async ({ page }) => {
-  for (const p of ['/', '/territori/', '/metodologia/', '/trasformazioni/la-terra-che-scompare/']) {
+  for (const p of [
+    '/',
+    '/territori/',
+    '/metodologia/',
+    '/trasformazioni/la-terra-che-scompare/',
+    '/trasformazioni/la-citta-scomparsa/',
+    '/storie/i-vuoti-della-citta/',
+  ]) {
     await page.goto(p);
     const over = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

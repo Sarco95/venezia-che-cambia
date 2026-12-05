@@ -261,6 +261,14 @@ const etichettaLayer = (id?: string, anno?: number) => {
     color: var(--inchiostro-2);
     margin: 0;
   }
+  /* riferimenti numerici: bersaglio di almeno 24 px (WCAG 2.5.8) */
+  .passo__nota a {
+    display: inline-block;
+    min-width: 24px;
+    min-height: 24px;
+    line-height: 24px;
+    text-align: center;
+  }
 
   .storia--solo-testo .storia__corpo {
     grid-template-columns: 1fr;

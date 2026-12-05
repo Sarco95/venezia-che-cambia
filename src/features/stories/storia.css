@@ -5,7 +5,8 @@
   height: 100%;
   background: var(--antracite);
 }
-.storia-mappa__canvas {
+/* specificità doppia: maplibregl-map imposta position: relative sullo stesso elemento */
+.storia-mappa .storia-mappa__canvas {
   position: absolute;
   inset: 0;
 }

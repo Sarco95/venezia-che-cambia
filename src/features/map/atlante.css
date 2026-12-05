@@ -53,11 +53,11 @@
   gap: 2px;
   background: var(--riga);
 }
-.atlante__mappa {
+.atlante__mappe > .atlante__mappa {
   position: absolute;
   inset: 0;
 }
-.atlante--affiancato .atlante__mappa {
+.atlante--affiancato .atlante__mappe > .atlante__mappa {
   position: relative;
   inset: auto;
 }

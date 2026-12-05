@@ -207,6 +207,11 @@ export function componi(
   g.fillStyle = C.carta;
   g.font = `600 ${Math.round(S * 0.026)}px ${SERIF}`;
   g.fillText('Venezia che cambia', m, Math.round(hTesta * 0.42));
+  const sito = window.location.host;
+  g.font = `400 ${Math.round(S * 0.018)}px ${SANS}`;
+  g.fillStyle = C.grafite;
+  g.fillText(sito, W - m - g.measureText(sito).width, Math.round(hTesta * 0.42));
+  g.fillStyle = C.carta;
   g.font = `600 ${Math.round(S * 0.034)}px ${SANS}`;
   const titolo = righe(g, ctx.titolo, W - 2 * m)[0] ?? '';
   g.fillText(titolo, m, Math.round(hTesta * 0.82));
@@ -297,8 +302,6 @@ export function componi(
     y += corpo * 2.6;
   } else {
     y += corpo * 0.2;
-    g.fillStyle = C.carta;
-    g.fillText('Colori naturali', x0 + pad + g.measureText(leg.titolo).width + corpo, y);
   }
   // righello degli anni documentati (solo video e serie)
   if (anni.length > 1) {
@@ -336,13 +339,6 @@ export function componi(
   g.font = `400 ${fs}px ${SANS}`;
   const rr = righe(g, attr, W - 2 * m).slice(0, 2);
   rr.forEach((r, k) => g.fillText(r, m, H - hFonti + fs * 1.6 + k * fs * 1.35));
-  g.fillStyle = C.grafite;
-  const sito = window.location.host;
-  g.fillText(
-    sito,
-    W - m - g.measureText(sito).width,
-    H - hFonti + fs * 1.6 + (rr.length > 1 ? 0 : fs * 1.35),
-  );
 }
 
 export async function caricaFont(): Promise<void> {
