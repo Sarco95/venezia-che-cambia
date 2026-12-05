@@ -1,0 +1,67 @@
+{
+ "molino-stucky": {
+  "titolo": "File:Molino_Stucky_2003_burning.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Molino_Stucky_2003_burning.JPG",
+  "autore": "Godromil",
+  "licenza": "Public domain",
+  "url_licenza": null,
+  "data": "Taken on 15 April 2003",
+  "descrizione": "Molino Stucky (Venice) during April 2003 fire.",
+  "attribuzione_richiesta": false,
+  "file": "/images/archivio/molino-stucky.webp",
+  "larghezza": 1600,
+  "altezza": 1200
+ },
+ "fenice-1837": {
+  "titolo": "File:Interior_of_La_Fenice_in_1837._Original_at_Museo_Correr.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Interior_of_La_Fenice_in_1837._Original_at_Museo_Correr.jpg",
+  "autore": "autore non indicato",
+  "licenza": "Public domain",
+  "url_licenza": null,
+  "data": null,
+  "descrizione": null,
+  "attribuzione_richiesta": false,
+  "file": "/images/archivio/fenice-1837.webp",
+  "larghezza": 1600,
+  "altezza": 1080
+ },
+ "gasometri": {
+  "titolo": "File:Gasometers_near_s_francesco_della_vigna.JPG",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Gasometers_near_s_francesco_della_vigna.JPG",
+  "autore": "Abxbay",
+  "licenza": "CC BY-SA 3.0",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/3.0",
+  "data": "2012-08-13",
+  "descrizione": "Gasometers near s francesco della vigna",
+  "attribuzione_richiesta": true,
+  "file": "/images/archivio/gasometri.webp",
+  "larghezza": 1600,
+  "altezza": 1200
+ },
+ "manifattura-tabacchi": {
+  "titolo": "File:Manuf_tabacchi_venezia.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Manuf_tabacchi_venezia.jpg",
+  "autore": "Abxbay",
+  "licenza": "CC BY-SA 4.0",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+  "data": "2019-08-14 11:59:15",
+  "descrizione": "Manifattura Tabacchi in Venice",
+  "attribuzione_richiesta": true,
+  "file": "/images/archivio/manifattura-tabacchi.webp",
+  "larghezza": 1600,
+  "altezza": 548
+ },
+ "ex-saffa": {
+  "titolo": "File:Cannaregio_-_Campo_Saffa_-_Pozzo_-_Venezia.jpg",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cannaregio_-_Campo_Saffa_-_Pozzo_-_Venezia.jpg",
+  "autore": "Didier Descouens",
+  "licenza": "CC BY-SA 4.0",
+  "url_licenza": "https://creativecommons.org/licenses/by-sa/4.0",
+  "data": "Taken on 4 May 2009",
+  "descrizione": "Well, in Campo Saffa, Cannaregio district in Venice.",
+  "attribuzione_richiesta": true,
+  "file": "/images/archivio/ex-saffa.webp",
+  "larghezza": 1600,
+  "altezza": 964
+ }
+}
