@@ -1,5 +1,5 @@
 {
- "eseguito_il": "2026-12-05T00:06:22.919764+00:00",
+ "eseguito_il": "2026-12-05T00:18:55.148632+00:00",
  "passi": [
   {
    "passo": "confine_comune",
@@ -446,31 +446,13 @@
     "sentinel-2:2020": "sentinel-2b 2020-06-22 nuvole 0.0%",
     "sentinel-2:2023": "sentinel-2b 2023-06-17 nuvole 0.005%",
     "sentinel-2:2025": "sentinel-2b 2025-06-26 nuvole 0.001%",
-    "sentinel-2:2026": "sentinel-2c 2026-08-05 nuvole 0.002%",
-    "landsat:2003": "landsat-5 2003-08-08 nuvole 0.014%",
-    "landsat:2009": "landsat-5 2009-08-24 nuvole 0.012%"
+    "sentinel-2:2026": "sentinel-2c 2026-08-05 nuvole 0.002%"
    },
    "escluse": {
     "landsat:1984": "nessuna scena adeguata",
-    "landsat:2005": "sostituita",
-    "landsat:2010": "sostituita"
+    "landsat:2005": "nessuna scena adeguata",
+    "landsat:2010": "nessuna scena adeguata"
    }
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "LT05_L2SP_192028_20030808_02_T1",
-   "pixel": 1810680,
-   "validi_pct": 100.0,
-   "risoluzione_m": 30.0
-  },
-  {
-   "passo": "satellite_resa",
-   "esito": "ok",
-   "scena": "LT05_L2SP_192028_20090824_02_T2",
-   "pixel": 1810680,
-   "validi_pct": 100.0,
-   "risoluzione_m": 30.0
   },
   {
    "passo": "satellite_tile",
@@ -479,8 +461,6 @@
     1990,
     1995,
     2000,
-    2003,
-    2009,
     2015,
     2020,
     2025,
