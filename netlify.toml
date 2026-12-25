@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22.23.5"
+  # indirizzo pubblico: URL canonici, Open Graph, sitemap
+  SITE_URL = "https://venezia-che-cambia.netlify.app"
 
 # Cache lunga per asset con hash e per i dati versionati
 [[headers]]
