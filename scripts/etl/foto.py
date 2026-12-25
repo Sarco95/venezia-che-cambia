@@ -52,9 +52,16 @@ def _get(url: str, tentativi: int = 4) -> bytes:
 
 
 def api(params: dict, base: str = API) -> dict:
-    q = urllib.parse.urlencode({**params, "format": "json", "formatversion": 2})
-    time.sleep(0.25)
-    return json.loads(_get(f"{base}?{q}"))
+    """Richiesta alla API con pause di cortesia; errori temporanei (limiti di frequenza) riprovati."""
+    q = urllib.parse.urlencode({**params, "format": "json", "formatversion": 2, "maxlag": 5})
+    for k in range(6):
+        time.sleep(0.6 + 2 * k * k)
+        r = json.loads(_get(f"{base}?{q}"))
+        if "error" not in r:
+            r.setdefault("query", {})
+            return r
+        print("  API:", r["error"].get("code"), r["error"].get("info", "")[:120], flush=True)
+    raise RuntimeError(f"API non disponibile: {r['error']}")
 
 
 def testo(v: str | None) -> str:
@@ -68,11 +75,11 @@ def scopri(luoghi: list[dict]) -> dict:
     out: dict = {}
     for l in luoghi:
         r = api({"action": "query", "list": "search", "srnamespace": 14, "srsearch": l["termini"], "srlimit": 8})
-        cats = [h["title"] for h in r["query"]["search"]]
+        cats = [h["title"] for h in r["query"].get("search", [])]
         info = {}
         if cats:
             ci = api({"action": "query", "titles": "|".join(cats), "prop": "categoryinfo|pageprops", "ppprop": "wikibase_item"})
-            for p in ci["query"]["pages"]:
+            for p in ci["query"].get("pages", []):
                 info[p["title"]] = {
                     "file": p.get("categoryinfo", {}).get("files", 0),
                     "sottocategorie": p.get("categoryinfo", {}).get("subcats", 0),
@@ -88,7 +95,7 @@ def membri(cat: str, tipo: str, limite: int) -> list[str]:
     titoli, cont = [], {}
     while len(titoli) < limite:
         r = api({"action": "query", "list": "categorymembers", "cmtitle": cat, "cmtype": tipo, "cmlimit": 200, **cont})
-        titoli += [m["title"] for m in r["query"]["categorymembers"]]
+        titoli += [m["title"] for m in r["query"].get("categorymembers", [])]
         if "continue" not in r:
             break
         cont = r["continue"]
