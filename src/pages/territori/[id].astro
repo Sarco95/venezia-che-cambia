@@ -343,7 +343,6 @@ const locUltimo = locAnni[locAnni.length - 1];
   h1 {
     font-size: clamp(2.4rem, 10vw, var(--t6));
     hyphens: auto;
-    font-variation-settings: 'opsz' 96;
   }
   .sotto {
     color: var(--inchiostro-2);
@@ -366,8 +365,9 @@ const locUltimo = locAnni[locAnni.length - 1];
     margin: var(--s1) 0 0;
   }
   .cifre dd.num {
+    font-stretch: var(--stretto);
+    font-weight: 760;
     font-family: var(--serif);
-    font-variation-settings: 'opsz' 72;
     font-size: var(--t3);
     line-height: 1.1;
     font-variant-numeric: lining-nums proportional-nums;
@@ -381,7 +381,6 @@ const locUltimo = locAnni[locAnni.length - 1];
   }
   h2 {
     font-size: var(--t4);
-    font-variation-settings: 'opsz' 60;
     margin-bottom: var(--s5);
   }
   .avvertenza {

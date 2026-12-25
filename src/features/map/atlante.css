@@ -161,8 +161,9 @@
   padding: var(--s3) var(--s4) var(--s3);
 }
 .cartiglio__anno {
+  font-stretch: var(--stretto);
+  font-weight: 760;
   font-family: var(--serif);
-  font-variation-settings: 'opsz' 96;
   font-size: clamp(2.6rem, 6vw, 4.4rem);
   line-height: 0.95;
   color: var(--ocra);
@@ -441,9 +442,9 @@
 }
 .livelli legend,
 .modalita legend {
+  font-weight: 620;
   font-family: var(--serif);
   font-size: var(--t1);
-  font-variation-settings: 'opsz' 30;
   margin-bottom: var(--s3);
   padding: 0;
 }
@@ -700,9 +701,10 @@
   font-size: 0.82rem;
 }
 .cifre-cambio dd {
+  font-stretch: var(--stretto);
+  font-weight: 760;
   margin: 0;
   font-family: var(--serif);
-  font-variation-settings: 'opsz' 72;
   font-size: 1.9rem;
   line-height: 1.05;
 }
@@ -773,10 +775,10 @@
   margin-bottom: var(--s5);
 }
 .ricerca__etichetta {
+  font-weight: 620;
   display: block;
   font-family: var(--serif);
   font-size: var(--t1);
-  font-variation-settings: 'opsz' 30;
   margin-bottom: var(--s2);
 }
 .ricerca input {
@@ -825,9 +827,9 @@
   margin-bottom: var(--s5);
 }
 .esporta summary {
+  font-weight: 620;
   font-family: var(--serif);
   font-size: var(--t1);
-  font-variation-settings: 'opsz' 30;
   cursor: pointer;
   min-height: 44px;
   display: flex;
@@ -907,7 +909,6 @@
 .area__titolo {
   font-family: var(--serif);
   font-size: var(--t1);
-  font-variation-settings: 'opsz' 30;
   font-weight: 400;
   margin: 0 0 var(--s3);
 }

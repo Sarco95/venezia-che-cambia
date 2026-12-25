@@ -174,15 +174,14 @@ const etichettaLayer = (id?: string, anno?: number) => {
   }
   h1 {
     font-size: clamp(2.3rem, 8vw, var(--t6));
-    font-variation-settings: 'opsz' 96;
     line-height: 1.02;
     hyphens: auto;
     margin-bottom: var(--s4);
   }
   .storia__sottotitolo {
+    font-weight: 620;
     font-family: var(--serif);
     font-size: var(--t2);
-    font-variation-settings: 'opsz' 40;
     color: var(--inchiostro-2);
     margin-bottom: var(--s5);
   }
@@ -241,8 +240,9 @@ const etichettaLayer = (id?: string, anno?: number) => {
     border-left-color: var(--ocra);
   }
   .passo__num {
+    font-stretch: var(--stretto);
+    font-weight: 760;
     font-family: var(--serif);
-    font-variation-settings: 'opsz' 96;
     font-size: var(--t3);
     line-height: 1;
     color: var(--inchiostro-2);
@@ -293,7 +293,6 @@ const etichettaLayer = (id?: string, anno?: number) => {
   }
   .storia__piede h2 {
     font-size: var(--t2);
-    font-variation-settings: 'opsz' 40;
     margin: var(--s6) 0 var(--s4);
   }
   .storia__avvertenze li,

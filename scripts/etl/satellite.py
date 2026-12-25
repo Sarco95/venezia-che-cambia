@@ -299,7 +299,15 @@ def tile(src: Path, dst: Path, maxzoom: int) -> None:
                     "--tile-size", "512", "--zoom-levels", f"8..{maxzoom}", "--silent", "-j", "2"], check=True)
 
 
-def immagine_home(src: Path, dst: Path) -> None:
+# Inquadrature delle immagini statiche (lon_min, lat_min, lon_max, lat_max, larghezza, altezza)
+INQUADRATURE = {
+    "": (12.16, 45.20, 12.62, 45.58, 1600, 1200),          # intero Comune
+    "_ampia": (12.17, 45.355, 12.50, 45.53, 2400, 1500),    # apertura su schermi larghi
+    "_verticale": (12.215, 45.30, 12.45, 45.53, 1200, 1800),  # apertura su telefono
+}
+
+
+def immagine_home(src: Path, dst: Path, inquadratura: str = "") -> None:
     """Immagine statica per l'apertura: stessa inquadratura per tutti gli anni (EPSG:3857)."""
     import numpy as np
     import rasterio
@@ -307,10 +315,10 @@ def immagine_home(src: Path, dst: Path) -> None:
     from rasterio.transform import from_bounds
     from rasterio.warp import Resampling, reproject, transform_bounds
 
-    W, H = 1600, 1200
-    b = transform_bounds("EPSG:4326", "EPSG:3857", 12.16, 45.20, 12.62, 45.58)
+    lo0, la0, lo1, la1, W, H = INQUADRATURE[inquadratura]
+    b = transform_bounds("EPSG:4326", "EPSG:3857", lo0, la0, lo1, la1)
     cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-    half_w = max(b[2] - b[0], (b[3] - b[1]) * W / H) / 2 * 1.04
+    half_w = max(b[2] - b[0], (b[3] - b[1]) * W / H) / 2 * (1.04 if not inquadratura else 1.0)
     half_h = half_w * H / W
     t = from_bounds(cx - half_w, cy - half_h, cx + half_w, cy + half_h, W, H)
     out = np.zeros((4, H, W), dtype=np.uint8)
@@ -319,7 +327,7 @@ def immagine_home(src: Path, dst: Path) -> None:
             reproject(rasterio.band(s, i + 1), out[i], dst_transform=t, dst_crs="EPSG:3857",
                       resampling=Resampling.bilinear)
     rgb = np.moveaxis(out[:3], 0, -1)
-    bg = np.array([21, 28, 32], dtype=np.uint8)
+    bg = np.array([10, 42, 48], dtype=np.uint8)
     a = (out[3] / 255.0)[..., None]
     img = (rgb * a + bg * (1 - a)).astype(np.uint8)
     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -386,8 +394,13 @@ def main(log) -> dict:
                                                        if k.startswith('sentinel-2') and v.get('esito') == 'scelta')):
             w = STAGING / "data" / "home" / f"sat_{sensore}_{anno}.webp"
             immagine_home(tif, w)
-            home.append({"anno": int(anno), "sensore": nome, "data": dt.strftime("%Y-%m-%d"),
-                         "file": f"home/{w.name}", "risoluzione_m": 30 if sensore == "landsat" else 10})
+            voce = {"anno": int(anno), "sensore": nome, "data": dt.strftime("%Y-%m-%d"),
+                    "file": f"home/{w.name}", "risoluzione_m": 30 if sensore == "landsat" else 10}
+            for suff in ("_ampia", "_verticale"):
+                wv = w.with_name(f"{w.stem}{suff}.webp")
+                immagine_home(tif, wv, suff)
+                voce[f"file{suff}"] = f"home/{wv.name}"
+            home.append(voce)
     (STAGING / "data" / "home").mkdir(parents=True, exist_ok=True)
     (STAGING / "data" / "home" / "sequenza_satellite.json").write_text(json.dumps(sorted(home, key=lambda x: x["anno"]), indent=1))
     log("satellite_tile", "ok", landsat=[i["anno"] for i in istanti["landsat"]],

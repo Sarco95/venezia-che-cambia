@@ -1,20 +1,20 @@
 /**
- * Stile cartografico «foglio di rilievo» costruito sullo schema Protomaps (OpenStreetMap).
+ * Stile cartografico costruito sullo schema Protomaps (OpenStreetMap).
  * Base scura e silenziosa: deve lasciare protagonisti i dati e le immagini.
  */
 import type { StyleSpecification, LayerSpecification } from 'maplibre-gl';
 
 export const COLORI_MAPPA = {
-  acqua: '#0f1d24',
-  terra: '#232c30',
-  verde: '#243029',
-  edifici: '#2c363a',
-  strade: '#3a464b',
-  stradePrincipali: '#55615f',
-  ferrovia: '#4a5459',
-  confine: '#9BC8C3',
-  testo: '#d8d0c1',
-  testoAlone: '#151C20',
+  acqua: '#071f24',
+  terra: '#12313a',
+  verde: '#153934',
+  edifici: '#1b3d45',
+  strade: '#2a4f58',
+  stradePrincipali: '#477079',
+  ferrovia: '#3a5c64',
+  confine: '#9FD3CB',
+  testo: '#d5e3df',
+  testoAlone: '#0A2A30',
 };
 
 const BASE = 'base';

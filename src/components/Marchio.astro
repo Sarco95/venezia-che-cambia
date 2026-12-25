@@ -1,37 +1,31 @@
 ---
-/** Marchio: due fogli di rilievo di date diverse sovrapposti; l'area comune è la differenza tra due tempi. */
+/**
+ * Marchio: nove celle da un ettaro. Sette erano già costruite, due lo sono diventate:
+ * il cambiamento misurato a celle, come nei dati del sito.
+ */
 interface Props {
   size?: number;
   class?: string;
 }
 const { size = 28, class: cls } = Astro.props;
+const celle = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+const nuove = new Set([5, 7]);
 ---
 
 <svg
   class={cls}
   width={size}
   height={size}
-  viewBox="0 0 32 32"
+  viewBox="0 0 30 30"
   aria-hidden="true"
   focusable="false"
 >
-  <rect
-    x="2.5"
-    y="6.5"
-    width="19"
-    height="19"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.6"
-  />
-  <rect
-    x="10.5"
-    y="2.5"
-    width="19"
-    height="19"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.6"
-  />
-  <rect x="10.5" y="6.5" width="11" height="15" fill="#D9AE72" />
+  {celle.map((k) => (
+    <circle
+      cx={5 + (k % 3) * 10}
+      cy={5 + Math.floor(k / 3) * 10}
+      r={nuove.has(k) ? 3.6 : 3}
+      fill={nuove.has(k) ? 'var(--ocra)' : 'currentColor'}
+    />
+  ))}
 </svg>

@@ -28,13 +28,14 @@ export const NATURA_ESPORTAZIONE: Record<Istante['natura'], string | null> = {
 };
 
 const C = {
-  antracite: '#151C20',
-  carta: '#F1E9DA',
-  ocra: '#D9AE72',
-  grafite: '#8B9599',
+  antracite: '#0A2A30',
+  carta: '#E3EBE7',
+  ocra: '#93A0FF',
+  grafite: '#93ABAF',
 };
-const SERIF = '"Bodoni Moda", Didot, Georgia, serif';
-const SANS = '"Source Sans 3", "Segoe UI", system-ui, sans-serif';
+// Archivo: il canvas accetta la larghezza come parola chiave di font-stretch nel font shorthand
+const SERIF = 'Archivo, "Arial Narrow", sans-serif';
+const SANS = 'Archivo, "Segoe UI", system-ui, sans-serif';
 
 /** Zoom della mappa di esportazione: stessa estensione sul lato corto della vista corrente. */
 export function zoomEsportazione(zoom: number, lato: number, latoVista: number): number {
@@ -202,10 +203,10 @@ export function componi(
 
   // intestazione: identità e titolo, su una fascia scura in alto
   const hTesta = Math.round(S * 0.13);
-  g.fillStyle = 'rgba(21,28,32,0.86)';
+  g.fillStyle = 'rgba(10,42,48,0.86)';
   g.fillRect(0, 0, W, hTesta);
   g.fillStyle = C.carta;
-  g.font = `600 ${Math.round(S * 0.026)}px ${SERIF}`;
+  g.font = `expanded 700 ${Math.round(S * 0.026)}px ${SERIF}`;
   g.fillText('Venezia che cambia', m, Math.round(hTesta * 0.42));
   const sito = window.location.host;
   g.font = `400 ${Math.round(S * 0.018)}px ${SANS}`;
@@ -243,14 +244,14 @@ export function componi(
     pad * 2 + hAnno + (natura ? corpo * 1.5 : 0) + (dettagli ? corpo * 1.5 : 0) + hLeg + hRighello;
   const x0 = m;
   const y0 = H - hFonti - m * 0.6 - hCart;
-  g.fillStyle = 'rgba(21,28,32,0.92)';
+  g.fillStyle = 'rgba(10,42,48,0.92)';
   g.fillRect(x0, y0, lc, hCart);
-  g.strokeStyle = 'rgba(241,233,218,0.5)';
+  g.strokeStyle = 'rgba(227,235,231,0.5)';
   g.lineWidth = 1;
   g.strokeRect(x0 + 0.5, y0 + 0.5, lc - 1, hCart - 1);
   let y = y0 + pad + hAnno * 0.86;
   g.fillStyle = C.ocra;
-  g.font = `500 ${hAnno}px ${SERIF}`;
+  g.font = `condensed 800 ${hAnno}px ${SERIF}`;
   g.fillText(String(ist?.etichetta ?? anno), x0 + pad, y);
   y += corpo * 0.6;
   g.font = `400 ${corpo}px ${SANS}`;
@@ -310,7 +311,7 @@ export function componi(
     const ry = y0 + hCart - pad - corpo * 0.4;
     const a0 = anni[0] ?? anno;
     const a1 = anni[anni.length - 1] ?? anno;
-    g.strokeStyle = 'rgba(241,233,218,0.45)';
+    g.strokeStyle = 'rgba(227,235,231,0.45)';
     g.beginPath();
     g.moveTo(rx, ry);
     g.lineTo(rx + rw, ry);
@@ -318,7 +319,7 @@ export function componi(
     for (const a of anni) {
       const x = rx + ((a - a0) / (a1 - a0 || 1)) * rw;
       const att = a === anno;
-      g.fillStyle = att ? C.ocra : 'rgba(241,233,218,0.7)';
+      g.fillStyle = att ? C.ocra : 'rgba(227,235,231,0.7)';
       g.fillRect(
         x - (att ? 2 : 1),
         ry - (att ? corpo * 0.9 : corpo * 0.5),
@@ -332,7 +333,7 @@ export function componi(
   const attr = [`Dati: ${ctx.layer.attribuzione}`, ctx.attribuzioneBase]
     .filter(Boolean)
     .join(' · ');
-  g.fillStyle = 'rgba(21,28,32,0.86)';
+  g.fillStyle = 'rgba(10,42,48,0.86)';
   g.fillRect(0, H - hFonti, W, hFonti);
   g.fillStyle = C.carta;
   const fs = Math.round(S * 0.0165);
@@ -344,9 +345,9 @@ export function componi(
 export async function caricaFont(): Promise<void> {
   if (!('fonts' in document)) return;
   await Promise.all([
-    document.fonts.load(`500 80px "Bodoni Moda"`),
-    document.fonts.load(`600 30px "Source Sans 3"`),
-    document.fonts.load(`400 20px "Source Sans 3"`),
+    document.fonts.load(`condensed 800 80px Archivo`),
+    document.fonts.load(`600 30px Archivo`),
+    document.fonts.load(`400 20px Archivo`),
   ]).catch(() => undefined);
 }
 

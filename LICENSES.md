@@ -27,8 +27,7 @@ Ortofoto AGEA/TerraItaly (tutti i diritti riservati), voli GAI/IGM/RAF, immagini
 ## Caratteri (in `public/fonts/` e `public/glyphs/`)
 | Carattere | Licenza | File |
 |---|---|---|
-| Bodoni Moda | SIL OFL 1.1 | `public/licenses/OFL-BodoniModa.txt` |
-| Source Sans 3 | SIL OFL 1.1 | `public/licenses/OFL-SourceSans3.txt` |
+| Archivo (Omnibus-Type) | SIL OFL 1.1 | `public/licenses/OFL-Archivo.txt` |
 | Noto Sans (glifi SDF della mappa, da protomaps/basemaps-assets) | SIL OFL 1.1 | `public/licenses/OFL-NotoSans-glyphs.txt` |
 
 ## Librerie

@@ -32,7 +32,7 @@ Non è un sito del Comune di Venezia e non deve suggerire affiliazioni inesisten
 ## Architettura
 - Astro 7 (output statico) + isole React 19 + TypeScript strict(est).
 - MapLibre GL JS 6 + PMTiles; D3 (moduli singoli) per i grafici.
-- Font self-hosted in `public/fonts/` (Bodoni Moda, Source Sans 3 — OFL).
+- Font self-hosted in `public/fonts/` (Archivo variabile in peso e larghezza — OFL).
 - Pipeline dati Python in `scripts/etl/`, separata dal frontend; il frontend legge solo
   `public/data/` (artefatti validati) attraverso `public/data/manifest.json`.
 - Dati originali e intermedi (`data/raw`, `data/processed`) non vanno mai nel repository.

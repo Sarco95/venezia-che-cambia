@@ -280,7 +280,7 @@ export class ControlloreMappa {
           source: 'cambio',
           'source-layer': sourceLayer,
           minzoom: 13,
-          paint: { 'line-color': '#F1E9DA', 'line-width': 0.6, 'line-opacity': 0.6 },
+          paint: { 'line-color': '#E3EBE7', 'line-width': 0.6, 'line-opacity': 0.6 },
         },
         prima,
       );
@@ -358,7 +358,7 @@ export class ControlloreMappa {
         type: 'line',
         source: 'territori',
         filter: ['==', ['get', 'tipo'], 'quartiere'],
-        paint: { 'line-color': '#151C20', 'line-width': 1 },
+        paint: { 'line-color': '#0A2A30', 'line-width': 1 },
       },
       prima,
     );
@@ -411,7 +411,7 @@ export class ControlloreMappa {
         type: 'line',
         source: 'territori',
         filter: ['==', ['get', 'id'], id],
-        paint: { 'line-color': '#D9AE72', 'line-width': 2.5 },
+        paint: { 'line-color': '#93A0FF', 'line-width': 2.5 },
       },
       this.map.getLayer(PRIMO_SUPERIORE) ? PRIMO_SUPERIORE : undefined,
     );
@@ -454,14 +454,14 @@ export class ControlloreMappa {
       type: 'fill',
       source: 'area',
       filter: ['==', ['geometry-type'], 'Polygon'],
-      paint: { 'fill-color': '#D9AE72', 'fill-opacity': 0.12 },
+      paint: { 'fill-color': '#93A0FF', 'fill-opacity': 0.12 },
     });
     this.map.addLayer({
       id: 'area-linea',
       type: 'line',
       source: 'area',
       filter: ['!=', ['geometry-type'], 'Point'],
-      paint: { 'line-color': '#D9AE72', 'line-width': 2, 'line-dasharray': [3, 1.5] },
+      paint: { 'line-color': '#93A0FF', 'line-width': 2, 'line-dasharray': [3, 1.5] },
     });
     this.map.addLayer({
       id: 'area-vertici',
@@ -470,8 +470,8 @@ export class ControlloreMappa {
       filter: ['==', ['geometry-type'], 'Point'],
       paint: {
         'circle-radius': 4,
-        'circle-color': '#151C20',
-        'circle-stroke-color': '#D9AE72',
+        'circle-color': '#0A2A30',
+        'circle-stroke-color': '#93A0FF',
         'circle-stroke-width': 2,
       },
     });

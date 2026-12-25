@@ -1,34 +1,97 @@
 ---
+/**
+ * Homepage. Due momenti costruiti solo su dati reali:
+ * 1. la «scansione»: due immagini satellitari estive (prima e ultima della sequenza) separate da
+ *    una linea che si trascina, anche da tastiera;
+ * 2. il Comune disegnato con le sue celle GHSL da un ettaro: un punto per cella, area del punto
+ *    proporzionale alla superficie edificata. Il passaggio tra epoche è istantaneo, mai animato.
+ */
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getManifest, leggiJsonDati } from '../lib/data/manifest';
 import { CAPITOLI } from '../content/capitoli';
 import { formatEttari, formatIntero, formatPercentuale } from '../lib/format/numeri';
 import type { Indicatori } from '../lib/data/indicatori';
 
-interface Fotogramma {
+interface Scena {
   anno: number;
-  natura: string;
+  sensore: string;
+  data: string;
+  file: string;
+  /** inquadrature dedicate all'apertura (pipeline satellitare); assenti nelle versioni precedenti */
+  file_ampia?: string;
+  file_verticale?: string;
+  risoluzione_m: number;
+}
+interface GrigliaMeta {
+  larghezza: number;
+  altezza: number;
+  epoche: number[];
+  natura: Record<string, string>;
+  nessun_dato: number;
   file: string;
 }
 
 const m = await getManifest();
-const sequenza = (await leggiJsonDati<Fotogramma[]>('home/sequenza.json')) ?? [];
+const scene = (await leggiJsonDati<Scena[]>('home/sequenza_satellite.json')) ?? [];
+const prima = scene[0];
+const dopo = scene.length > 1 ? scene[scene.length - 1] : undefined;
 const ind = m?.indicatori ? await leggiJsonDati<Indicatori>(m.indicatori) : null;
 const comune = ind?.comune;
 const municipalita = ind ? Object.entries(ind).filter(([, v]) => v.tipo === 'municipalita') : [];
+const storie = (await getCollection('storie')).sort((a, b) => a.data.ordine - b.data.ordine);
 
-const g = comune?.ghsl ?? [];
-const g1975 = g.find((x) => x.anno === 1975);
-const g2020 = g.find((x) => x.anno === 2020);
+// griglia GHSL: numero di celle nel Comune, letto dal file pubblicato
+const griglia = m?.griglia_ghsl ? await leggiJsonDati<GrigliaMeta>(m.griglia_ghsl) : null;
+let celle = 0;
+if (griglia) {
+  const buf = gunzipSync(await readFile(join(process.cwd(), 'public', 'data', griglia.file)));
+  const v = new Uint16Array(buf.buffer, buf.byteOffset, griglia.larghezza * griglia.altezza);
+  for (const x of v) if (x !== griglia.nessun_dato) celle++;
+}
+const ghsl = comune?.ghsl ?? [];
+const g1975 = ghsl.find((x) => x.anno === 1975);
+const base1975 = g1975 ? { anno: 1975, m2: g1975.edificato_m2 } : undefined;
+const epoche = (griglia?.epoche ?? [])
+  .map((anno) => {
+    const s = ghsl.find((x) => x.anno === anno);
+    return s
+      ? { anno, natura: griglia?.natura[String(anno)] ?? 'stima', m2: s.edificato_m2 }
+      : null;
+  })
+  .filter((e): e is { anno: number; natura: string; m2: number } => e !== null);
+const ultima = epoche[epoche.length - 1];
+
 const ispraAnni = comune?.ispra
   ? Object.keys(comune.ispra.stock_percentuale).map(Number).sort()
   : [];
 const ultimoIspra = ispraAnni[ispraAnni.length - 1];
 const popCens = municipalita.reduce((s, [, v]) => s + (v.censimento_2021?.POP21 ?? 0), 0);
 
-const NATURA: Record<string, string> = {
-  osservazione: 'epoca osservata',
-  interpolazione: 'epoca interpolata dalla fonte',
+const MESI = [
+  'gennaio',
+  'febbraio',
+  'marzo',
+  'aprile',
+  'maggio',
+  'giugno',
+  'luglio',
+  'agosto',
+  'settembre',
+  'ottobre',
+  'novembre',
+  'dicembre',
+];
+const data = (iso: string) => {
+  const [a, me, g] = iso.split('-').map(Number);
+  return a && me && g ? `${g} ${MESI[me - 1]} ${a}` : iso;
+};
+const NATURA_BREVE: Record<string, string> = {
+  osservazione: 'osservato',
+  interpolazione: 'interpolato',
   proiezione: 'proiezione',
 };
 ---
@@ -36,123 +99,205 @@ const NATURA: Record<string, string> = {
 <Base
   title="Venezia che cambia"
   description="Atlante interattivo delle trasformazioni urbane, ambientali e sociali del Comune di Venezia: mappe, serie storiche e fonti pubbliche verificabili."
-  tema="scuro"
 >
-  <section
-    class="apertura"
-    aria-labelledby="titolo-sito"
-    data-sequenza={sequenza.length > 1 ? 'si' : 'no'}
-  >
-    {sequenza.length > 0 && (
-      <div class="apertura__immagini" aria-hidden="true">
-        {sequenza.map((f, i) => (
+  <section class="scansione" aria-labelledby="titolo-sito" style="--pos: 56%">
+    {prima && dopo && (
+      <div class="scansione__campo">
+        <picture>
+          {prima.file_verticale && (
+            <source media="(max-aspect-ratio: 4/5)" srcset={`/data/${prima.file_verticale}`} />
+          )}
           <img
-            src={`/data/${f.file}`}
-            alt=""
-            width="1600"
-            height="1200"
-            decoding="async"
-            loading={i === 0 ? 'eager' : 'lazy'}
-            fetchpriority={i === 0 ? 'high' : 'auto'}
-            data-anno={f.anno}
-            data-natura={NATURA[f.natura] ?? f.natura}
-            class:list={['fotogramma', { 'fotogramma--attivo': i === sequenza.length - 1 }]}
+            class:list={['scansione__img', { 'scansione__img--intera': !prima.file_ampia }]}
+            src={`/data/${prima.file_ampia ?? prima.file}`}
+            alt={`Il Comune di Venezia dal satellite, ${data(prima.data)} (${prima.sensore})`}
+            width={prima.file_ampia ? 2400 : 1600}
+            height={prima.file_ampia ? 1500 : 1200}
+            fetchpriority="high"
           />
-        ))}
+        </picture>
+        <picture>
+          {dopo.file_verticale && (
+            <source media="(max-aspect-ratio: 4/5)" srcset={`/data/${dopo.file_verticale}`} />
+          )}
+          <img
+            class:list={[
+              'scansione__img scansione__img--dopo',
+              { 'scansione__img--intera': !dopo.file_ampia },
+            ]}
+            src={`/data/${dopo.file_ampia ?? dopo.file}`}
+            alt={`Il Comune di Venezia dal satellite, ${data(dopo.data)} (${dopo.sensore})`}
+            width={dopo.file_ampia ? 2400 : 1600}
+            height={dopo.file_ampia ? 1500 : 1200}
+          />
+        </picture>
+        <input
+          class="scansione__cursore"
+          type="range"
+          min="4"
+          max="96"
+          value="56"
+          aria-label={`Confine tra l'immagine del ${prima.anno} e quella del ${dopo.anno}`}
+        />
+        <div class="scansione__linea" aria-hidden="true" />
+        <p class="scansione__anno scansione__anno--prima num" aria-hidden="true">
+          {prima.anno}
+        </p>
+        <p class="scansione__anno scansione__anno--dopo num" aria-hidden="true">
+          {dopo.anno}
+        </p>
+        <p class="scansione__meta scansione__meta--prima">
+          {prima.sensore}, {data(prima.data)}, {prima.risoluzione_m} m
+        </p>
+        <p class="scansione__meta scansione__meta--dopo">
+          {dopo.sensore}, {data(dopo.data)}, {dopo.risoluzione_m} m
+        </p>
       </div>
     )}
-    <div class="apertura__anno" aria-hidden="true">
-      <span class="apertura__cifra num">{sequenza[sequenza.length - 1]?.anno ?? ''}</span>
-      <span class="apertura__natura">
-        {sequenza.length ? NATURA[sequenza[sequenza.length - 1]!.natura] : ''}
-      </span>
-    </div>
-    <div class="apertura__testo">
+    <div class="scansione__testo">
       <h1 id="titolo-sito">Venezia che cambia</h1>
-      <p class="apertura__payoff">Il tempo lascia tracce. I dati le rendono visibili.</p>
-      <p class="apertura__desc">
-        Un atlante delle trasformazioni del Comune di Venezia — centro storico, isole, laguna e
-        terraferma — costruito solo con dati pubblici, di cui ogni mappa dichiara fonte, anno e
-        precisione.
-      </p>
+      <p class="scansione__payoff">Il tempo lascia tracce. I dati le rendono visibili.</p>
+      {prima && dopo && (
+        <p class="scansione__invito-testo">
+          {dopo.anno - prima.anno} estati di laguna dal satellite. Trascina la linea: stessa
+          stagione, sensori diversi.
+        </p>
+      )}
       <a class="invito" href="/atlante/">
-        Esplora l'atlante
+        Apri la macchina del tempo
       </a>
     </div>
-    {sequenza.length > 0 && (
-      <p class="apertura__fonte">
-        Superficie edificata stimata dal Global Human Settlement Layer (JRC, CC BY 4.0) entro i
-        confini Istat del Comune. Celle di 100 m; il passaggio tra le date è una dissolvenza
-        grafica, non una ricostruzione.
-      </p>
-    )}
-    <button type="button" class="apertura__salta" hidden>
-      Salta l'introduzione
-    </button>
   </section>
 
-  <section class="sezione domande" aria-labelledby="titolo-domande">
+  {griglia && epoche.length > 0 && base1975 && ultima && (
+    <section
+      class="ettari"
+      aria-labelledby="titolo-ettari"
+      data-griglia={`/data/${m?.griglia_ghsl}`}
+    >
+      <div class="ettari__testo">
+        <h2 id="titolo-ettari">
+          Il Comune, un ettaro alla volta. <span>Dal 1975 a oggi.</span>
+        </h2>
+        <div class="cifra">
+          <strong class="num">{formatIntero(celle)}</strong>
+          <span>
+            celle da un ettaro. Ogni punto della mappa è una di loro, grande quanto la superficie
+            costruita che contiene.
+          </span>
+        </div>
+        <div class="cifra">
+          <strong class="num cifra--segnale" data-saldo>
+            +{formatIntero((ultima.m2 - base1975.m2) / 1e4)} ha
+          </strong>
+          <span data-saldo-testo>
+            {`di superficie edificata tra il 1975 (osservato) e il ${ultima.anno} (${NATURA_BREVE[ultima.natura] ?? ultima.natura}).`}
+          </span>
+        </div>
+        <div class="epoche" role="group" aria-label="Epoca mostrata sulla mappa">
+          {epoche.map((e) => (
+            <button
+              type="button"
+              aria-pressed={e === ultima ? 'true' : 'false'}
+              data-epoca={e.anno}
+              data-m2={e.m2}
+              data-natura={NATURA_BREVE[e.natura] ?? e.natura}
+            >
+              <span class="num">{e.anno}</span>
+              <small>{NATURA_BREVE[e.natura] ?? e.natura}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+      <figure class="ettari__mappa">
+        <canvas
+          role="img"
+          aria-label="Il Comune di Venezia diviso in celle da un ettaro: la superficie costruita si concentra a Mestre, Marghera, nel centro storico e lungo i lidi."
+        />
+        <figcaption>
+          <span class="leg">
+            <i class="leg__pieno" />
+            costruito già nel 1975
+          </span>
+          <span class="leg">
+            <i class="leg__nuovo" />
+            cella senza edifici nel 1975
+          </span>
+          <span class="ettari__fonte">
+            GHSL R2023A, JRC (CC BY 4.0), celle di 100 m entro i confini Istat. Un punto non è un
+            edificio.
+          </span>
+        </figcaption>
+      </figure>
+    </section>
+  )}
+
+  <section class="blocco domande" aria-labelledby="titolo-domande">
     <h2 id="titolo-domande">Sei domande sulla città</h2>
     <ol class="domande__elenco">
       {CAPITOLI.map((c) => (
         <li>
-          {c.pronto ? (
-            <a href={`/trasformazioni/${c.slug}/`}>
-              <span class="domande__num num">{c.numero}</span>
-              <span class="domande__titolo">{c.titolo}</span>
-              <span class="domande__domanda">{c.domanda}</span>
-            </a>
-          ) : (
-            <div class="domande__attesa">
-              <span class="domande__num num">{c.numero}</span>
-              <span class="domande__titolo">
-                {c.titolo}
-                <span class="domande__stato">in preparazione</span>
-              </span>
-              <span class="domande__domanda">{c.domanda}</span>
-            </div>
-          )}
+          <a href={`/trasformazioni/${c.slug}/`}>
+            <span class="domande__num num" aria-hidden="true">
+              {Number(c.numero)}
+            </span>
+            <span class="domande__domanda">{c.domanda}</span>
+            <span class="domande__titolo">{c.titolo}</span>
+          </a>
         </li>
       ))}
     </ol>
   </section>
 
+  {storie.length > 0 && (
+    <section class="blocco storie" aria-labelledby="titolo-storie">
+      <h2 id="titolo-storie">Le storie</h2>
+      <ul class="storie__elenco">
+        {storie.map((s) => (
+          <li>
+            <a href={`/storie/${s.id}/`}>
+              <span class="storie__titolo">{s.data.titolo}</span>
+              <span class="storie__sotto">{s.data.sottotitolo}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   {comune && (
-    <section class="sezione misure" aria-labelledby="titolo-misure">
-      <h2 id="titolo-misure">Alcune misure</h2>
+    <section class="blocco misure" aria-labelledby="titolo-misure">
+      <h2 id="titolo-misure" class="sr-only">
+        Altre misure
+      </h2>
       <dl class="misure__elenco">
-        {g1975 && g2020 && (
-          <div>
-            <dt>Superficie coperta da edifici nel Comune</dt>
-            <dd>
-              <span class="misura num">{formatEttari(g1975.edificato_m2)}</span> nel 1975,{' '}
-              <span class="misura num">{formatEttari(g2020.edificato_m2)}</span> nel 2020
-            </dd>
-            <dd class="misure__fonte">
-              GHSL GHS-BUILT-S R2023A, stima a 100 m. Il 2020 è un'epoca interpolata dalla fonte.
-            </dd>
-          </div>
-        )}
         {ultimoIspra && comune.ispra && (
           <div>
             <dt>Suolo consumato nel {ultimoIspra}</dt>
-            <dd>
-              <span class="misura num">
-                {formatPercentuale(comune.ispra.stock_percentuale[ultimoIspra])}
-              </span>{' '}
-              del territorio comunale,{' '}
-              <span class="num">{formatIntero(comune.ispra.stock_ettari[ultimoIspra])}</span> ettari
+            <dd class="misura num">
+              {formatPercentuale(comune.ispra.stock_percentuale[ultimoIspra])}
             </dd>
-            <dd class="misure__fonte">ISPRA/SNPA, Consumo di suolo — edizione 2026.</dd>
+            <dd class="misure__fonte">
+              del territorio comunale, {formatIntero(comune.ispra.stock_ettari[ultimoIspra])}{' '}
+              ettari. ISPRA/SNPA, edizione 2026.
+            </dd>
           </div>
         )}
         {popCens > 0 && (
           <div>
-            <dt>Residenti al censimento permanente 2021</dt>
-            <dd>
-              <span class="misura num">{formatIntero(popCens)}</span> nelle sei municipalità
+            <dt>Residenti al censimento 2021</dt>
+            <dd class="misura num">{formatIntero(popCens)}</dd>
+            <dd class="misure__fonte">nelle sei municipalità. Istat, basi territoriali 2021.</dd>
+          </div>
+        )}
+        {base1975 && ultima && (
+          <div>
+            <dt>Superficie edificata</dt>
+            <dd class="misura num">{formatEttari(ultima.m2)}</dd>
+            <dd class="misure__fonte">
+              nel {ultima.anno} ({NATURA_BREVE[ultima.natura]}), erano {formatEttari(base1975.m2)}{' '}
+              nel 1975. GHSL, stima a 100 m.
             </dd>
-            <dd class="misure__fonte">Istat, basi territoriali 2021, aree subcomunali.</dd>
           </div>
         )}
       </dl>
@@ -160,12 +305,9 @@ const NATURA: Record<string, string> = {
   )}
 
   {municipalita.length > 0 && (
-    <section class="sezione municipalita" aria-labelledby="titolo-munic">
+    <section class="blocco municipalita" aria-labelledby="titolo-munic">
       <h2 id="titolo-munic">Il tuo quartiere</h2>
-      <p>
-        Le sei municipalità del Comune: per ciascuna, superficie, popolazione, costruito e copertura
-        del suolo nel tempo.
-      </p>
+      <p>Superficie, residenti, costruito e suolo nel tempo, per municipalità e quartiere.</p>
       <ul class="municipalita__elenco">
         {municipalita.map(([id, v]) => (
           <li>
@@ -178,336 +320,555 @@ const NATURA: Record<string, string> = {
 </Base>
 
 <style>
-  .apertura {
+  /* 1. Scansione ------------------------------------------------------------------------- */
+  .scansione {
     position: relative;
-    min-height: calc(100svh - 3.6rem);
-    display: grid;
-    grid-template-columns: 1fr;
-    align-items: end;
+    height: calc(100svh - 3.7rem);
+    min-height: 34rem;
     overflow: hidden;
-    color: var(--carta);
+    background: var(--antracite);
+    color: #fff;
     isolation: isolate;
   }
-  .apertura__immagini {
+  .scansione__campo {
     position: absolute;
-    inset: 0 0 0 30%;
+    inset: 0;
     z-index: -1;
   }
-  .fotogramma {
+  .scansione__img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    object-position: 100% 60%;
-    opacity: 0;
-    transition: opacity 0.9s var(--ease);
-    image-rendering: pixelated;
+    object-fit: cover;
+    object-position: 50% 45%;
   }
-  .fotogramma--attivo {
-    opacity: 0.92;
+  .scansione__img--intera {
+    /* immagine dell'intero Comune: lo zoom nasconde i bordi senza dati */
+    transform: scale(1.72);
+    transform-origin: 43% 36%;
   }
-  .apertura::after {
+  .scansione__img--dopo {
+    clip-path: inset(0 0 0 var(--pos));
+  }
+  .scansione::before {
+    /* velo per la leggibilità del testo, solo in alto a sinistra */
     content: '';
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     pointer-events: none;
-    background: linear-gradient(to right, rgb(21 28 32 / 1) 30%, rgb(21 28 32 / 0) 48%);
+    background: radial-gradient(
+      ellipse 70% 60% at 0% 0%,
+      rgb(10 42 48 / 0.78),
+      rgb(10 42 48 / 0) 70%
+    );
   }
-  .apertura__anno {
+  .scansione__linea {
     position: absolute;
-    right: var(--margine);
-    top: var(--s6);
-    text-align: right;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: #fff;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .scansione__linea::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -15px;
+    width: 28px;
+    height: 56px;
+    border: 2px solid #fff;
+    border-radius: 16px;
+    transform: translateY(-50%);
+    background: rgb(10 42 48 / 0.4);
+  }
+  .scansione__cursore {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 3;
+    touch-action: pan-y;
+  }
+  .scansione__cursore:focus-visible ~ .scansione__linea::after {
+    box-shadow:
+      0 0 0 3px var(--antracite),
+      0 0 0 5px var(--segnale-chiaro);
+  }
+  .scansione__anno {
+    position: absolute;
+    bottom: 4.5rem;
+    margin: 0;
+    max-width: none;
+    font-stretch: var(--stretto);
+    font-weight: 800;
+    font-size: min(19vw, 30svh);
+    line-height: 0.78;
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    z-index: 1;
+    text-shadow: 0 2px 40px rgb(0 0 0 / 0.3);
+  }
+  .scansione__anno--prima {
+    right: calc(100% - var(--pos) + 1.2rem);
+  }
+  .scansione__anno--dopo {
+    left: calc(var(--pos) + 1.2rem);
+  }
+  .scansione__meta {
+    position: absolute;
+    bottom: 2.2rem;
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 1;
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.6);
+  }
+  .scansione__meta--prima {
+    right: calc(100% - var(--pos) + 1.4rem);
+  }
+  .scansione__meta--dopo {
+    left: calc(var(--pos) + 1.4rem);
+  }
+  .scansione__testo {
+    position: relative;
+    z-index: 4;
+    padding: clamp(2rem, 9vh, 6rem) var(--margine) 0;
+    max-width: 46rem;
     pointer-events: none;
   }
-  .apertura__cifra {
-    display: block;
-    font-family: var(--serif);
-    font-variation-settings: 'opsz' 96;
-    font-weight: 400;
-    font-size: var(--t-display);
-    line-height: 0.82;
-    letter-spacing: -0.04em;
-    color: var(--ocra);
+  .scansione__testo a {
+    pointer-events: auto;
   }
-  .apertura__natura {
-    font-size: var(--t-1);
-    color: var(--carta-2);
-  }
-  .apertura__testo {
-    padding: var(--s8) var(--margine) var(--s7);
-    max-width: 44rem;
-  }
-  .apertura h1 {
-    font-size: clamp(3rem, 8.5vw, 7.4rem);
-    font-variation-settings: 'opsz' 96;
-    font-weight: 500;
+  .scansione h1 {
+    font-size: clamp(2.5rem, 5.4vw, 4.8rem);
+    font-weight: 820;
     line-height: 0.92;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.035em;
+    text-shadow: 0 2px 30px rgb(10 42 48 / 0.5);
   }
-  .apertura__payoff {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: var(--t2);
-    font-variation-settings: 'opsz' 30;
-    margin: var(--s4) 0 var(--s5);
+  .scansione__payoff {
+    margin: var(--s4) 0 var(--s3);
+    font-size: var(--t1);
+    font-weight: 600;
+    line-height: 1.25;
   }
-  .apertura__desc {
-    color: var(--carta-2);
-    max-width: 36rem;
+  .scansione__invito-testo {
+    font-size: var(--t0);
+    max-width: 26rem;
+    text-shadow: 0 1px 14px rgb(10 42 48 / 0.7);
   }
   .invito {
     display: inline-flex;
     align-items: center;
     min-height: 48px;
     padding: 0 var(--s5);
-    margin-top: var(--s3);
-    background: var(--carta);
+    margin-top: var(--s2);
+    background: #fff;
     color: var(--inchiostro);
     text-decoration: none;
-    font-weight: 600;
+    font-weight: 650;
+    border-radius: 999px;
   }
   .invito:hover {
-    background: var(--ocra);
+    background: var(--segnale-chiaro);
   }
-  .apertura__fonte {
-    position: absolute;
-    right: var(--margine);
-    bottom: var(--s4);
-    max-width: 26rem;
-    margin: 0;
-    text-align: right;
-    font-size: 0.74rem;
-    color: var(--grafite);
+
+  /* 2. Ettari ---------------------------------------------------------------------------- */
+  .ettari {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s7);
+    padding: var(--s9) var(--margine) var(--s8);
+    min-height: 100svh;
   }
-  .apertura__salta {
-    position: absolute;
-    right: var(--margine);
-    bottom: 4.6rem;
+  .ettari__testo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--s6);
+  }
+  .ettari h2 {
+    font-size: clamp(2.3rem, 4.6vw, 4.4rem);
+    line-height: 0.95;
+  }
+  .ettari h2 span {
+    font-weight: 380;
+    color: var(--inchiostro-2);
+  }
+  .cifra {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--s4);
+    align-items: baseline;
+    border-top: 1px solid var(--inchiostro);
+    padding-top: var(--s3);
+  }
+  .cifra strong {
+    font-stretch: 72%;
+    font-size: clamp(2.6rem, 4.4vw, 3.8rem);
+    font-weight: 720;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .cifra span {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--inchiostro-2);
+  }
+  .cifra--segnale {
+    color: var(--ocra);
+  }
+  .epoche {
+    display: flex;
+  }
+  .epoche button {
+    flex: 1;
+    font: inherit;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-top: 3px solid var(--riga-carta);
+    padding: var(--s3) 0 var(--s2);
     min-height: 44px;
-    padding: 0 var(--s4);
-    background: transparent;
-    border: 1px solid var(--carta);
-    color: var(--carta);
+    color: var(--inchiostro-2);
     cursor: pointer;
   }
-  /* durante la sequenza, il testo compare solo alla fine */
-  .apertura.in-sequenza .apertura__testo {
-    opacity: 0;
-    transform: translateY(0.6rem);
+  .epoche button span {
+    display: block;
+    font-weight: 700;
   }
-  .apertura__testo {
-    transition:
-      opacity 0.8s var(--ease),
-      transform 0.8s var(--ease);
+  .epoche button small {
+    font-size: 0.75rem;
+  }
+  .epoche button[aria-pressed='true'] {
+    border-top-color: var(--ocra);
+    color: var(--inchiostro);
+  }
+  .epoche button:hover {
+    color: var(--inchiostro);
+  }
+  .ettari__mappa {
+    position: relative;
+    margin: 0;
+    min-height: 70svh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .ettari__mappa canvas {
+    width: 100%;
+    height: 100%;
+    min-height: 60svh;
+    display: block;
+  }
+  .ettari__mappa figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s5);
+    font-size: 0.8rem;
+    color: var(--inchiostro-2);
+    padding-top: var(--s3);
+  }
+  .leg i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: -1px;
+  }
+  .leg__pieno {
+    background: var(--inchiostro);
+  }
+  .leg__nuovo {
+    background: var(--ocra);
+  }
+  .ettari__fonte {
+    flex-basis: 100%;
   }
 
-  .sezione {
-    padding: var(--s9) var(--margine);
-    border-top: 1px solid var(--riga);
+  /* 3–6. Blocchi ------------------------------------------------------------------------- */
+  .blocco {
+    padding: var(--s8) var(--margine);
   }
-  .sezione h2 {
-    font-size: var(--t5);
-    font-variation-settings: 'opsz' 72;
+  .blocco > h2 {
+    font-size: clamp(1.8rem, 3.4vw, 3rem);
     margin-bottom: var(--s6);
-    max-width: 18ch;
   }
-
-  .domande__elenco {
+  .domande__elenco,
+  .storie__elenco,
+  .municipalita__elenco {
     list-style: none;
     margin: 0;
     padding: 0;
-    counter-reset: none;
   }
-  .domande__elenco li {
-    border-top: 1px solid var(--riga);
-  }
-  .domande__elenco li:last-child {
-    border-bottom: 1px solid var(--riga);
-  }
-  .domande__elenco a,
-  .domande__attesa {
+  .domande__elenco a {
     display: grid;
-    grid-template-columns: 4.5rem minmax(0, 18rem) minmax(0, 1fr);
-    gap: var(--s5);
+    grid-template-columns: 4.5rem 1fr minmax(10rem, auto);
     align-items: baseline;
-    padding: var(--s5) 0;
+    gap: var(--s4);
+    padding: var(--s4) 0;
+    border-top: 1px solid var(--inchiostro);
     text-decoration: none;
   }
-  .domande__elenco a:hover .domande__domanda {
-    color: var(--ocra);
-  }
-  .domande__attesa {
-    color: var(--grafite);
-  }
-  .domande__stato {
-    display: block;
-    font-weight: 400;
-    font-size: var(--t-1);
+  .domande__elenco li:last-child a {
+    border-bottom: 1px solid var(--inchiostro);
   }
   .domande__num {
-    font-family: var(--serif);
-    font-size: var(--t3);
-    color: var(--grafite);
-  }
-  .domande__titolo {
-    font-weight: 600;
+    font-stretch: var(--stretto);
+    font-weight: 800;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 0.8;
+    color: var(--ocra);
   }
   .domande__domanda {
-    font-family: var(--serif);
+    font-stretch: 90%;
+    font-weight: 650;
+    font-size: clamp(1.35rem, 2.6vw, 2.3rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+  .domande__titolo {
+    font-size: 0.85rem;
+    color: var(--inchiostro-2);
+    text-align: right;
+  }
+  .domande__elenco a:hover .domande__domanda {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.12em;
+  }
+  .storie {
+    background: var(--antracite);
+    color: var(--carta);
+  }
+  .storie__elenco {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 0 var(--s7);
+  }
+  .storie__elenco a {
+    display: block;
+    padding: var(--s5) 0;
+    border-top: 1px solid var(--riga);
+    text-decoration: none;
+  }
+  .storie__titolo {
+    display: block;
+    font-stretch: var(--largo);
+    font-weight: 750;
     font-size: var(--t2);
-    font-variation-settings: 'opsz' 40;
-    line-height: 1.2;
-    transition: color 0.2s;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: var(--s2);
   }
-
+  .storie__sotto {
+    color: var(--grafite);
+    font-size: 0.95rem;
+  }
+  .storie__elenco a:hover .storie__titolo {
+    color: var(--segnale-chiaro);
+  }
   .misure__elenco {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--s6);
     margin: 0;
-    display: grid;
-    gap: var(--s7);
-  }
-  .misure__elenco > div {
-    display: grid;
-    gap: var(--s2);
-    max-width: 52rem;
   }
   .misure__elenco dt {
-    color: var(--carta-2);
+    font-weight: 650;
+    border-top: 1px solid var(--inchiostro);
+    padding-top: var(--s3);
   }
   .misure__elenco dd {
     margin: 0;
-    font-size: var(--t1);
   }
   .misura {
-    font-family: var(--serif);
-    font-variation-settings: 'opsz' 96;
-    font-size: var(--t5);
-    color: var(--carta);
+    font-stretch: 70%;
+    font-weight: 720;
+    font-size: clamp(3rem, 6vw, 5.2rem);
     line-height: 1;
+    letter-spacing: -0.02em;
+    margin: var(--s2) 0 !important;
   }
   .misure__fonte {
-    font-size: var(--t-1) !important;
-    color: var(--grafite);
+    font-size: 0.85rem;
+    color: var(--inchiostro-2);
+    max-width: 22rem;
   }
-
+  .municipalita {
+    border-top: 1px solid var(--riga-carta);
+  }
   .municipalita__elenco {
-    list-style: none;
-    padding: 0;
-    margin: var(--s5) 0 0;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s2) var(--s6);
+    gap: var(--s3);
+    margin-top: var(--s5);
   }
   .municipalita__elenco a {
-    font-family: var(--serif);
-    font-size: var(--t2);
-    font-variation-settings: 'opsz' 40;
-    text-decoration-color: var(--verde-barena);
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 var(--s5);
+    border: 1px solid var(--inchiostro);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .municipalita__elenco a:hover {
+    background: var(--inchiostro);
+    color: var(--carta);
   }
 
-  @media (max-width: 48rem) {
-    .apertura__immagini {
-      inset: 0;
+  @media (max-width: 52rem) {
+    .scansione {
+      height: calc(100svh - 3.4rem);
     }
-    .fotogramma {
-      object-fit: cover;
-      object-position: 55% 40%;
+    .scansione__anno {
+      font-size: min(19vw, 26svh);
+      bottom: 4.4rem;
     }
-    .apertura::after {
-      background: linear-gradient(
-        to top,
-        rgb(21 28 32 / 0.95) 0%,
-        rgb(21 28 32 / 0.6) 55%,
-        rgb(21 28 32 / 0.2) 100%
-      );
+    .scansione__meta {
+      font-size: 0.66rem;
+      white-space: normal;
+      max-width: 40vw;
+      bottom: 1.2rem;
     }
-    .apertura__fonte {
-      position: static;
-      text-align: left;
-      padding: 0 var(--margine) var(--s5);
+    .scansione__meta--prima {
+      text-align: right;
     }
-    .apertura__salta {
-      bottom: auto;
-      top: var(--s4);
+    .ettari {
+      grid-template-columns: 1fr;
+      padding-top: var(--s7);
+      gap: var(--s5);
     }
-    .domande__elenco a,
-    .domande__attesa {
-      grid-template-columns: 2.5rem 1fr;
+    .ettari__mappa {
+      order: -1;
+      min-height: 62svh;
     }
-    .domande__domanda {
+    .domande__elenco a {
+      grid-template-columns: 2.6rem 1fr;
+    }
+    .domande__titolo {
       grid-column: 2;
+      text-align: left;
     }
   }
 </style>
 
 <script>
-  // Apertura: dissolvenze tra epoche documentate, una sola volta per visitatore, sempre saltabile.
-  const sez = document.querySelector<HTMLElement>('.apertura');
-  const frames = [...document.querySelectorAll<HTMLImageElement>('.fotogramma')];
-  const cifra = document.querySelector('.apertura__cifra');
-  const natura = document.querySelector('.apertura__natura');
-  const salta = document.querySelector<HTMLButtonElement>('.apertura__salta');
-  const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const connLenta =
-    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
-    true;
-  let vista = false;
-  try {
-    vista = localStorage.getItem('vcc-apertura') === '1';
-  } catch {
-    /* storage non disponibile */
+  import { caricaGriglia } from '../features/area/misura';
+
+  const riduci = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Scansione: la linea segue il cursore; all'apertura scorre una volta per mostrarsi.
+  const scansione = document.querySelector<HTMLElement>('.scansione');
+  const cursore = document.querySelector<HTMLInputElement>('.scansione__cursore');
+  if (scansione && cursore) {
+    const imposta = (v: number) => scansione.style.setProperty('--pos', `${v}%`);
+    cursore.addEventListener('input', () => imposta(Number(cursore.value)));
+    if (!riduci) {
+      const t0 = performance.now();
+      const da = 94;
+      const a = Number(cursore.value);
+      let toccato = false;
+      cursore.addEventListener('pointerdown', () => (toccato = true), { once: true });
+      cursore.addEventListener('keydown', () => (toccato = true), { once: true });
+      const passo = (t: number) => {
+        if (toccato) return;
+        const u = Math.min(1, (t - t0) / 1800);
+        const e = 1 - Math.pow(1 - u, 3);
+        imposta(da + (a - da) * e);
+        if (u < 1) requestAnimationFrame(passo);
+      };
+      imposta(da);
+      requestAnimationFrame(passo);
+    }
   }
 
-  const mostra = (i: number) => {
-    frames.forEach((f, k) => f.classList.toggle('fotogramma--attivo', k === i));
-    const f = frames[i];
-    if (f && cifra && natura) {
-      cifra.textContent = f.dataset.anno ?? '';
-      natura.textContent = f.dataset.natura ?? '';
-    }
-  };
-  let timer = 0;
-  const fine = () => {
-    window.clearTimeout(timer);
-    mostra(frames.length - 1);
-    sez?.classList.remove('in-sequenza');
-    if (salta) salta.hidden = true;
-    try {
-      localStorage.setItem('vcc-apertura', '1');
-    } catch {
-      /* ignora */
-    }
-  };
-
-  if (sez && frames.length > 1 && !ridotto && !vista && !connLenta) {
-    sez.classList.add('in-sequenza');
-    if (salta) {
-      salta.hidden = false;
-      salta.addEventListener('click', fine);
-    }
-    document.addEventListener(
-      'keydown',
-      (e) => {
-        if (e.key === 'Escape') fine();
-      },
-      { once: true },
-    );
-    let i = 0;
-    mostra(0);
-    const passo = () => {
-      i += 1;
-      if (i >= frames.length) {
-        fine();
-        return;
-      }
-      mostra(i);
-      timer = window.setTimeout(passo, i === frames.length - 1 ? 1400 : 1900);
+  // 2. Il Comune a ettari: disegno delle celle reali per l'epoca scelta.
+  const sezione = document.querySelector<HTMLElement>('.ettari');
+  const canvas = sezione?.querySelector('canvas');
+  if (sezione && canvas && sezione.dataset.griglia) {
+    const stile = getComputedStyle(document.documentElement);
+    const COL = {
+      pieno: stile.getPropertyValue('--inchiostro').trim() || '#0b2f36',
+      nuovo: stile.getPropertyValue('--ocra').trim() || '#2a3cf5',
+      vuoto: 'rgba(11, 47, 54, 0.17)',
     };
-    // attende che le immagini siano pronte per evitare schermate vuote
-    Promise.all(frames.map((f) => f.decode().catch(() => undefined))).then(() => {
-      timer = window.setTimeout(passo, 1600);
-    });
+    const pulsanti = [...sezione.querySelectorAll<HTMLButtonElement>('[data-epoca]')];
+    const saldo = sezione.querySelector<HTMLElement>('[data-saldo]');
+    const saldoTesto = sezione.querySelector<HTMLElement>('[data-saldo-testo]');
+    const m2Base = Number(pulsanti[0]?.dataset.m2 ?? 0);
+    const fmt = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
+
+    caricaGriglia(sezione.dataset.griglia)
+      .then(({ griglia: g, dati }) => {
+        const n = g.larghezza * g.altezza;
+        let epoca = g.epoche.length - 1;
+        const disegna = () => {
+          const W = canvas.clientWidth;
+          const H = canvas.clientHeight;
+          const dpr = Math.min(2, window.devicePixelRatio || 1);
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+          const c = canvas.getContext('2d');
+          if (!c) return;
+          c.setTransform(dpr, 0, 0, dpr, 0, 0);
+          c.clearRect(0, 0, W, H);
+          const passo = Math.min(W / g.larghezza, H / g.altezza);
+          const ox = (W - g.larghezza * passo) / 2;
+          const oy = (H - g.altezza * passo) / 2;
+          const vuoto = Math.max(0.5, passo * 0.18);
+          for (let k = 0; k < n; k++) {
+            const v0 = dati[k];
+            if (v0 === g.nessun_dato || v0 === undefined) continue;
+            const v = dati[epoca * n + k] ?? 0;
+            const x = ox + ((k % g.larghezza) + 0.5) * passo;
+            const y = oy + (Math.floor(k / g.larghezza) + 0.5) * passo;
+            if (v === 0) {
+              c.fillStyle = COL.vuoto;
+              c.fillRect(x - vuoto / 2, y - vuoto / 2, vuoto, vuoto);
+              continue;
+            }
+            // area del punto proporzionale alla quota edificata della cella (0–10.000 m²)
+            const r = Math.max(0.45, Math.sqrt(v / 10000) * passo * 0.62);
+            c.fillStyle = v0 === 0 ? COL.nuovo : COL.pieno;
+            c.beginPath();
+            c.arc(x, y, r, 0, Math.PI * 2);
+            c.fill();
+          }
+        };
+        const scegli = (i: number) => {
+          epoca = i;
+          pulsanti.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+          const b = pulsanti[i];
+          if (b && saldo && saldoTesto) {
+            const diff = (Number(b.dataset.m2) - m2Base) / 1e4;
+            saldo.textContent = `${diff >= 0 ? '+' : '−'}${fmt.format(Math.abs(diff))} ha`;
+            saldoTesto.textContent =
+              i === 0
+                ? 'è il punto di partenza: la prima epoca osservata dal satellite.'
+                : `di superficie edificata tra il 1975 (osservato) e il ${b.dataset.epoca} (${b.dataset.natura}).`;
+          }
+          disegna();
+        };
+        pulsanti.forEach((b, i) => b.addEventListener('click', () => scegli(i)));
+        new ResizeObserver(() => disegna()).observe(canvas);
+        disegna();
+      })
+      .catch(() => {
+        sezione.querySelector('figure')?.setAttribute('hidden', '');
+      });
   }
 </script>

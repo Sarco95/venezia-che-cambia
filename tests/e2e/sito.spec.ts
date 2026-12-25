@@ -10,19 +10,30 @@ const erroriConsole = (page: Page) => {
   return errori;
 };
 
-test('homepage: introduzione saltabile e navigazione', async ({ page }) => {
+test('homepage: scansione satellitare, Comune a ettari, navigazione', async ({ page }) => {
   const errori = erroriConsole(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Venezia che cambia' })).toBeVisible();
-  const salta = page.getByRole('button', { name: "Salta l'introduzione" });
-  if (await salta.isVisible()) {
-    await salta.click();
-    await expect(salta).toBeHidden();
-  }
-  await expect(page.getByRole('link', { name: "Esplora l'atlante" }).first()).toBeVisible();
-  // seconda visita: niente introduzione
-  await page.reload();
-  await expect(salta).toBeHidden();
+  // la linea tra le due immagini si sposta da tastiera
+  const cursore = page.getByRole('slider', { name: /Confine tra l'immagine/ });
+  await cursore.focus();
+  await cursore.press('Home');
+  await expect(page.locator('.scansione')).toHaveAttribute('style', /--pos:\s*4%/);
+  // il Comune a ettari: la scelta dell'epoca aggiorna la quantità, senza animazioni intermedie
+  const ettari = page.locator('.ettari');
+  await ettari.scrollIntoViewIfNeeded();
+  await ettari.getByRole('button', { name: /2000/ }).click();
+  await expect(ettari.getByRole('button', { name: /2000/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(ettari.locator('[data-saldo-testo]')).toContainText('2000 (osservato)');
+  await ettari.getByRole('button', { name: /1975/ }).click();
+  await expect(ettari.locator('[data-saldo]')).toHaveText(/^\+0 ha$/);
+  await expect(page.getByRole('link', { name: 'Apri la macchina del tempo' })).toHaveAttribute(
+    'href',
+    '/atlante/',
+  );
   expect(errori).toEqual([]);
 });
 

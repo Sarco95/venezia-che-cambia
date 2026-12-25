@@ -232,7 +232,7 @@ function Edificato({
                 className="barre__barra"
                 style={{
                   width: `${(Math.abs(m.saldo) / max) * 100}%`,
-                  background: m.saldo >= 0 ? '#c85d4b' : '#4f9a94',
+                  background: m.saldo >= 0 ? '#d9482b' : '#4f9a94',
                 }}
               />
             </span>

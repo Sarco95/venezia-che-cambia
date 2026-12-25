@@ -1,111 +1,55 @@
 # DESIGN.md — direzione artistica
 
 ## Il soggetto
+Un secolo di trasformazioni del Comune di Venezia letto attraverso documenti reali: immagini
+satellitari, celle GHSL da un ettaro, carte di copertura del suolo, serie anagrafiche.
+Il compito primario del sito è far **vedere** un cambiamento e far capire **da quale dato** lo si vede.
 
-Un secolo di trasformazioni del Comune di Venezia letto attraverso documenti reali:
-fotogrammi aerei, ortofoto, carte tecniche, raster satellitari, serie anagrafiche.
-Il pubblico è misto (cittadini, giornalisti, insegnanti, urbanisti) e il compito primario del
-sito è far **vedere** un cambiamento e far capire **da quale documento** lo si vede.
-
-Il materiale visivo del soggetto non è lo skyline: è il **foglio tecnico** — la tavoletta della
-Carta Tecnica Regionale, il fotogramma con i numeri di volo a margine, la carta idrografica della
-laguna con le batimetriche, il cartiglio in basso a destra che dice chi ha rilevato, quando e a che
-scala. È lì che il progetto trova la sua identità.
-
-## Tre direzioni valutate
-
-### A. «Foglio di rilievo» — scelta
-L'interfaccia è un foglio cartografico tecnico. La mappa occupa il campo del foglio; i margini
-portano le **graduazioni delle coordinate reali** della vista corrente (si aggiornano con pan e
-zoom); in basso a destra il **cartiglio** riporta anno, fonte, risoluzione, licenza e grado di
-affidabilità del layer attivo. La timeline è una **scala grafica**: un righello su cui compaiono
-tacche solo negli anni effettivamente documentati, quindi la distanza irregolare tra le tacche
-diventa essa stessa informazione (si vede dove la documentazione si dirada).
-Elemento memorabile: il cartiglio vivo + il righello del tempo con le tacche irregolari.
-Funzione, non decorazione: il brief chiede che fonte, periodo e risoluzione siano sempre visibili
-accanto al dato; il cartiglio è il modo cartograficamente nativo di farlo.
-
-### B. «Lastra»
-Camera oscura: provini a contatto, numeri di fotogramma sui bordi della pellicola, timeline come
-striscia di negativi. Forte ma dipende dall'avere fotogrammi reali per ogni anno; senza, la
-metafora mente. Scartata come direzione principale; il linguaggio del provino resta disponibile
-per il capitolo 06 («La città scomparsa»), dove le fotografie ci sono per definizione.
-
-### C. «Stratigrafia di marea»
-Bande orizzontali come un'asta idrometrica o una carota di sedimenti; ogni epoca uno strato.
-Troppo astratta come impianto generale, ma la sua idea migliore viene assorbita in A:
-la **scala cromatica delle epoche** del costruito (prima epoca in cui una cella risulta edificata)
-è costruita come una sequenza di strati, dal più antico (scuro, freddo) al più recente (chiaro,
-caldo), e la legenda è disegnata come una sezione stratigrafica, non come una fila di quadratini.
-
-## Token
+## Seconda direzione (dicembre 2026): «Scansione + Ettaro»
+La prima direzione («foglio di rilievo»: carta crema, Bodoni, ocra) è stata giudicata dalla
+proprietaria vetusta e troppo simile a un'estetica generata. Sono state proposte tre direzioni con
+dati reali (Ettaro, Scansione, Marea); la scelta è un incrocio:
+- **dalla Scansione**: l'apertura è il satellite a tutto schermo, due estati separate da una linea
+  che si trascina (anche da tastiera), anni giganti in carattere condensato ai lati della linea;
+- **dall'Ettaro**: il Comune disegnato con le sue celle reali da 100 m, un punto per cella con area
+  proporzionale alla superficie edificata. È il linguaggio grafico che dice da sé la precisione
+  del dato («un punto non è un edificio») ed è anche il marchio;
+- **dalla Marea**: i colori della laguna, verde d'acqua chiaro per le pagine e petrolio profondo
+  per i campi scuri.
 
 ### Colore
-| Nome | Hex | Ruolo |
+| Nome (variabile CSS) | Hex | Ruolo |
 |---|---|---|
-| Antracite | `#151C20` | campo della mappa, fondo dell'atlante |
-| Carta | `#F1E9DA` | pagine editoriali, margini del foglio |
-| Inchiostro | `#1E2A30` | testo su carta (contrasto 12,9:1 su Carta) |
-| Blu laguna | `#1F4A5C` | acqua nella base cartografica, collegamenti, focus |
-| Verde barena | `#9BC8C3` | stato attivo su fondo scuro, linee di confine |
-| Ocra | `#D9AE72` | **solo il tempo**: anno selezionato, tacca attiva, cursore |
-| Mattone | `#C85D4B` | **solo i dati**: aumento di suolo consumato / perdita |
+| Petrolio (`--antracite`) | `#0A2A30` | campi scuri: atlante, mappe, sezione storie |
+| Acqua chiara (`--carta`) | `#E3EBE7` | fondo delle pagine |
+| Inchiostro (`--inchiostro`) | `#0B2F36` | testo (contrasto ≈ 12:1 sul fondo) |
+| Inchiostro tenue (`--inchiostro-2`) | `#4A666C` | note e fonti (≥ 4,5:1) |
+| Segnale (`--ocra`) | `#2A3CF5` sul chiaro, `#93A0FF` sullo scuro | **il cambiamento e il tempo scelto**: celle nuove, anno attivo, tacca attiva |
+| Mattone (`--mattone`) | `#D9482B` | **solo nei dati**: perdita, artificializzazione |
 
-Decisione rispetto al brief: la palette indicativa (carta antica + antracite + ocra + mattone)
-rischia di cadere nel cliché «crema + serif + terracotta». Per evitarlo: il fondo dominante del
-prodotto è l'antracite della mappa, non la carta; il mattone non è mai un colore d'accento
-dell'interfaccia (niente pulsanti mattone) ma ha un significato fisso nei dati; l'ocra ha un solo
-significato, il tempo. Ogni colore dell'interfaccia vuol dire una cosa sola.
-
-Scale dati: sequenziali e divergenti scelte per daltonismo (derivate da cividis/viridis e da una
-divergente blu-mattone con punto neutro chiaro), sempre con legenda numerica e alternativa testuale.
+I nomi storici delle variabili restano per non toccare decine di file; il significato è quello
+della tabella. Ogni colore dell'interfaccia vuol dire una cosa sola.
 
 ### Tipografia
-- **Bodoni Moda** (variabile, asse ottico 6–96, OFL): titoli, anni, grandi numeri. È un Bodoni,
-  cioè la tradizione tipografica italiana degli atlanti e delle tavole a stampa; l'asse ottico
-  permette anni giganti ad alto contrasto e titoletti leggibili con lo stesso disegno.
-- **Source Sans 3** (variabile, OFL): testo, interfaccia, dati. Cifre tabellari (`tnum`) per
-  coordinate, valori e tabelle; nessun monospazio.
-- Scala modulare 1,25 (terza maggiore) su base 17 px: 13,6 · 17 · 21,25 · 26,6 · 33,2 · 41,5 · 51,9 · 64,8.
-  Gli anni del racconto usano la misura «display» fluida fino a 18 rem.
-- Niente maiuscoletto spaziato sopra ai titoli; le etichette sono in tondo, minuscole iniziali.
+Una sola famiglia, **Archivo** (Omnibus-Type, OFL), variabile in peso (100–900) e larghezza
+(62–125%), self-hosted:
+- **espansa e pesante** (118%, 750–820) per titoli e marchio;
+- **condensata** (64%, 720–800) per anni e grandi cifre: gli anni dell'apertura e del cartiglio,
+  le misure, i numeri dei capitoli;
+- **normale** per testo e interfaccia.
+Niente maiuscoletto spaziato, niente monospazio, niente punti mediani come separatori.
 
-### Layout
-Atlante (desktop):
-```
-+--+--------------------------------------------------------+--+
-|  | 45°30'                    45°31'                  45°32'|  |  <- graduazioni reali
-|  |                                                        |  |
-|  |                    CAMPO DELLA MAPPA                   |  |
-|  |                                                        |  |
-|  |                                         +-------------+|  |
-|  |                                         | CARTIGLIO   ||  |
-|  |                                         | 1954 · fonte||  |
-|  +--------------------------------------------------------+  |
-|   ‖   |      |  |  |  |  |  |    |    |        |         ▲    |  <- righello del tempo
-+--------------------------------------------------------------+
-```
-Il pannello livelli è un margine sinistro ripiegabile, non un riquadro galleggiante.
+### Movimento
+1. Una sola sequenza non richiesta: all'apertura la linea della scansione scorre una volta verso
+   il centro per mostrarsi; con `prefers-reduced-motion` resta ferma.
+2. Tra epoche o date diverse non ci sono mai stati intermedi animati: le celle cambiano di colpo,
+   il video passa per il nero, le immagini si confrontano solo affiancate.
+3. Il resto del movimento risponde all'utente.
 
-Mobile: il foglio perde i margini graduati laterali (resta la graduazione superiore), il
-cartiglio diventa una riga espandibile sopra il righello; il righello è scorrevole a pollice
-con tacche da 44 px minimi.
+### Marchio
+Nove celle da un ettaro: sette nel colore del testo, due nel colore del segnale, già costruite e
+costruite dopo. Logotipo «Venezia che cambia» in Archivo espanso.
 
-Pagine editoriali: colonna di testo a sinistra (max 66 caratteri), margine destro largo per note
-di fonte allineate al paragrafo (come note a margine di un atlante), immagini a tutta larghezza.
-
-### Principi
-1. Ogni elemento strutturale codifica un'informazione (graduazioni = coordinate vere; tacche =
-   anni documentati; cartiglio = provenienza).
-2. Una sola sequenza animata non richiesta dall'utente: l'apertura della homepage.
-3. Il movimento risponde all'utente e mostra che cosa è cambiato (cambio anno, confronto).
-4. Il sito deve essere bello anche fermo: con `prefers-reduced-motion` l'apertura diventa
-   una composizione statica di due date.
-
-## Logo
-Marchio sintetico: due rettangoli sovrapposti e sfalsati, come due fogli di rilievo di date
-diverse posati l'uno sull'altro, con l'area di sovrapposizione campita — la differenza tra due
-tempi. Logotipo «Venezia che cambia» in Bodoni Moda a ottica alta.
-
-## Revisioni
-Registro dei cicli di revisione (screenshot in `tests/visual/`): vedi sezione in PROJECT_STATUS.md.
+### Atlante
+Il campo della mappa resta scuro (petrolio) con graduazioni delle coordinate reali, cartiglio
+con anno condensato, fonte, sensore e risoluzione, righello con tacche solo negli anni documentati.

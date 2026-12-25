@@ -206,7 +206,6 @@ const osm = (lat: number, lng: number) =>
   }
   h2 {
     font-size: var(--t3);
-    font-variation-settings: 'opsz' 60;
     line-height: 1.05;
     margin: 0 0 var(--s2);
   }
@@ -244,8 +243,9 @@ const osm = (lat: number, lng: number) =>
     border-bottom: 1px solid var(--riga-carta);
   }
   .anno {
+    font-stretch: var(--stretto);
+    font-weight: 760;
     font-family: var(--serif);
-    font-variation-settings: 'opsz' 40;
     color: var(--inchiostro);
   }
   .rif {

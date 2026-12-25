@@ -25,22 +25,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <title>{titoloCompleto}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content={tema === 'scuro' ? 'dark' : 'light'} />
-    <meta name="theme-color" content={tema === 'scuro' ? '#151C20' : '#F1E9DA'} />
+    <meta name="theme-color" content={tema === 'scuro' ? '#0A2A30' : '#E3EBE7'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="/fonts/BodoniModa-opsz-wght.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/SourceSans3-wght.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <link rel="preload" href="/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
