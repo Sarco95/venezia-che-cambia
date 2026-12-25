@@ -1,0 +1,51 @@
+{
+ "crs": "ESRI:54009",
+ "x0": 977100.0,
+ "y0": 5402800.0,
+ "cella_m": 100.0,
+ "larghezza": 342,
+ "altezza": 375,
+ "epoche": [
+  1975,
+  1990,
+  2000,
+  2020
+ ],
+ "natura": {
+  "1975": "osservazione",
+  "1990": "osservazione",
+  "2000": "osservazione",
+  "2020": "interpolazione"
+ },
+ "nessun_dato": 65535,
+ "unita": "m\u00b2 edificati per cella",
+ "file": "ghsl/griglia_edificato.u16z",
+ "metodo": "centro della cella",
+ "controllo": [
+  [
+   12.1,
+   45.2,
+   975171.719,
+   5361928.12
+  ],
+  [
+   12.34,
+   45.44,
+   991870.56,
+   5387910.583
+  ],
+  [
+   12.6,
+   45.62,
+   1010734.141,
+   5407370.513
+  ],
+  [
+   12.24,
+   45.49,
+   983284.509,
+   5393318.439
+  ]
+ ],
+ "fonte": "GHS-BUILT-S R2023A, European Commission JRC (CC BY 4.0)"
+}

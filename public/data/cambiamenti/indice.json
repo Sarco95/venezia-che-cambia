@@ -1,0 +1,761 @@
+[
+ {
+  "id": "ghsl-1975-1990",
+  "tema": "edificato",
+  "da": 1975,
+  "a": 1990,
+  "tipo": "raster-dati",
+  "sorgente": "cambiamenti/ghsl_1975_1990.pmtiles",
+  "fonti": [
+   "ghsl-built-s"
+  ],
+  "risoluzione_m": 100,
+  "legenda": [
+   {
+    "valore": 0,
+    "etichetta": "diminuzione oltre 20 punti",
+    "colore": "#4f9a94"
+   },
+   {
+    "valore": 1,
+    "etichetta": "diminuzione 5–20 punti",
+    "colore": "#9bc8c3"
+   },
+   {
+    "valore": 2,
+    "etichetta": "aumento 5–20 punti",
+    "colore": "#e3b778"
+   },
+   {
+    "valore": 3,
+    "etichetta": "aumento oltre 20 punti",
+    "colore": "#c85d4b"
+   }
+  ],
+  "statistiche": {
+   "comune": {
+    "aumenti_m2": 826384,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 826384
+   },
+   "m1": {
+    "aumenti_m2": 234034,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 234034
+   },
+   "m2": {
+    "aumenti_m2": 165077,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 165077
+   },
+   "m3": {
+    "aumenti_m2": 123642,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 123642
+   },
+   "m4": {
+    "aumenti_m2": 93475,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 93475
+   },
+   "m5": {
+    "aumenti_m2": 102891,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 102891
+   },
+   "m6": {
+    "aumenti_m2": 107264,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 107264
+   }
+  },
+  "nota": "Variazione della superficie edificata stimata in ogni cella da 1 ettaro tra due epoche osservate del GHSL. Le celle con variazione inferiore a 5 punti percentuali sono considerate stabili e non colorate. Non indica edifici costruiti o demoliti uno per uno."
+ },
+ {
+  "id": "ghsl-1975-2000",
+  "tema": "edificato",
+  "da": 1975,
+  "a": 2000,
+  "tipo": "raster-dati",
+  "sorgente": "cambiamenti/ghsl_1975_2000.pmtiles",
+  "fonti": [
+   "ghsl-built-s"
+  ],
+  "risoluzione_m": 100,
+  "legenda": [
+   {
+    "valore": 0,
+    "etichetta": "diminuzione oltre 20 punti",
+    "colore": "#4f9a94"
+   },
+   {
+    "valore": 1,
+    "etichetta": "diminuzione 5–20 punti",
+    "colore": "#9bc8c3"
+   },
+   {
+    "valore": 2,
+    "etichetta": "aumento 5–20 punti",
+    "colore": "#e3b778"
+   },
+   {
+    "valore": 3,
+    "etichetta": "aumento oltre 20 punti",
+    "colore": "#c85d4b"
+   }
+  ],
+  "statistiche": {
+   "comune": {
+    "aumenti_m2": 2583836,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 2583836
+   },
+   "m1": {
+    "aumenti_m2": 396874,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 396874
+   },
+   "m2": {
+    "aumenti_m2": 309119,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 309119
+   },
+   "m3": {
+    "aumenti_m2": 488425,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 488425
+   },
+   "m4": {
+    "aumenti_m2": 440016,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 440016
+   },
+   "m5": {
+    "aumenti_m2": 439152,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 439152
+   },
+   "m6": {
+    "aumenti_m2": 510251,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 510251
+   }
+  },
+  "nota": "Variazione della superficie edificata stimata in ogni cella da 1 ettaro tra due epoche osservate del GHSL. Le celle con variazione inferiore a 5 punti percentuali sono considerate stabili e non colorate. Non indica edifici costruiti o demoliti uno per uno."
+ },
+ {
+  "id": "ghsl-1990-2000",
+  "tema": "edificato",
+  "da": 1990,
+  "a": 2000,
+  "tipo": "raster-dati",
+  "sorgente": "cambiamenti/ghsl_1990_2000.pmtiles",
+  "fonti": [
+   "ghsl-built-s"
+  ],
+  "risoluzione_m": 100,
+  "legenda": [
+   {
+    "valore": 0,
+    "etichetta": "diminuzione oltre 20 punti",
+    "colore": "#4f9a94"
+   },
+   {
+    "valore": 1,
+    "etichetta": "diminuzione 5–20 punti",
+    "colore": "#9bc8c3"
+   },
+   {
+    "valore": 2,
+    "etichetta": "aumento 5–20 punti",
+    "colore": "#e3b778"
+   },
+   {
+    "valore": 3,
+    "etichetta": "aumento oltre 20 punti",
+    "colore": "#c85d4b"
+   }
+  ],
+  "statistiche": {
+   "comune": {
+    "aumenti_m2": 1757452,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 1757452
+   },
+   "m1": {
+    "aumenti_m2": 162840,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 162840
+   },
+   "m2": {
+    "aumenti_m2": 144042,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 144042
+   },
+   "m3": {
+    "aumenti_m2": 364782,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 364782
+   },
+   "m4": {
+    "aumenti_m2": 346540,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 346540
+   },
+   "m5": {
+    "aumenti_m2": 336260,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 336260
+   },
+   "m6": {
+    "aumenti_m2": 402987,
+    "diminuzioni_m2": 0,
+    "saldo_m2": 402987
+   }
+  },
+  "nota": "Variazione della superficie edificata stimata in ogni cella da 1 ettaro tra due epoche osservate del GHSL. Le celle con variazione inferiore a 5 punti percentuali sono considerate stabili e non colorate. Non indica edifici costruiti o demoliti uno per uno."
+ },
+ {
+  "id": "ccs-2012-2015",
+  "tema": "copertura",
+  "da": 2012,
+  "a": 2015,
+  "tipo": "vettoriale",
+  "codifica": "transizioni:tipo",
+  "sorgente": "cambiamenti/ccs_2012_2015.pmtiles",
+  "fonti": [
+   "rv-ccs"
+  ],
+  "legenda": [
+   {
+    "valore": "artificializzazione",
+    "etichetta": "Diventa superficie artificiale",
+    "colore": "#c85d4b"
+   },
+   {
+    "valore": "rinaturalizzazione",
+    "etichetta": "Da artificiale a non artificiale",
+    "colore": "#5f8a62"
+   },
+   {
+    "valore": "agricolo-naturale",
+    "etichetta": "Da agricolo a bosco, zona umida o acqua",
+    "colore": "#9bc8c3"
+   },
+   {
+    "valore": "naturale-agricolo",
+    "etichetta": "Da bosco, zona umida o acqua ad agricolo",
+    "colore": "#d9ae72"
+   },
+   {
+    "valore": "altre",
+    "etichetta": "Altre transizioni tra classi naturali",
+    "colore": "#8b9599"
+   }
+  ],
+  "statistiche": {
+   "comune": {
+    "agricolo-naturale": 0.04,
+    "altre": 0.92,
+    "artificializzazione": 50.95,
+    "rinaturalizzazione": 1.11
+   },
+   "m3": {
+    "agricolo-naturale": 0.04,
+    "altre": 0.92,
+    "artificializzazione": 26.59,
+    "rinaturalizzazione": 0.08
+   },
+   "m4": {
+    "artificializzazione": 8.04
+   },
+   "m5": {
+    "artificializzazione": 4.19,
+    "rinaturalizzazione": 1.04
+   },
+   "m6": {
+    "artificializzazione": 12.13
+   }
+  },
+  "matrice_comune_ha": {
+   "1>2": 1.04,
+   "1>5": 0.08,
+   "2>1": 49.46,
+   "2>5": 0.04,
+   "3>1": 0.12,
+   "4>1": 1.35,
+   "4>5": 0.92,
+   "5>1": 0.02
+  },
+  "nota": "Aree in cui la classe di copertura di 1° livello cambia tra le due edizioni della carta regionale, entrambe con lo stesso metodo. Parte delle differenze può dipendere da correzioni di fotointerpretazione e non da trasformazioni reali."
+ },
+ {
+  "id": "ccs-2015-2018",
+  "tema": "copertura",
+  "da": 2015,
+  "a": 2018,
+  "tipo": "vettoriale",
+  "codifica": "transizioni:tipo",
+  "sorgente": "cambiamenti/ccs_2015_2018.pmtiles",
+  "fonti": [
+   "rv-ccs"
+  ],
+  "legenda": [
+   {
+    "valore": "artificializzazione",
+    "etichetta": "Diventa superficie artificiale",
+    "colore": "#c85d4b"
+   },
+   {
+    "valore": "rinaturalizzazione",
+    "etichetta": "Da artificiale a non artificiale",
+    "colore": "#5f8a62"
+   },
+   {
+    "valore": "agricolo-naturale",
+    "etichetta": "Da agricolo a bosco, zona umida o acqua",
+    "colore": "#9bc8c3"
+   },
+   {
+    "valore": "naturale-agricolo",
+    "etichetta": "Da bosco, zona umida o acqua ad agricolo",
+    "colore": "#d9ae72"
+   },
+   {
+    "valore": "altre",
+    "etichetta": "Altre transizioni tra classi naturali",
+    "colore": "#8b9599"
+   }
+  ],
+  "statistiche": {
+   "comune": {
+    "agricolo-naturale": 4.79,
+    "altre": 0.12,
+    "artificializzazione": 48.77,
+    "naturale-agricolo": 0.03,
+    "rinaturalizzazione": 2.36
+   },
+   "m1": {
+    "agricolo-naturale": 0.01,
+    "altre": 0.1,
+    "artificializzazione": 0.01,
+    "naturale-agricolo": 0.01,
+    "rinaturalizzazione": 0.02
+   },
+   "m2": {
+    "altre": 0.01,
+    "artificializzazione": 0.01,
+    "rinaturalizzazione": 0.01
+   },
+   "m3": {
+    "agricolo-naturale": 0.01,
+    "artificializzazione": 21.46,
+    "naturale-agricolo": 0.01,
+    "rinaturalizzazione": 2.09
+   },
+   "m4": {
+    "artificializzazione": 9.41,
+    "rinaturalizzazione": 0.01
+   },
+   "m5": {
+    "artificializzazione": 3.48,
+    "rinaturalizzazione": 0.01
+   },
+   "m6": {
+    "agricolo-naturale": 4.76,
+    "artificializzazione": 14.4,
+    "rinaturalizzazione": 0.22
+   }
+  },
+  "matrice_comune_ha": {
+   "1>2": 2.32,
+   "1>5": 0.03,
+   "2>1": 45.89,
+   "2>4": 0.01,
+   "2>5": 4.78,
+   "3>1": 2.75,
+   "4>5": 0.05,
+   "5>1": 0.14,
+   "5>2": 0.02,
+   "5>3": 0.01,
+   "5>4": 0.05
+  },
+  "nota": "Aree in cui la classe di copertura di 1° livello cambia tra le due edizioni della carta regionale, entrambe con lo stesso metodo. Parte delle differenze può dipendere da correzioni di fotointerpretazione e non da trasformazioni reali."
+ },
+ {
+  "id": "ccs-2018-2020",
+  "tema": "copertura",
+  "da": 2018,
+  "a": 2020,
+  "tipo": "vettoriale",
+  "codifica": "transizioni:tipo",
+  "sorgente": "cambiamenti/ccs_2018_2020.pmtiles",
+  "fonti": [
+   "rv-ccs"
+  ],
+  "legenda": [
+   {
+    "valore": "artificializzazione",
+    "etichetta": "Diventa superficie artificiale",
+    "colore": "#c85d4b"
+   },
+   {
+    "valore": "rinaturalizzazione",
+    "etichetta": "Da artificiale a non artificiale",
+    "colore": "#5f8a62"
+   },
+   {
+    "valore": "agricolo-naturale",
+    "etichetta": "Da agricolo a bosco, zona umida o acqua",
+    "colore": "#9bc8c3"
+   },
+   {
+    "valore": "naturale-agricolo",
+    "etichetta": "Da bosco, zona umida o acqua ad agricolo",
+    "colore": "#d9ae72"
+   },
+   {
+    "valore": "altre",
+    "etichetta": "Altre transizioni tra classi naturali",
+    "colore": "#8b9599"
+   }
+  ],
+  "statistiche": {
+   "comune": {
+    "artificializzazione": 21.07,
+    "rinaturalizzazione": 0.15
+   },
+   "m3": {
+    "artificializzazione": 5.29,
+    "rinaturalizzazione": 0.15
+   },
+   "m4": {
+    "artificializzazione": 7.58
+   },
+   "m5": {
+    "artificializzazione": 3.22
+   },
+   "m6": {
+    "artificializzazione": 4.97
+   }
+  },
+  "matrice_comune_ha": {
+   "1>2": 0.15,
+   "2>1": 21.07
+  },
+  "nota": "Aree in cui la classe di copertura di 1° livello cambia tra le due edizioni della carta regionale, entrambe con lo stesso metodo. Parte delle differenze può dipendere da correzioni di fotointerpretazione e non da trasformazioni reali."
+ },
+ {
+  "id": "ccs-2012-2020",
+  "tema": "copertura",
+  "da": 2012,
+  "a": 2020,
+  "tipo": "vettoriale",
+  "codifica": "transizioni:tipo",
+  "sorgente": "cambiamenti/ccs_2012_2020.pmtiles",
+  "fonti": [
+   "rv-ccs"
+  ],
+  "legenda": [
+   {
+    "valore": "artificializzazione",
+    "etichetta": "Diventa superficie artificiale",
+    "colore": "#c85d4b"
+   },
+   {
+    "valore": "rinaturalizzazione",
+    "etichetta": "Da artificiale a non artificiale",
+    "colore": "#5f8a62"
+   },
+   {
+    "valore": "agricolo-naturale",
+    "etichetta": "Da agricolo a bosco, zona umida o acqua",
+    "colore": "#9bc8c3"
+   },
+   {
+    "valore": "naturale-agricolo",
+    "etichetta": "Da bosco, zona umida o acqua ad agricolo",
+    "colore": "#d9ae72"
+   },
+   {
+    "valore": "altre",
+    "etichetta": "Altre transizioni tra classi naturali",
+    "colore": "#8b9599"
+   }
+  ],
+  "statistiche": {
+   "comune": {
+    "agricolo-naturale": 4.84,
+    "altre": 1.05,
+    "artificializzazione": 118.69,
+    "naturale-agricolo": 0.93,
+    "rinaturalizzazione": 1.51
+   },
+   "m1": {
+    "agricolo-naturale": 0.02,
+    "altre": 0.12,
+    "artificializzazione": 0.02,
+    "naturale-agricolo": 0.01,
+    "rinaturalizzazione": 0.02
+   },
+   "m2": {
+    "altre": 0.01,
+    "artificializzazione": 0.01,
+    "rinaturalizzazione": 0.01
+   },
+   "m3": {
+    "agricolo-naturale": 0.06,
+    "altre": 0.92,
+    "artificializzazione": 51.43,
+    "naturale-agricolo": 0.89,
+    "rinaturalizzazione": 0.41
+   },
+   "m4": {
+    "artificializzazione": 25.03,
+    "rinaturalizzazione": 0.01
+   },
+   "m5": {
+    "artificializzazione": 10.9,
+    "rinaturalizzazione": 1.05
+   },
+   "m6": {
+    "agricolo-naturale": 4.76,
+    "artificializzazione": 31.29,
+    "naturale-agricolo": 0.02,
+    "rinaturalizzazione": 0.02
+   }
+  },
+  "matrice_comune_ha": {
+   "1>2": 1.39,
+   "1>3": 0.01,
+   "1>5": 0.11,
+   "2>1": 115.19,
+   "2>3": 0.01,
+   "2>4": 0.01,
+   "2>5": 4.83,
+   "3>1": 2.85,
+   "3>2": 0.02,
+   "4>1": 0.47,
+   "4>2": 0.88,
+   "4>5": 0.98,
+   "5>1": 0.16,
+   "5>2": 0.03,
+   "5>3": 0.01,
+   "5>4": 0.06
+  },
+  "nota": "Aree in cui la classe di copertura di 1° livello cambia tra le due edizioni della carta regionale, entrambe con lo stesso metodo. Parte delle differenze può dipendere da correzioni di fotointerpretazione e non da trasformazioni reali."
+ },
+ {
+  "id": "ccs-2021-2022",
+  "tema": "copertura",
+  "da": 2021,
+  "a": 2022,
+  "tipo": "vettoriale",
+  "codifica": "transizioni:tipo",
+  "sorgente": "cambiamenti/ccs_2021_2022.pmtiles",
+  "fonti": [
+   "rv-ccs"
+  ],
+  "legenda": [
+   {
+    "valore": "artificializzazione",
+    "etichetta": "Diventa superficie artificiale",
+    "colore": "#c85d4b"
+   },
+   {
+    "valore": "rinaturalizzazione",
+    "etichetta": "Da artificiale a non artificiale",
+    "colore": "#5f8a62"
+   },
+   {
+    "valore": "agricolo-naturale",
+    "etichetta": "Da agricolo a bosco, zona umida o acqua",
+    "colore": "#9bc8c3"
+   },
+   {
+    "valore": "naturale-agricolo",
+    "etichetta": "Da bosco, zona umida o acqua ad agricolo",
+    "colore": "#d9ae72"
+   },
+   {
+    "valore": "altre",
+    "etichetta": "Altre transizioni tra classi naturali",
+    "colore": "#8b9599"
+   }
+  ],
+  "statistiche": {
+   "comune": {
+    "agricolo-naturale": 0.52,
+    "artificializzazione": 29.18,
+    "naturale-agricolo": 0.34,
+    "rinaturalizzazione": 1.57
+   },
+   "m1": {
+    "artificializzazione": 0.06
+   },
+   "m3": {
+    "artificializzazione": 7.07,
+    "naturale-agricolo": 0.34,
+    "rinaturalizzazione": 0.91
+   },
+   "m4": {
+    "agricolo-naturale": 0.52,
+    "artificializzazione": 3.43,
+    "rinaturalizzazione": 0.35
+   },
+   "m5": {
+    "artificializzazione": 1.26
+   },
+   "m6": {
+    "artificializzazione": 17.36,
+    "rinaturalizzazione": 0.31
+   }
+  },
+  "matrice_comune_ha": {
+   "1>2": 1.57,
+   "2>1": 28.87,
+   "2>5": 0.52,
+   "3>1": 0.24,
+   "3>2": 0.34,
+   "5>1": 0.06
+  },
+  "nota": "Aree in cui la classe di copertura di 1° livello cambia tra le due edizioni della carta regionale, entrambe con lo stesso metodo. Parte delle differenze può dipendere da correzioni di fotointerpretazione e non da trasformazioni reali."
+ },
+ {
+  "id": "ccs-2022-2023",
+  "tema": "copertura",
+  "da": 2022,
+  "a": 2023,
+  "tipo": "vettoriale",
+  "codifica": "transizioni:tipo",
+  "sorgente": "cambiamenti/ccs_2022_2023.pmtiles",
+  "fonti": [
+   "rv-ccs"
+  ],
+  "legenda": [
+   {
+    "valore": "artificializzazione",
+    "etichetta": "Diventa superficie artificiale",
+    "colore": "#c85d4b"
+   },
+   {
+    "valore": "rinaturalizzazione",
+    "etichetta": "Da artificiale a non artificiale",
+    "colore": "#5f8a62"
+   },
+   {
+    "valore": "agricolo-naturale",
+    "etichetta": "Da agricolo a bosco, zona umida o acqua",
+    "colore": "#9bc8c3"
+   },
+   {
+    "valore": "naturale-agricolo",
+    "etichetta": "Da bosco, zona umida o acqua ad agricolo",
+    "colore": "#d9ae72"
+   },
+   {
+    "valore": "altre",
+    "etichetta": "Altre transizioni tra classi naturali",
+    "colore": "#8b9599"
+   }
+  ],
+  "statistiche": {
+   "comune": {
+    "artificializzazione": 24.35
+   },
+   "m1": {
+    "artificializzazione": 1.25
+   },
+   "m3": {
+    "artificializzazione": 4.78
+   },
+   "m4": {
+    "artificializzazione": 1.44
+   },
+   "m5": {
+    "artificializzazione": 7.11
+   },
+   "m6": {
+    "artificializzazione": 9.77
+   }
+  },
+  "matrice_comune_ha": {
+   "2>1": 24.13,
+   "5>1": 0.22
+  },
+  "nota": "Aree in cui la classe di copertura di 1° livello cambia tra le due edizioni della carta regionale, entrambe con lo stesso metodo. Parte delle differenze può dipendere da correzioni di fotointerpretazione e non da trasformazioni reali."
+ },
+ {
+  "id": "ccs-2021-2023",
+  "tema": "copertura",
+  "da": 2021,
+  "a": 2023,
+  "tipo": "vettoriale",
+  "codifica": "transizioni:tipo",
+  "sorgente": "cambiamenti/ccs_2021_2023.pmtiles",
+  "fonti": [
+   "rv-ccs"
+  ],
+  "legenda": [
+   {
+    "valore": "artificializzazione",
+    "etichetta": "Diventa superficie artificiale",
+    "colore": "#c85d4b"
+   },
+   {
+    "valore": "rinaturalizzazione",
+    "etichetta": "Da artificiale a non artificiale",
+    "colore": "#5f8a62"
+   },
+   {
+    "valore": "agricolo-naturale",
+    "etichetta": "Da agricolo a bosco, zona umida o acqua",
+    "colore": "#9bc8c3"
+   },
+   {
+    "valore": "naturale-agricolo",
+    "etichetta": "Da bosco, zona umida o acqua ad agricolo",
+    "colore": "#d9ae72"
+   },
+   {
+    "valore": "altre",
+    "etichetta": "Altre transizioni tra classi naturali",
+    "colore": "#8b9599"
+   }
+  ],
+  "statistiche": {
+   "comune": {
+    "agricolo-naturale": 0.52,
+    "artificializzazione": 53.53,
+    "rinaturalizzazione": 1.57
+   },
+   "m1": {
+    "artificializzazione": 1.31
+   },
+   "m3": {
+    "artificializzazione": 11.85,
+    "rinaturalizzazione": 0.91
+   },
+   "m4": {
+    "agricolo-naturale": 0.52,
+    "artificializzazione": 4.87,
+    "rinaturalizzazione": 0.35
+   },
+   "m5": {
+    "artificializzazione": 8.37
+   },
+   "m6": {
+    "artificializzazione": 27.13,
+    "rinaturalizzazione": 0.31
+   }
+  },
+  "matrice_comune_ha": {
+   "1>2": 1.57,
+   "2>1": 52.66,
+   "2>5": 0.52,
+   "3>1": 0.58,
+   "5>1": 0.28
+  },
+  "nota": "Aree in cui la classe di copertura di 1° livello cambia tra le due edizioni della carta regionale, entrambe con lo stesso metodo. Parte delle differenze può dipendere da correzioni di fotointerpretazione e non da trasformazioni reali."
+ }
+]
