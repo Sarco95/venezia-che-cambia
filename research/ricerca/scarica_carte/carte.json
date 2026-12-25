@@ -1,22 +1,68 @@
 {
- "File:Map by the US Army Map Service - Chioggia - italy 50k - txu-pclmaps-oclc-6540719-chioggia-65-i.jpg": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Map_by_the_US_Army_Map_Service_-_Chioggia_-_italy_50k_-_txu-pclmaps-oclc-6540719-chioggia-65-i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Chioggia_-_italy_50k_-_txu-pclmaps-oclc-6540719-chioggia-65-i.jpg",
-  "w": 4960,
-  "h": 4154,
-  "licenza": "Public domain",
-  "descr": "Chioggia - Sheet 65-I, 1:50,000 (3.0 MB) - Italy, Series 4229, 1:50,000, U.S. Army Map Service, 1941-",
-  "autore": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Army_Map_Service\" class=\"extiw\" title=\"w:en:Army Map Service\"><span title=\"cartographic service of US Army\">United States Army Map Service</span></a></bdi>",
-  "data": null
- },
- "File:Map by the US Army Map Service - Venezia - italy 50k - txu-pclmaps-oclc-6540719-venezia-51-ii.jpg": {
-  "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Map_by_the_US_Army_Map_Service_-_Venezia_-_italy_50k_-_txu-pclmaps-oclc-6540719-venezia-51-ii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Venezia_-_italy_50k_-_txu-pclmaps-oclc-6540719-venezia-51-ii.jpg",
-  "w": 4922,
-  "h": 4129,
-  "licenza": "Public domain",
-  "descr": "Venezia - Sheet 51-II, 1:50,000 (4.6 MB) - Italy, Series 4229, 1:50,000, U.S. Army Map Service, 1941-",
-  "autore": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Army_Map_Service\" class=\"extiw\" title=\"w:en:Army Map Service\"><span title=\"cartographic service of US Army\">United States Army Map Service</span></a></bdi>",
-  "data": null
+ "categorie": [
+  "Category:Maps by the United States Army Map Service Series 4229",
+  "Category:Maps by the United States Army Map Service to review",
+  "Category:Maps in the Perry-Castañeda Library",
+  "Category:Media needing category review as of 16 April 2025",
+  "Category:PD US Military",
+  "Category:Uploaded with OpenRefine"
+ ],
+ "fogli": {
+  "File:Map by the US Army Map Service - Monselice - italy 50k - txu-pclmaps-oclc-6540719-monselice-64-i.jpg": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Map_by_the_US_Army_Map_Service_-_Monselice_-_italy_50k_-_txu-pclmaps-oclc-6540719-monselice-64-i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Monselice_-_italy_50k_-_txu-pclmaps-oclc-6540719-monselice-64-i.jpg",
+   "w": 3472,
+   "h": 2901,
+   "licenza": "Public domain",
+   "descr": "Monselice - Sheet 64-I, 1:50,000 (3.2 MB) - Italy, Series 4229, 1:50,000, U.S. Army Map Service, 1941-"
+  },
+  "File:Map by the US Army Map Service - Montebelluna - italy 50k - txu-pclmaps-oclc-6540719-montebelluna-38-iii.jpg": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Map_by_the_US_Army_Map_Service_-_Montebelluna_-_italy_50k_-_txu-pclmaps-oclc-6540719-montebelluna-38-iii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Montebelluna_-_italy_50k_-_txu-pclmaps-oclc-6540719-montebelluna-38-iii.jpg",
+   "w": 5023,
+   "h": 4161,
+   "licenza": "Public domain",
+   "descr": "Montebelluna - Sheet 38-III, 1:50,000 (5.9 MB) - Italy, Series 4229, 1:50,000, U.S. Army Map Service, 1941-"
+  },
+  "File:Map by the US Army Map Service - Porto di Piave Vecchia - italy 50k - txu-pclmaps-oclc-6540719-porto-di-piave-vecchia-52-iii.jpg": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/Map_by_the_US_Army_Map_Service_-_Porto_di_Piave_Vecchia_-_italy_50k_-_txu-pclmaps-oclc-6540719-porto-di-piave-vecchia-52-iii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Porto_di_Piave_Vecchia_-_italy_50k_-_txu-pclmaps-oclc-6540719-porto-di-piave-vecchia-52-iii.jpg",
+   "w": 3472,
+   "h": 2890,
+   "licenza": "Public domain",
+   "descr": "Porto di Piave Vecchia - Sheet 52-III, 1:50,000 (1.6 MB) - Italy, Series 4229, 1:50,000, U.S. Army Map Service, 1941-"
+  },
+  "File:Map by the US Army Map Service - S. Dona di Piave - italy 50k - txu-pclmaps-oclc-6540719-s-dona-di-piave-52-iv.jpg": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Map_by_the_US_Army_Map_Service_-_S._Dona_di_Piave_-_italy_50k_-_txu-pclmaps-oclc-6540719-s-dona-di-piave-52-iv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_S._Dona_di_Piave_-_italy_50k_-_txu-pclmaps-oclc-6540719-s-dona-di-piave-52-iv.jpg",
+   "w": 4971,
+   "h": 4183,
+   "licenza": "Public domain",
+   "descr": "S. Dona di Piave - Sheet 52-IV, 1:50,000 (6.5 MB) - Italy, Series 4229, 1:50,000, U.S. Army Map Service, 1941-"
+  },
+  "File:Map by the US Army Map Service - Salzano - italy 50k - txu-pclmaps-oclc-6540719-salzano-51-iv.jpg": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Map_by_the_US_Army_Map_Service_-_Salzano_-_italy_50k_-_txu-pclmaps-oclc-6540719-salzano-51-iv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Salzano_-_italy_50k_-_txu-pclmaps-oclc-6540719-salzano-51-iv.jpg",
+   "w": 4935,
+   "h": 4120,
+   "licenza": "Public domain",
+   "descr": "Salzano - Sheet 51-IV, 1:50,000 (6.1 MB) - Italy, Series 4229, 1:50,000, U.S. Army Map Service, 1941-"
+  },
+  "File:Map by the US Army Map Service - Spresiano - italy 50k - txu-pclmaps-oclc-6540719-spresiano-38-ii.jpg": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Map_by_the_US_Army_Map_Service_-_Spresiano_-_italy_50k_-_txu-pclmaps-oclc-6540719-spresiano-38-ii.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Spresiano_-_italy_50k_-_txu-pclmaps-oclc-6540719-spresiano-38-ii.jpg",
+   "w": 5002,
+   "h": 4145,
+   "licenza": "Public domain",
+   "descr": "Spresiano - Sheet 38-II, 1:50,000 (6.0 MB) - Italy, Series 4229, 1:50,000, U.S. Army Map Service, 1941-"
+  },
+  "File:Map by the US Army Map Service - Treviso - italy 50k - txu-pclmaps-oclc-6540719-treviso-51-i.jpg": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Map_by_the_US_Army_Map_Service_-_Treviso_-_italy_50k_-_txu-pclmaps-oclc-6540719-treviso-51-i.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Treviso_-_italy_50k_-_txu-pclmaps-oclc-6540719-treviso-51-i.jpg",
+   "w": 4998,
+   "h": 4145,
+   "licenza": "Public domain",
+   "descr": "Treviso - Sheet 51-I, 1:50,000 (6.2 MB) - Italy, Series 4229, 1:50,000, U.S. Army Map Service, 1941-"
+  }
  }
 }
