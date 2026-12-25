@@ -10,36 +10,56 @@ const erroriConsole = (page: Page) => {
   return errori;
 };
 
-test('homepage: apertura fotografica, scansione satellitare, Comune a ettari', async ({ page }) => {
+test('homepage: carta 1944 e satellite allineati, tre percorsi', async ({ page }) => {
   const errori = erroriConsole(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Venezia che cambia' })).toBeVisible();
-  // le sezioni nell'ordine del brief: prima le immagini, poi i dati
-  const titoli = await page.locator('main h2').allTextContents();
-  const pos = (s: string) => titoli.findIndex((t) => t.includes(s));
-  expect(pos('Prima e dopo')).toBeGreaterThanOrEqual(0);
-  expect(pos('Prima e dopo')).toBeLessThan(pos('La macchina del tempo'));
-  expect(pos('La macchina del tempo')).toBeLessThan(pos('Venezia scomparsa'));
-  // la linea tra le due immagini si sposta da tastiera
-  const cursore = page.getByRole('slider', { name: /Confine tra l'immagine/ });
+  // la linea tra carta e satellite si sposta da tastiera
+  const cursore = page.getByRole('slider', { name: /Confine tra la carta del 1944/ });
   await cursore.focus();
   await cursore.press('Home');
-  await expect(page.locator('.scansione')).toHaveAttribute('style', /--pos:\s*4%/);
-  // il Comune a ettari: la scelta dell'epoca aggiorna la quantità, senza animazioni intermedie
-  const ettari = page.locator('.ettari');
-  await ettari.scrollIntoViewIfNeeded();
-  await ettari.getByRole('button', { name: /2000/ }).click();
-  await expect(ettari.getByRole('button', { name: /2000/ })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await expect(ettari.locator('[data-saldo-testo]')).toContainText('2000 (osservato)');
-  await ettari.getByRole('button', { name: /1975/ }).click();
-  await expect(ettari.locator('[data-saldo]')).toHaveText(/^\+0 ha$/);
-  await expect(page.getByRole('link', { name: 'Apri la macchina del tempo' })).toHaveAttribute(
-    'href',
-    '/atlante/',
-  );
+  await expect(page.locator('[data-apertura]')).toHaveAttribute('style', /--pos:\s*0%/);
+  // solo tre percorsi, nessun grafico
+  for (const nome of [/Il territorio che cambia/, /La città scomparsa/, /Ieri e oggi/]) {
+    await expect(page.locator('.percorsi').getByRole('link', { name: nome })).toBeVisible();
+  }
+  await expect(page.locator('main svg, main canvas')).toHaveCount(0);
+  expect(errori).toEqual([]);
+});
+
+test('territorio: percorso guidato, linea di divisione e cambiamenti', async ({ page }) => {
+  const errori = erroriConsole(page);
+  await page.goto('/territorio/');
+  await page.getByRole('button', { name: 'Inizia il percorso' }).click();
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'Ottant’anni di territorio' }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/t=comune/);
+  await page.getByRole('button', { name: 'Tappa successiva' }).click();
+  await expect(page.getByRole('heading', { level: 2, name: /Mestre/ })).toBeVisible();
+  const linea = page.getByRole('slider', { name: /Linea tra 1944 e 2026/ });
+  await linea.focus();
+  await linea.press('Home');
+  await expect(linea).toHaveAttribute('aria-valuenow', '3');
+  await page.getByText('Acqua e terra', { exact: false }).first().click();
+  await expect(page.locator('.tt__legenda')).toContainText('acqua permanente diventata terra');
+  // il collegamento conserva le scelte
+  await expect(page).toHaveURL(/s=acqua-terra/);
+  expect(errori).toEqual([]);
+});
+
+test('scomparsa: scheda esemplare con foto storica, oggi, cronologia e fonti', async ({ page }) => {
+  const errori = erroriConsole(page);
+  await page.goto('/scomparsa/ponte-in-ferro-degli-scalzi/');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Il ponte in ferro degli Scalzi' }),
+  ).toBeVisible();
+  await expect(page.locator('.coppia figure')).toHaveCount(2);
+  await expect(page.locator('.cronologia li')).toHaveCount(3);
+  await expect(page.locator('.scheda__fonti a[href^="https://"]')).toHaveCount(3);
+  await expect(
+    page.getByRole('link', { name: 'Guardalo nella macchina del tempo' }),
+  ).toHaveAttribute('href', /\/territorio\/#v=12\.3228,45\.4411/);
   expect(errori).toEqual([]);
 });
 
@@ -150,6 +170,8 @@ for (const percorso of [
   '/luoghi/',
   '/luoghi/molino-stucky/',
   '/scomparsa/',
+  '/scomparsa/ponte-in-ferro-degli-scalzi/',
+  '/territorio/',
 ]) {
   test(`accessibilità ${percorso}`, async ({ page }) => {
     await page.goto(percorso);
@@ -258,6 +280,8 @@ test('nessun overflow orizzontale', async ({ page }) => {
     '/luoghi/',
     '/luoghi/burano/',
     '/scomparsa/',
+    '/scomparsa/ponte-in-ferro-degli-scalzi/',
+    '/territorio/',
   ]) {
     await page.goto(p);
     const over = await page.evaluate(

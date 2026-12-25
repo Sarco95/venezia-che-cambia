@@ -1,0 +1,456 @@
+---
+/**
+ * Scheda di Venezia scomparsa: prima la fotografia storica, poi il confronto con oggi, poi la
+ * trasformazione, la cronologia, il luogo sulla carta del 1944 e sul satellite, le fonti.
+ */
+import Base from '../../layouts/Base.astro';
+import { SCHEDE } from '../../content/scomparsa';
+
+export function getStaticPaths() {
+  return SCHEDE.map((s) => ({ params: { id: s.id }, props: { s } }));
+}
+const { s } = Astro.props;
+const CATEGORIE: Record<string, string> = {
+  scomparso: 'Scomparso',
+  trasformato: 'Trasformato',
+  'senza la funzione originaria': 'Senza la funzione originaria',
+  abbandonato: 'Abbandonato',
+};
+const zoom = 16;
+---
+
+<Base title={s.nome} description={s.sintesi} tema="scuro" corrente="scomparsa">
+  <article class="scheda">
+    <header class="scheda__apertura">
+      <figure class="scheda__storica">
+        <img
+          src={s.storica.file}
+          width={s.storica.w}
+          height={s.storica.h}
+          alt={s.storica.didascalia}
+          fetchpriority="high"
+        />
+      </figure>
+      <div class="scheda__titolo">
+        <p class="scheda__categoria">
+          <a href="/scomparsa/">La città scomparsa</a> · {CATEGORIE[s.categoria]}
+        </p>
+        <h1>{s.nome}</h1>
+        <p class="scheda__arco">{s.arco}</p>
+        <p class="scheda__sintesi">{s.sintesi}</p>
+      </div>
+      <p class="scheda__credito">
+        {s.storica.anno}. {s.storica.autore},{' '}
+        {s.storica.url_licenza ? (
+          <a href={s.storica.url_licenza} rel="license noopener">
+            {s.storica.licenza}
+          </a>
+        ) : (
+          s.storica.licenza
+        )}
+        ,{' '}
+        <a href={s.storica.pagina} rel="noopener">
+          Wikimedia Commons
+        </a>
+      </p>
+    </header>
+
+    {s.oggi && (
+      <section class="scheda__confronto" aria-labelledby="t-confronto">
+        <h2 id="t-confronto">Allora e oggi</h2>
+        {!s.stessaInquadratura && (
+          <p class="scheda__nota">
+            Le due fotografie non sono scattate dallo stesso punto: per questo sono affiancate e non
+            sovrapposte.
+          </p>
+        )}
+        <div class="coppia">
+          {[s.storica, s.oggi].map((i) => (
+            <figure>
+              <img src={i.file} width={i.w} height={i.h} alt={i.didascalia} loading="lazy" />
+              <figcaption>
+                <span class="coppia__anno">{i.anno}</span>
+                <span>
+                  {i.didascalia} {i.autore},{' '}
+                  {i.url_licenza ? (
+                    <a href={i.url_licenza} rel="license noopener">
+                      {i.licenza}
+                    </a>
+                  ) : (
+                    i.licenza
+                  )}
+                  ,{' '}
+                  <a href={i.pagina} rel="noopener">
+                    Commons
+                  </a>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="scheda__corpo">
+      <div class="scheda__racconto">
+        <h2>Che cosa è cambiato</h2>
+        <p>{s.trasformazione}</p>
+        {s.intermedie?.map((i) => (
+          <figure class="scheda__intermedia">
+            <img src={i.file} width={i.w} height={i.h} alt={i.didascalia} loading="lazy" />
+            <figcaption>
+              <span class="coppia__anno">{i.anno}</span>
+              <span>
+                {i.didascalia} {i.autore},{' '}
+                {i.url_licenza ? (
+                  <a href={i.url_licenza} rel="license noopener">
+                    {i.licenza}
+                  </a>
+                ) : (
+                  i.licenza
+                )}
+                ,{' '}
+                <a href={i.pagina} rel="noopener">
+                  Commons
+                </a>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+        <h2>Cronologia</h2>
+        <ol class="cronologia">
+          {s.cronologia.map((c) => (
+            <li>
+              <span class="cronologia__anno">{c.anno}</span>
+              <span>
+                {c.evento}
+                <sup>
+                  <a href={`#fonte-${c.fonte}`} aria-label={`Fonte ${c.fonte}`}>
+                    {c.fonte}
+                  </a>
+                </sup>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <aside class="scheda__luogo" aria-labelledby="t-luogo">
+        <h2 id="t-luogo">Dove</h2>
+        <p>{s.dove}</p>
+        {s.posizione && (
+          <div class="luogo">
+            <figure>
+              <img
+                src={s.posizione.carta}
+                width={s.posizione.w}
+                height={s.posizione.h}
+                alt="Il luogo sulla carta topografica del 1944"
+                loading="lazy"
+              />
+              <figcaption>1944, carta</figcaption>
+            </figure>
+            <figure>
+              <img
+                src={s.posizione.satellite}
+                width={s.posizione.w}
+                height={s.posizione.h}
+                alt="Il luogo dal satellite Sentinel-2 nel 2026"
+                loading="lazy"
+              />
+              <figcaption>2026, satellite</figcaption>
+            </figure>
+            <span class="luogo__punto" aria-hidden="true" />
+          </div>
+        )}
+        <p class="luogo__coord">
+          {s.lat.toFixed(4)}° N, {s.lng.toFixed(4)}° E (posizione indicativa)
+        </p>
+        <a
+          class="invito"
+          href={`/territorio/#v=${s.lng},${s.lat},${zoom}&p=carta-1944&d=sentinel-2-2026`}
+        >
+          Guardalo nella macchina del tempo
+        </a>
+      </aside>
+    </section>
+
+    <section class="scheda__fonti" aria-labelledby="t-fonti">
+      <h2 id="t-fonti">Fonti</h2>
+      <ol>
+        {s.fonti.map((f, i) => (
+          <li id={`fonte-${i + 1}`}>
+            <a href={f.url} rel="noopener">
+              {f.titolo}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .scheda {
+    background: #0b1517;
+    color: #e9f1ee;
+  }
+  .scheda a {
+    color: #fff;
+  }
+  .scheda__apertura {
+    position: relative;
+    display: grid;
+  }
+  .scheda__storica {
+    margin: 0;
+    height: min(82svh, 56vw);
+    min-height: 20rem;
+    background: #000;
+  }
+  .scheda__storica img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(0.15);
+  }
+  .scheda__titolo {
+    position: absolute;
+    left: var(--margine);
+    bottom: 2.2rem;
+    width: min(34rem, calc(100% - 2 * var(--margine)));
+    padding: 1.5rem 1.7rem 1.6rem;
+    background: #0b1517;
+  }
+  .scheda__categoria {
+    margin: 0 0 0.7rem;
+    font-size: 0.85rem;
+    color: #c3d3cf;
+  }
+  .scheda__categoria a {
+    color: inherit;
+  }
+  .scheda h1 {
+    margin: 0;
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
+    font-stretch: 100%;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: #fff;
+  }
+  .scheda__arco {
+    margin: 0.6rem 0 0.8rem;
+    font-stretch: var(--stretto);
+    font-weight: 760;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1;
+    color: var(--segnale-chiaro);
+  }
+  .scheda__sintesi {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  .scheda__credito {
+    position: absolute;
+    right: var(--margine);
+    bottom: 0.6rem;
+    margin: 0;
+    padding: 0.3rem 0.55rem;
+    background: #0b1517;
+    font-size: 0.72rem;
+    color: #b9cbc6;
+  }
+  .scheda h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    font-stretch: 100%;
+    font-weight: 720;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+  .scheda__confronto,
+  .scheda__corpo,
+  .scheda__fonti {
+    padding: clamp(2.5rem, 6vw, 5rem) var(--margine) 0;
+  }
+  .scheda__nota {
+    max-width: 44rem;
+    margin: -0.4rem 0 1.4rem;
+    color: #c3d3cf;
+    font-size: 0.95rem;
+  }
+  .coppia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    background: #fff;
+  }
+  .coppia figure,
+  .scheda__intermedia {
+    margin: 0;
+    background: #0b1517;
+  }
+  .coppia img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+  .coppia figcaption,
+  .scheda__intermedia figcaption {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.7rem 0.1rem 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #c3d3cf;
+  }
+  .coppia__anno {
+    font-stretch: var(--stretto);
+    font-weight: 760;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: #fff;
+  }
+  .scheda__corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .scheda__racconto > p {
+    max-width: 40rem;
+    font-size: 1.12rem;
+    line-height: 1.6;
+    margin: 0 0 2rem;
+  }
+  .scheda__intermedia {
+    margin: 0 0 2.5rem;
+  }
+  .scheda__intermedia img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .cronologia {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgb(233 241 238 / 0.18);
+  }
+  .cronologia li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgb(233 241 238 / 0.18);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .cronologia__anno {
+    font-stretch: var(--stretto);
+    font-weight: 760;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: #fff;
+  }
+  .cronologia sup a {
+    margin-left: 0.2rem;
+    font-size: 0.75rem;
+    color: var(--segnale-chiaro);
+  }
+  .scheda__luogo p {
+    margin: 0 0 1rem;
+    color: #c3d3cf;
+  }
+  .luogo {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin-bottom: 0.8rem;
+    background: #fff;
+  }
+  .luogo figure {
+    margin: 0;
+    position: relative;
+  }
+  .luogo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+  }
+  .luogo figcaption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 0.2rem 0.45rem;
+    background: #0b1517;
+    font-size: 0.72rem;
+  }
+  .luogo figure::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 3px solid var(--segnale);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #fff;
+  }
+  .luogo__coord {
+    font-size: 0.85rem;
+  }
+  .invito {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1.2rem;
+    border-radius: 999px;
+    background: #fff;
+    color: #0b1517 !important;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .scheda__fonti {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .scheda__fonti ol {
+    max-width: 48rem;
+    padding-left: 1.4rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: #c3d3cf;
+  }
+  @media (max-width: 56rem) {
+    .scheda__storica {
+      height: 56svh;
+    }
+    .scheda__titolo {
+      position: static;
+      width: auto;
+      padding: 1.4rem var(--margine);
+    }
+    .scheda__credito {
+      position: static;
+      padding: 0 var(--margine);
+    }
+    .coppia {
+      grid-template-columns: 1fr;
+    }
+    .scheda__corpo {
+      grid-template-columns: 1fr;
+    }
+    .cronologia li {
+      grid-template-columns: 5rem 1fr;
+    }
+  }
+</style>

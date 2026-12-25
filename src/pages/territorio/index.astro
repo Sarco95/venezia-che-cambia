@@ -1,0 +1,208 @@
+---
+/**
+ * Il territorio che cambia: la macchina del tempo territoriale a tutto schermo.
+ * Date disponibili: la carta topografica del 1944 (georeferenziata) e le immagini satellitari
+ * del manifest (Landsat fino al 2015, Sentinel-2 dal 2017, più dettagliato). Cambiamenti:
+ * superficie edificata (GHSL, epoche osservate), acqua e terra (JRC), copertura del suolo (Regione).
+ */
+import Base from '../../layouts/Base.astro';
+import Territorio from '../../features/territorio/Territorio';
+import { getManifest, leggiJsonDati } from '../../lib/data/manifest';
+import { TAPPE } from '../../content/territorio';
+import type { Epoca, Riquadro, Sovrapposizione } from '../../features/territorio/tipi';
+import type { ProdottoCambiamento } from '../../features/analytics/tipi';
+
+interface Carta {
+  id: string;
+  anno: number;
+  sorgente: string;
+  descrizione: string;
+  bounds: Riquadro;
+  minzoom: number;
+  maxzoom: number;
+  risoluzione_m: number;
+  errore_m: number;
+  fonte: string;
+}
+interface IndiceTerritorio {
+  carte: Carta[];
+  acqua: {
+    sorgente: string;
+    da: number;
+    a: number;
+    fonte: string;
+    nota: string;
+    legenda: { colore: string; etichetta: string }[];
+  };
+}
+
+const m = await getManifest();
+const idx = await leggiJsonDati<IndiceTerritorio>('territorio/indice.json');
+const cambi =
+  (m?.cambiamenti ? await leggiJsonDati<ProdottoCambiamento[]>(m.cambiamenti) : null) ?? [];
+const MESI = [
+  'gennaio',
+  'febbraio',
+  'marzo',
+  'aprile',
+  'maggio',
+  'giugno',
+  'luglio',
+  'agosto',
+  'settembre',
+  'ottobre',
+  'novembre',
+  'dicembre',
+];
+const dataIt = (d?: string) => {
+  if (!d) return '';
+  const [a, mm, g] = d.split('-').map(Number);
+  return `${g} ${MESI[(mm ?? 1) - 1]} ${a}`;
+};
+
+const epoche: Epoca[] = [];
+for (const c of idx?.carte ?? []) {
+  epoche.push({
+    id: c.id,
+    anno: c.anno,
+    etichetta: String(c.anno),
+    tipo: 'carta',
+    sorgente: c.sorgente,
+    descrizione: `${c.descrizione}. Posizione ±${c.errore_m} m.`,
+    risoluzione_m: c.risoluzione_m,
+    minzoom: c.minzoom,
+    maxzoom: c.maxzoom,
+    bounds: c.bounds,
+    attribuzione: c.fonte,
+    errore_m: c.errore_m,
+  });
+}
+// satellite: Landsat fino al 2015, poi Sentinel-2 (10 m) dove esiste
+const landsat = m?.layers.find((l) => l.id === 'landsat');
+const s2 = m?.layers.find((l) => l.id === 'sentinel-2');
+const anniS2 = new Set(s2?.istanti.map((i) => i.anno) ?? []);
+const primoS2 = Math.min(...anniS2);
+for (const [layer, filtro] of [
+  [landsat, (a: number) => a < primoS2 && !anniS2.has(a)],
+  [s2, () => true],
+] as const) {
+  if (!layer) continue;
+  for (const i of layer.istanti) {
+    if (!filtro(i.anno)) continue;
+    epoche.push({
+      id: `${layer.id}-${i.anno}`,
+      anno: i.anno,
+      etichetta: String(i.anno),
+      tipo: 'satellite',
+      sorgente: i.sorgente,
+      descrizione: `${i.sensore ?? layer.titolo}, ${dataIt(i.data)}, ${i.risoluzione_m ?? ''} m`,
+      risoluzione_m: i.risoluzione_m ?? 30,
+      minzoom: layer.minzoom,
+      maxzoom: layer.maxzoom,
+      bounds: layer.bounds,
+      attribuzione: layer.attribuzione ?? '',
+    });
+  }
+}
+epoche.sort((a, b) => a.anno - b.anno);
+
+const sovrapposizioni: Sovrapposizione[] = [];
+const ghsl = cambi.find((c) => c.id === 'ghsl-1975-2000');
+if (ghsl) {
+  sovrapposizioni.push({
+    id: 'edificato',
+    titolo: 'Costruito in più',
+    indicatore: 'superficie edificata',
+    da: 1975,
+    a: 2000,
+    tipo: 'raster',
+    sorgente: ghsl.sorgente,
+    risoluzione: 'celle di 100 m',
+    legenda: ghsl.legenda
+      .filter((l) => Number(l.valore) >= 2)
+      .map((l) => ({ colore: l.colore, etichetta: l.etichetta })),
+    nota: 'Quota di ogni ettaro coperta da edifici, tra le due epoche osservate più distanti; non indica i singoli edifici.',
+    fonte: 'JRC, GHS-BUILT-S R2023A (CC BY 4.0)',
+    maxzoom: 13,
+  });
+}
+if (idx?.acqua) {
+  sovrapposizioni.push({
+    id: 'acqua-terra',
+    titolo: 'Acqua e terra',
+    indicatore: 'acqua e terra',
+    da: idx.acqua.da,
+    a: idx.acqua.a,
+    tipo: 'raster',
+    sorgente: idx.acqua.sorgente,
+    risoluzione: 'pixel di 30 m',
+    legenda: idx.acqua.legenda,
+    nota: idx.acqua.nota,
+    fonte: idx.acqua.fonte,
+    maxzoom: 14,
+  });
+}
+const ccs = cambi.find((c) => c.id === 'ccs-2012-2020');
+if (ccs) {
+  sovrapposizioni.push({
+    id: 'suolo',
+    titolo: 'Suolo artificiale e naturale',
+    indicatore: 'copertura del suolo',
+    da: ccs.da,
+    a: ccs.a,
+    tipo: 'vettoriale',
+    sorgente: ccs.sorgente,
+    ...(ccs.codifica ? { codifica: ccs.codifica } : {}),
+    risoluzione: 'carta regionale da ortofoto',
+    legenda: ccs.legenda
+      .filter((l) =>
+        ['artificializzazione', 'rinaturalizzazione', 'agricolo-naturale'].includes(
+          String(l.valore),
+        ),
+      )
+      .map((l) => ({ colore: l.colore, etichetta: l.etichetta, valore: String(l.valore) })),
+    nota: 'Cambi di classe tra due edizioni con lo stesso metodo; una parte può dipendere da correzioni di fotointerpretazione.',
+    fonte: 'Regione del Veneto, Carta di copertura del suolo (IODL 2.0)',
+    maxzoom: 14,
+  });
+}
+const COMUNE: Riquadro = [12.2, 45.335, 12.455, 45.53];
+---
+
+<Base
+  title="Il territorio che cambia"
+  description="La macchina del tempo del Comune di Venezia: la carta del 1944 e le immagini satellitari dal 1990 a oggi, allineate, con i cambiamenti tra acqua e terra, del costruito e del suolo."
+  tema="scuro"
+  pieno
+  corrente="territorio"
+>
+  <h1 class="sr-only">Il territorio che cambia</h1>
+  {epoche.length > 1 ? (
+    <Territorio
+      client:only="react"
+      epoche={epoche}
+      sovrapposizioni={sovrapposizioni}
+      tappe={TAPPE}
+      basemap={m?.basemap?.sorgente ?? null}
+      confine="confini/municipalita_venezia_web.geojson"
+      comune={COMUNE}
+    />
+  ) : (
+    <p class="vuoto">
+      Le immagini del territorio non sono disponibili in questa versione del sito.
+    </p>
+  )}
+  <noscript>
+    <p class="vuoto">
+      La macchina del tempo richiede JavaScript. Le stesse immagini si possono scaricare dalla
+      pagina <a href="/metodologia/">Dati e metodologia</a>.
+    </p>
+  </noscript>
+</Base>
+
+<style>
+  .vuoto {
+    padding: var(--s8) var(--margine);
+    color: #e9f1ee;
+  }
+</style>

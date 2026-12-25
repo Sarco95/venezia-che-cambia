@@ -6,12 +6,10 @@ interface Props {
 }
 const { tema, corrente } = Astro.props;
 const voci = [
-  { href: '/luoghi/', label: 'I luoghi', id: 'luoghi' },
-  { href: '/scomparsa/', label: 'Venezia scomparsa', id: 'scomparsa' },
-  { href: '/atlante/', label: 'Macchina del tempo', id: 'atlante' },
-  { href: '/storie/', label: 'Storie', id: 'storie' },
-  { href: '/territori/', label: 'Quartieri', id: 'territori' },
-  { href: '/trasformazioni/', label: 'I dati', id: 'trasformazioni' },
+  { href: '/territorio/', label: 'Il territorio che cambia', id: 'territorio' },
+  { href: '/scomparsa/', label: 'La città scomparsa', id: 'scomparsa' },
+  { href: '/luoghi/', label: 'Ieri e oggi', id: 'luoghi' },
+  { href: '/trasformazioni/', label: 'Dati', id: 'trasformazioni' },
 ];
 ---
 
@@ -118,7 +116,7 @@ const voci = [
     text-decoration-thickness: 2px;
   }
 
-  @media (min-width: 76rem) {
+  @media (min-width: 62rem) {
     .menu summary {
       display: none;
     }
@@ -143,7 +141,7 @@ const voci = [
 <script>
   // Su desktop il menu è sempre aperto; su mobile si chiude con Esc.
   const menu = document.querySelector<HTMLDetailsElement>('.menu');
-  const mq = window.matchMedia('(min-width: 76rem)');
+  const mq = window.matchMedia('(min-width: 62rem)');
   const sync = () => {
     if (menu) menu.open = mq.matches;
   };

@@ -1,0 +1,167 @@
+{
+ "_nota": "Livelli della macchina del tempo territoriale (/territorio/). Prodotti da scripts/etl/georef_carta.py e scripts/etl/territorio.py; dati originali scaricati solo tramite GitHub Actions (workflow «Ricerca sulle fonti»).",
+ "carte": [
+  {
+   "id": "carta-1944",
+   "anno": 1944,
+   "sorgente": "territorio/carta_1944.pmtiles",
+   "titolo": "Carta topografica 1:50.000, 1944",
+   "descrizione": "Carta U.S. Army Map Service 1:50.000, ed. 1944 da rilievi italiani, aggiornata con foto aeree 1943",
+   "fogli": [
+    "51-II Venezia (1944, 1ª ed.)",
+    "51-I Treviso (1944, 2ª ed.)"
+   ],
+   "bounds": [
+    12.202691,
+    45.333351,
+    12.452691,
+    45.666685
+   ],
+   "minzoom": 9,
+   "maxzoom": 15,
+   "risoluzione_m": 4,
+   "errore_m": 30,
+   "metodo": "Cornice trapezoidale della carta misurata sulla scansione (scarto massimo 1,8 pixel), coordinate degli angoli stampate (longitudine da Roma, 12°27'07,1\" E), spostamento del datum stimato per correlazione con le acque JRC (56 m verso est). Verifica visiva sui contorni di Venezia, San Michele e Alberoni: scarto entro un pixel JRC (30 m). Il foglio 51-I usa lo stesso spostamento del 51-II (stesso datum); la giunzione tra i due fogli è continua.",
+   "fonte": "U.S. Army Map Service, Italy 1:50.000, serie 4229; scansione Perry-Castañeda Library (University of Texas) via Wikimedia Commons",
+   "licenza": "Pubblico dominio",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Venezia_-_italy_50k_-_txu-pclmaps-oclc-6540719-venezia-51-ii.jpg",
+   "pagine": [
+    "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Venezia_-_italy_50k_-_txu-pclmaps-oclc-6540719-venezia-51-ii.jpg",
+    "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Treviso_-_italy_50k_-_txu-pclmaps-oclc-6540719-treviso-51-i.jpg"
+   ],
+   "georeferenziazione": {
+    "ams-1944-51-ii": {
+     "angoli_px": {
+      "no": [
+       533.2,
+       498.9
+      ],
+      "ne": [
+       3762.1,
+       516.9
+      ],
+      "so": [
+       521.5,
+       3572.9
+      ],
+      "se": [
+       3769.3,
+       3590.1
+      ]
+     },
+     "scarto_cornice_px": 1.8,
+     "spostamento_datum_m": [
+      56.2,
+      2.0
+     ]
+    },
+    "ams-1944-51-i": {
+     "angoli_px": {
+      "no": [
+       532.5,
+       442.1
+      ],
+      "ne": [
+       3750.4,
+       456.5
+      ],
+      "so": [
+       531.9,
+       3521.6
+      ],
+      "se": [
+       3761.9,
+       3532.9
+      ]
+     },
+     "scarto_cornice_px": 1.9,
+     "spostamento_datum_m": [
+      56.0,
+      2.0
+     ]
+    }
+   }
+  }
+ ],
+ "acqua": {
+  "id": "acqua-terra",
+  "sorgente": "territorio/acqua_1984_2021.pmtiles",
+  "da": 1984,
+  "a": 2021,
+  "risoluzione_m": 30,
+  "natura": "osservazione",
+  "fonte": "JRC Global Surface Water v1.4 (transitions), Pekel et al., Nature 540, 2016",
+  "licenza": "Dati Copernicus, uso libero con citazione della fonte",
+  "url": "https://global-surface-water.appspot.com/",
+  "legenda": [
+   {
+    "chiave": "terra_da_acqua",
+    "colore": "#f2a33a",
+    "etichetta": "acqua permanente diventata terra"
+   },
+   {
+    "chiave": "terra_da_acqua_stagionale",
+    "colore": "#f7d08a",
+    "etichetta": "acqua stagionale diventata terra"
+   },
+   {
+    "chiave": "acqua_da_terra",
+    "colore": "#33c4ee",
+    "etichetta": "terra diventata acqua permanente"
+   },
+   {
+    "chiave": "acqua_da_terra_stagionale",
+    "colore": "#9fe2f5",
+    "etichetta": "terra diventata acqua stagionale"
+   }
+  ],
+  "unita": "ettari, entro i confini Istat 2021 del Comune",
+  "statistiche": {
+   "comune": {
+    "terra_da_acqua": 221.3,
+    "terra_da_acqua_stagionale": 123.9,
+    "acqua_da_terra": 325.9,
+    "acqua_da_terra_stagionale": 918.4
+   },
+   "municipalita": {
+    "m1": {
+     "terra_da_acqua": 158.9,
+     "terra_da_acqua_stagionale": 99.9,
+     "acqua_da_terra": 284.0,
+     "acqua_da_terra_stagionale": 817.7
+    },
+    "m2": {
+     "terra_da_acqua": 53.5,
+     "terra_da_acqua_stagionale": 16.8,
+     "acqua_da_terra": 10.2,
+     "acqua_da_terra_stagionale": 24.2
+    },
+    "m3": {
+     "terra_da_acqua": 1.1,
+     "terra_da_acqua_stagionale": 1.9,
+     "acqua_da_terra": 10.8,
+     "acqua_da_terra_stagionale": 16.6
+    },
+    "m4": {
+     "terra_da_acqua": 1.1,
+     "terra_da_acqua_stagionale": 0.6,
+     "acqua_da_terra": 2.0,
+     "acqua_da_terra_stagionale": 7.2
+    },
+    "m5": {
+     "terra_da_acqua": 0.0,
+     "terra_da_acqua_stagionale": 0.0,
+     "acqua_da_terra": 0.1,
+     "acqua_da_terra_stagionale": 0.5
+    },
+    "m6": {
+     "terra_da_acqua": 6.6,
+     "terra_da_acqua_stagionale": 4.7,
+     "acqua_da_terra": 18.9,
+     "acqua_da_terra_stagionale": 52.3
+    }
+   }
+  },
+  "nota": "Confronto tra il primo e l'ultimo anno della serie 1984–2021, ricavato dalla storia mensile di ogni pixel Landsat. Le classi «stagionali» comprendono aree che si allagano solo in parte dell'anno; la marea non è del tutto separabile."
+ }
+}

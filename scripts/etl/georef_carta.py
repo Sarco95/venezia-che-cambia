@@ -138,7 +138,12 @@ def elabora(conf: dict, cartella_carte: Path, occ_tif: Path, dest: Path) -> dict
     e = roma - dms(*conf["est_dms"])
     n, s = dms(*conf["nord_dms"]), dms(*conf["sud_dms"])
     out, alfa, tr = raddrizza(rgb, ang, o, e, s, n)
-    dlon, dlat, risposta = spostamento(out, alfa, tr, occ_tif)
+    if isinstance(conf.get("spostamento_gradi"), list):
+        # stesso datum dei fogli vicini: si riusa lo spostamento misurato dove c'è più acqua
+        dlon, dlat = conf["spostamento_gradi"]
+        risposta = float("nan")
+    else:
+        dlon, dlat, risposta = spostamento(out, alfa, tr, occ_tif)
     out, alfa, tr = raddrizza(rgb, ang, o, e, s, n, (dlon, dlat))
     dest.mkdir(parents=True, exist_ok=True)
     tif = dest / f"{conf['id']}.tif"
@@ -157,6 +162,7 @@ def elabora(conf: dict, cartella_carte: Path, occ_tif: Path, dest: Path) -> dict
         "scarto_cornice_px": round(scarto, 1),
         "spostamento_datum_m": [round(dlon * m_per_grado_lon, 1), round(dlat * 110950, 1)],
         "risposta_correlazione": round(float(risposta), 3),
+        "spostamento_gradi": [dlon, dlat],
         "bounds": [round(o + dlon, 6), round(s + dlat, 6), round(e + dlon, 6), round(n + dlat, 6)],
         "tif": str(tif),
     }
@@ -165,6 +171,11 @@ def elabora(conf: dict, cartella_carte: Path, occ_tif: Path, dest: Path) -> dict
 if __name__ == "__main__":
     confs = json.loads((RADICE / "data/manifests/carte-storiche.json").read_text())["carte"]
     cartella, occ, dest = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+    risultati: dict = {}
     for c in confs:
+        if c.get("spostamento_gradi") == "come 51-II":
+            c["spostamento_gradi"] = risultati["ams-1944-51-ii"]["spostamento_gradi"]
         if (cartella / c["file"]).exists():
-            print(json.dumps(elabora(c, cartella, occ, dest), indent=1))
+            risultati[c["id"]] = elabora(c, cartella, occ, dest)
+            print(json.dumps(risultati[c["id"]], indent=1))
+    (dest / "georeferenziazione.json").write_text(json.dumps(risultati, indent=1))

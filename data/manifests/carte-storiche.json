@@ -53,6 +53,62 @@
      3769
     ]
    }
+  },
+  {
+   "id": "ams-1944-51-i",
+   "file": "treviso-51-i.jpg",
+   "titolo": "Treviso, foglio 51-I, 1:50.000",
+   "edizione": "Second Edition AMS 2, 1944; rilievi IGM 1:25.000 con revisione da foto aeree 1943",
+   "fonte": "U.S. Army Map Service, serie 4229 (Italy 1:50.000); Perry-Castañeda Library, University of Texas",
+   "licenza": "Pubblico dominio (opera del governo degli Stati Uniti)",
+   "meridiano_roma_dms": [
+    12,
+    27,
+    7.1
+   ],
+   "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Treviso_-_italy_50k_-_txu-pclmaps-oclc-6540719-treviso-51-i.jpg",
+   "ovest_dms": [
+    0,
+    15,
+    0
+   ],
+   "est_dms": [
+    0,
+    0,
+    0
+   ],
+   "nord_dms": [
+    45,
+    40,
+    0
+   ],
+   "sud_dms": [
+    45,
+    30,
+    0
+   ],
+   "cornice_px": {
+    "alto": [
+     450,
+     464
+    ],
+    "basso": [
+     3527,
+     3541
+    ],
+    "sinistra": [
+     535,
+     530
+    ],
+    "destra": [
+     3756,
+     3762
+    ]
+   },
+   "spostamento_gradi": "come 51-II"
   }
- ]
+ ],
+ "_esclusi": {
+  "ams-1944-51-iv": "Salzano: cornice non misurabile con precisione sufficiente (scarto > 30 pixel) e copertura del Comune minima"
+ }
 }
