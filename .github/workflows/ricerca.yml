@@ -1,0 +1,44 @@
+name: Ricerca sulle fonti
+
+# Esegue uno script di ricerca del repository (scripts/ricerca/) con accesso alla rete e salva
+# ciò che produce sul ramo probe-results, in research/ricerca/<nome>. Non tocca il sito.
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'Script in scripts/ricerca/ (senza .py)'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ricerca-${{ inputs.script }}
+  cancel-in-progress: false
+
+jobs:
+  ricerca:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q rasterio numpy pillow pyproj requests
+      - name: Esegui
+        run: |
+          test -f "scripts/ricerca/${{ inputs.script }}.py"
+          mkdir -p out
+          python3 -u "scripts/ricerca/${{ inputs.script }}.py" out
+      - name: Salva sul ramo probe-results
+        if: always()
+        run: |
+          git config user.name "venezia-che-cambia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin probe-results
+          git worktree add /tmp/pr origin/probe-results
+          d=/tmp/pr/research/ricerca/${{ inputs.script }}
+          rm -rf "$d" && mkdir -p "$d" && cp -r out/. "$d"/ || true
+          cd /tmp/pr && git add -A && (git commit -qm "Ricerca ${{ inputs.script }}: run ${{ github.run_id }}" || true)
+          for i in 1 2 3; do git pull -q --rebase origin probe-results && git push -q origin HEAD:refs/heads/probe-results && break; sleep 5; done
