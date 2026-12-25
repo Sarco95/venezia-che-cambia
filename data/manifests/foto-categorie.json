@@ -1,5 +1,5 @@
 {
- "_per_luogo": 8,
+ "_per_luogo": 10,
  "piazza-san-marco": [
   "Category:Piazza San Marco (Venice)"
  ],
@@ -195,5 +195,7 @@
  ],
  "canale-dei-petroli": [
   "Category:Canale Malamocco-Marghera"
- ]
+ ],
+ "_raggio": 300,
+ "_fisse": {}
 }

@@ -153,6 +153,13 @@ def datazione(f: dict, cat: str) -> tuple[int | None, str]:
     return None, "data sconosciuta"
 
 
+def storiche_vicine(lat: float, lng: float, raggio: int, prima_del: int) -> list[str]:
+    """File geolocalizzati entro il raggio (m) dal luogo: candidati per le immagini storiche."""
+    r = api({"action": "query", "list": "geosearch", "gscoord": f"{lat}|{lng}", "gsradius": raggio,
+             "gsnamespace": 6, "gslimit": 500})
+    return [g["title"] for g in r["query"].get("geosearch", [])]
+
+
 def scegli(foto: list[dict], n: int) -> list[dict]:
     """Fino a n fotografie distribuite nel tempo: le più antiche, le più recenti, e il resto in mezzo."""
     datate = sorted([f for f in foto if f["anno"]], key=lambda f: f["anno"])
@@ -214,7 +221,25 @@ def acquisisci(luoghi: list[dict], scelta: dict, dest: Path, per_luogo: int) -> 
                 f["anno"], f["datazione"] = datazione(f, c)
                 f["categoria"] = c
                 raccolte.setdefault(f["titolo"], f)
-        scelte = scegli(list(raccolte.values()), per_luogo)
+        # immagini storiche geolocalizzate nei dintorni (raggio dichiarato nella didascalia)
+        raggio = int(scelta.get("_raggio", 300))
+        try:
+            vicine = [x for x in storiche_vicine(l["lat"], l["lng"], raggio, 1990) if x not in raccolte]
+            for f in metadati(vicine):
+                f["anno"], f["datazione"] = datazione(f, "")
+                if f["anno"] and f["anno"] < 1990:
+                    f["categoria"] = f"entro {raggio} m dal luogo (coordinate della fotografia)"
+                    f["vicinanza_m"] = raggio
+                    raccolte.setdefault(f["titolo"], f)
+        except Exception as e:  # noqa: BLE001 — la ricerca geografica è un'aggiunta, non un requisito
+            print("  ricerca geografica non riuscita:", e)
+        fisse = set(scelta.get("_fisse", {}).get(l["id"], []))
+        tutte = list(raccolte.values())
+        vecchie = [f for f in tutte if f["anno"] and f["anno"] < 1990 and f["titolo"] not in fisse]
+        recenti = [f for f in tutte if f not in vecchie and f["titolo"] not in fisse]
+        obbligate = [f for f in tutte if f["titolo"] in fisse]
+        n_vecchie = min(len(vecchie), max(2, per_luogo // 2))
+        scelte = obbligate + scegli(vecchie, n_vecchie) + scegli(recenti, max(0, per_luogo - n_vecchie - len(obbligate)))
         wd = {}
         try:
             info = api({"action": "query", "titles": cats[0], "prop": "pageprops", "ppprop": "wikibase_item"})
