@@ -276,7 +276,9 @@ test('luoghi: scheda con fotografie, crediti e visore a schermo intero', async (
     .click();
   await expect(page.getByRole('heading', { level: 1, name: /Molino Stucky/ })).toBeVisible();
   // ogni fotografia dichiara licenza e fonte
-  const prima = page.locator('figure.foto:has(figcaption a[href*="commons.wikimedia.org"])').first();
+  const prima = page
+    .locator('figure.foto:has(figcaption a[href*="commons.wikimedia.org"])')
+    .first();
   await expect(prima).toBeVisible();
   await expect(prima.locator('figcaption')).toContainText(/CC|Public domain|pubblico dominio/i);
   // il visore si apre, scorre con le frecce e si chiude restituendo il fuoco
