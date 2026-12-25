@@ -1,0 +1,118 @@
+---
+/**
+ * Una fotografia del catalogo con didascalia: anno (con il grado di certezza), autore, licenza e
+ * pagina di origine. Toccandola si apre a schermo intero (Lightbox.astro) dentro il suo gruppo.
+ */
+import { altFoto, annoFoto, type Foto, type Luogo } from '../../lib/data/catalogo';
+
+interface Props {
+  f: Foto;
+  luogo?: Luogo | undefined;
+  gruppo?: string;
+  sizes?: string;
+  carica?: 'lazy' | 'eager';
+  didascalia?: 'completa' | 'breve' | 'nessuna';
+  class?: string;
+}
+const {
+  f,
+  luogo,
+  gruppo = 'pagina',
+  sizes = '(max-width: 52rem) 100vw, 50vw',
+  carica = 'lazy',
+  didascalia = 'completa',
+  class: cls,
+} = Astro.props;
+const autore = f.autore.length > 70 ? `${f.autore.slice(0, 67)}…` : f.autore;
+const anno = annoFoto(f);
+---
+
+<figure class:list={['foto', cls]} data-galleria={gruppo}>
+  <button
+    type="button"
+    class="foto__apri"
+    data-grande={f.file}
+    data-w={f.w}
+    data-h={f.h}
+    aria-label={`Apri a schermo intero: ${altFoto(f, luogo)}`}
+  >
+    <img
+      src={f.file_piccolo}
+      srcset={`${f.file_piccolo} ${f.wp}w, ${f.file} ${f.w}w`}
+      sizes={sizes}
+      width={f.wp}
+      height={f.hp}
+      alt={altFoto(f, luogo)}
+      loading={carica}
+      decoding="async"
+    />
+  </button>
+  {
+    didascalia !== 'nessuna' && (
+      <figcaption>
+        <span class="foto__anno num">{anno}</span>
+        {didascalia === 'completa' && (
+          <span class="foto__credito">
+            {autore},{' '}
+            {f.url_licenza ? (
+              <a href={f.url_licenza} rel="license noopener">
+                {f.licenza}
+              </a>
+            ) : (
+              f.licenza
+            )}
+            ,{' '}
+            <a href={f.pagina} rel="noopener">
+              Wikimedia Commons
+            </a>
+          </span>
+        )}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .foto {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+  }
+  .foto__apri {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: var(--carta-2);
+    cursor: zoom-in;
+    overflow: hidden;
+    width: 100%;
+  }
+  .foto__apri img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.6s var(--ease);
+  }
+  .foto__apri:hover img {
+    transform: scale(1.015);
+  }
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s3);
+    align-items: baseline;
+    font-size: 0.8rem;
+    color: var(--inchiostro-2);
+    line-height: 1.35;
+  }
+  .foto__anno {
+    font-weight: 700;
+    color: var(--inchiostro);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .foto__apri img {
+      transition: none;
+    }
+  }
+</style>

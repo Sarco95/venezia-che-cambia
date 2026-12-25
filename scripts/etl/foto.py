@@ -194,15 +194,19 @@ def acquisisci(luoghi: list[dict], scelta: dict, dest: Path, per_luogo: int) -> 
     indice: dict = {"luoghi": [], "foto": {}}
     totale = 0
     for l in luoghi:
-        cats = scelta.get(l["id"], [])
+        voci = scelta.get(l["id"], [])
+        cats = [v.lstrip("+") for v in voci]
         if not cats:
             continue
         raccolte: dict[str, dict] = {}
-        for cat in cats:
+        for voce in voci:
+            # «+Categoria»: anche tutte le sottocategorie dirette (luoghi con poche foto in radice)
+            tutte = voce.startswith("+")
+            cat = voce.lstrip("+")
             elenco = [(cat, t) for t in membri(cat, "file", 300)]
             # sottocategorie storiche (anni, decenni, cartoline, fotografie antiche) a un livello
             for sc in membri(cat, "subcat", 100):
-                if STORICO.search(sc):
+                if (tutte and not re.search(r"(people|births|deaths|burials|glassware|lace|museum|ships?\b)", sc, re.I)) or STORICO.search(sc):
                     elenco += [(sc, t) for t in membri(sc, "file", 120)]
             per_titolo = {t: c for c, t in elenco}
             for f in metadati(list(per_titolo)):
@@ -224,8 +228,8 @@ def acquisisci(luoghi: list[dict], scelta: dict, dest: Path, per_luogo: int) -> 
                 img = Image.open(io.BytesIO(_get(f["miniatura"])))
                 img = ImageOps.exif_transpose(img).convert("RGB")
                 grande = img.copy()
-                grande.thumbnail((1600, 1600))
-                grande.save(tmp / f"{fid}.webp", "WEBP", quality=78, method=5)
+                grande.thumbnail((1400, 1400))
+                grande.save(tmp / f"{fid}.webp", "WEBP", quality=74, method=5)
                 piccola = img.copy()
                 piccola.thumbnail((560, 560))
                 piccola.save(tmp / f"{fid}-p.webp", "WEBP", quality=72, method=5)
