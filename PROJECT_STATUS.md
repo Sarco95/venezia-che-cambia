@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md
 
-Aggiornato: 5 dicembre 2026, seconda sessione («completamento operativo»). Leggere anche CLAUDE.md.
+Aggiornato: 25 dicembre 2026, terza sessione (nuovo stile). Leggere anche CLAUDE.md e DESIGN.md.
 
 ## Stato in breve
 Sito completo nelle funzioni previste dal brief, con dati reali e validati. Restano da decidere
@@ -22,7 +22,18 @@ revisione estetica della homepage (sezione 7 del brief, troncata).
 | Video: passaggio tra anni attraverso il nero, mai dissolvenza incrociata | nessun morphing tra date |
 | Misura di aree: solo superficie edificata GHSL, metodo del centro della cella, minimo 20 celle | precisione non superiore al dato; nessuna demografia per aree arbitrarie |
 
-## Fatto in questa sessione
+## Terza sessione (25/12/2026)
+- Nuovo stile scelto dalla proprietaria tra tre proposte: apertura satellitare trascinabile,
+  Comune disegnato con le celle reali da un ettaro, colori di laguna, Archivo (DESIGN.md).
+- **Incidente dati**: il server GHSL del JRC è fuori servizio fino al 4 gennaio 2027
+  («temporarily unavailable», verificato con sonda) e la cache dei dati originali era scaduta;
+  un run ha pubblicato un manifest senza livelli GHSL. Ripristinati i dati validi precedenti e
+  aggiunto il controllo di regressione in `validate.py` (con test).
+- **Da fare dopo il 4 gennaio**: rilanciare la pipeline (`stage=publish`) per generare i ritagli
+  ampi e verticali dell'apertura (`sat_*_ampia.webp`, `sat_*_verticale.webp`); fino ad allora la
+  homepage usa le immagini dell'intero Comune ingrandite.
+
+## Seconda sessione (5/12/2026)
 - Macchina del tempo satellitare (Landsat 1990–2026, Sentinel-2 2017–2026) con sensore, data, ora,
   nuvolosità nel cartiglio; etichette del righello senza sovrapposizioni.
 - Modalità «Che cosa è cambiato?» con mappe e quantità per Comune e municipalità; variazione dei
