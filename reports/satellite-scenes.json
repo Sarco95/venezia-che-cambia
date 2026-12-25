@@ -21,6 +21,8 @@
   "nuvolosita_scena_pct": 7.0,
   "nuvolosita_area_pct": 0.0,
   "candidate": 3,
+  "obiettivo": 1990,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/1990/192/028/LT05_L2SP_192028_19900601_20200916_02_T1/LT05_L2SP_192028_19900601_20200916_02_T1_SR_B3.TIF",
    "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/1990/192/028/LT05_L2SP_192028_19900601_20200916_02_T1/LT05_L2SP_192028_19900601_20200916_02_T1_SR_B2.TIF",
@@ -40,6 +42,8 @@
   "nuvolosita_scena_pct": 8.0,
   "nuvolosita_area_pct": 1.589,
   "candidate": 2,
+  "obiettivo": 1995,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/1995/192/028/LT05_L2SP_192028_19950802_20200912_02_T1/LT05_L2SP_192028_19950802_20200912_02_T1_SR_B3.TIF",
    "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/1995/192/028/LT05_L2SP_192028_19950802_20200912_02_T1/LT05_L2SP_192028_19950802_20200912_02_T1_SR_B2.TIF",
@@ -59,6 +63,8 @@
   "nuvolosita_scena_pct": 3.0,
   "nuvolosita_area_pct": 0.002,
   "candidate": 5,
+  "obiettivo": 2000,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2000/192/028/LT05_L2SP_192028_20000815_20200907_02_T1/LT05_L2SP_192028_20000815_20200907_02_T1_SR_B3.TIF",
    "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2000/192/028/LT05_L2SP_192028_20000815_20200907_02_T1/LT05_L2SP_192028_20000815_20200907_02_T1_SR_B2.TIF",
@@ -69,32 +75,54 @@
   "tile": "192/028"
  },
  "landsat:2005": {
-  "esito": "nessuna scena adeguata",
-  "candidate": 3,
-  "tentativi": [
-   "2005 06-01–08-31",
-   "2005 05-15–09-15",
-   "2004 06-01–08-31",
-   "2006 06-01–08-31",
-   "2003 06-01–08-31",
-   "2004 05-15–09-15",
-   "2006 05-15–09-15",
-   "2003 05-15–09-15"
-  ]
+  "esito": "sostituita",
+  "sostituita_da": "landsat:2003"
+ },
+ "landsat:2003": {
+  "esito": "scelta",
+  "id": "LT05_L2SP_192028_20030808_02_T1",
+  "sensore": "landsat",
+  "piattaforma": "landsat-5",
+  "strumento": "tm",
+  "datetime": "2003-08-08T09:35:12.615006Z",
+  "nuvolosita_scena_pct": 5.0,
+  "nuvolosita_area_pct": 0.014,
+  "candidate": 1,
+  "obiettivo": 2005,
+  "stagione": "06-01–08-31",
+  "assets": {
+   "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2003/192/028/LT05_L2SP_192028_20030808_20200904_02_T1/LT05_L2SP_192028_20030808_20200904_02_T1_SR_B3.TIF",
+   "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2003/192/028/LT05_L2SP_192028_20030808_20200904_02_T1/LT05_L2SP_192028_20030808_20200904_02_T1_SR_B2.TIF",
+   "blue": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2003/192/028/LT05_L2SP_192028_20030808_20200904_02_T1/LT05_L2SP_192028_20030808_20200904_02_T1_SR_B1.TIF"
+  },
+  "processing_baseline": null,
+  "boa_offset_applied": null,
+  "tile": "192/028"
  },
  "landsat:2010": {
-  "esito": "nessuna scena adeguata",
-  "candidate": 2,
-  "tentativi": [
-   "2010 06-01–08-31",
-   "2010 05-15–09-15",
-   "2009 06-01–08-31",
-   "2011 06-01–08-31",
-   "2008 06-01–08-31",
-   "2009 05-15–09-15",
-   "2011 05-15–09-15",
-   "2008 05-15–09-15"
-  ]
+  "esito": "sostituita",
+  "sostituita_da": "landsat:2009"
+ },
+ "landsat:2009": {
+  "esito": "scelta",
+  "id": "LT05_L2SP_192028_20090824_02_T2",
+  "sensore": "landsat",
+  "piattaforma": "landsat-5",
+  "strumento": "tm",
+  "datetime": "2009-08-24T09:47:49.174025Z",
+  "nuvolosita_scena_pct": 18.0,
+  "nuvolosita_area_pct": 0.012,
+  "candidate": 1,
+  "obiettivo": 2010,
+  "stagione": "06-01–08-31",
+  "assets": {
+   "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2009/192/028/LT05_L2SP_192028_20090824_20200827_02_T2/LT05_L2SP_192028_20090824_20200827_02_T2_SR_B3.TIF",
+   "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2009/192/028/LT05_L2SP_192028_20090824_20200827_02_T2/LT05_L2SP_192028_20090824_20200827_02_T2_SR_B2.TIF",
+   "blue": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/tm/2009/192/028/LT05_L2SP_192028_20090824_20200827_02_T2/LT05_L2SP_192028_20090824_20200827_02_T2_SR_B1.TIF"
+  },
+  "processing_baseline": null,
+  "boa_offset_applied": null,
+  "tile": "192/028"
  },
  "landsat:2015": {
   "esito": "scelta",
@@ -106,6 +134,8 @@
   "nuvolosita_scena_pct": 9.64,
   "nuvolosita_area_pct": 0.015,
   "candidate": 2,
+  "obiettivo": 2015,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2015/192/028/LC08_L2SP_192028_20150809_20200908_02_T1/LC08_L2SP_192028_20150809_20200908_02_T1_SR_B4.TIF",
    "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2015/192/028/LC08_L2SP_192028_20150809_20200908_02_T1/LC08_L2SP_192028_20150809_20200908_02_T1_SR_B3.TIF",
@@ -125,6 +155,8 @@
   "nuvolosita_scena_pct": 8.2,
   "nuvolosita_area_pct": 0.039,
   "candidate": 4,
+  "obiettivo": 2020,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/192/028/LC08_L2SP_192028_20200806_20200916_02_T1/LC08_L2SP_192028_20200806_20200916_02_T1_SR_B4.TIF",
    "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2020/192/028/LC08_L2SP_192028_20200806_20200916_02_T1/LC08_L2SP_192028_20200806_20200916_02_T1_SR_B3.TIF",
@@ -144,6 +176,8 @@
   "nuvolosita_scena_pct": 22.33,
   "nuvolosita_area_pct": 0.0,
   "candidate": 7,
+  "obiettivo": 2025,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2025/192/028/LC09_L2SP_192028_20250727_20250729_02_T1/LC09_L2SP_192028_20250727_20250729_02_T1_SR_B4.TIF",
    "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2025/192/028/LC09_L2SP_192028_20250727_20250729_02_T1/LC09_L2SP_192028_20250727_20250729_02_T1_SR_B3.TIF",
@@ -163,6 +197,8 @@
   "nuvolosita_scena_pct": 9.04,
   "nuvolosita_area_pct": 0.0,
   "candidate": 6,
+  "obiettivo": 2026,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/192/028/LC08_L2SP_192028_20260722_20260725_02_T1/LC08_L2SP_192028_20260722_20260725_02_T1_SR_B4.TIF",
    "green": "https://landsateuwest.blob.core.windows.net/landsat-c2/level-2/standard/oli-tirs/2026/192/028/LC08_L2SP_192028_20260722_20260725_02_T1/LC08_L2SP_192028_20260722_20260725_02_T1_SR_B3.TIF",
@@ -182,6 +218,8 @@
   "nuvolosita_scena_pct": 0.35684,
   "nuvolosita_area_pct": 1.193,
   "candidate": 5,
+  "obiettivo": 2017,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QR/2017/7/S2B_32TQR_20170708_0_L2A/B04.tif",
    "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QR/2017/7/S2B_32TQR_20170708_0_L2A/B03.tif",
@@ -201,6 +239,8 @@
   "nuvolosita_scena_pct": 0.026125,
   "nuvolosita_area_pct": 0.0,
   "candidate": 27,
+  "obiettivo": 2020,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QR/2020/6/S2B_32TQR_20200622_1_L2A/B04.tif",
    "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QR/2020/6/S2B_32TQR_20200622_1_L2A/B03.tif",
@@ -220,6 +260,8 @@
   "nuvolosita_scena_pct": 0.440032,
   "nuvolosita_area_pct": 0.005,
   "candidate": 11,
+  "obiettivo": 2023,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QR/2023/6/S2B_32TQR_20230617_0_L2A/B04.tif",
    "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QR/2023/6/S2B_32TQR_20230617_0_L2A/B03.tif",
@@ -239,6 +281,8 @@
   "nuvolosita_scena_pct": 6.563146,
   "nuvolosita_area_pct": 0.001,
   "candidate": 13,
+  "obiettivo": 2025,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QR/2025/6/S2B_32TQR_20250626_0_L2A/B04.tif",
    "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QR/2025/6/S2B_32TQR_20250626_0_L2A/B03.tif",
@@ -258,6 +302,8 @@
   "nuvolosita_scena_pct": 0.1143,
   "nuvolosita_area_pct": 0.002,
   "candidate": 17,
+  "obiettivo": 2026,
+  "stagione": "06-01–08-31",
   "assets": {
    "red": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QR/2026/8/S2C_32TQR_20260805_0_L2A/B04.tif",
    "green": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/32/T/QR/2026/8/S2C_32TQR_20260805_0_L2A/B03.tif",
