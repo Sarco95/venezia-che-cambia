@@ -624,6 +624,12 @@ const NATURA_BREVE: Record<string, string> = {
     padding: var(--s8) var(--margine) var(--s7);
     max-width: 52rem;
   }
+  @media (min-width: 52.01rem) {
+    .apertura__testo {
+      max-width: 50%;
+      padding-right: var(--s5);
+    }
+  }
   .apertura h1 {
     font-size: clamp(2.8rem, 7.4vw, 6.4rem);
     font-weight: 820;
