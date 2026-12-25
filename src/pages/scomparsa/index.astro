@@ -1,0 +1,44 @@
+---
+/**
+ * Venezia scomparsa: archivio dei luoghi che non esistono più nella forma o nella funzione
+ * originale. Stessi contenuti verificati del capitolo 06, presentati come sezione autonoma.
+ */
+import Base from '../../layouts/Base.astro';
+import Archivio from '../../components/capitoli/Archivio.astro';
+---
+
+<Base
+  title="Venezia scomparsa"
+  description="Fabbriche, ospedali, teatri e officine del Comune di Venezia che non esistono più nella forma originale: cronologie, fotografie autentiche e fonti."
+  corrente="scomparsa"
+>
+  <article class="scomparsa">
+    <header>
+      <h1>Venezia scomparsa</h1>
+      <p class="intro">
+        Una città cambia anche per sottrazione: lavori che finiscono, servizi che si spostano, sale
+        che bruciano e vengono ricostruite. Qui ogni luogo ha la sua cronologia con le fonti, e
+        immagini autentiche dove la licenza lo consente.
+      </p>
+    </header>
+    <Archivio />
+  </article>
+</Base>
+
+<style>
+  .scomparsa {
+    padding: var(--s8) var(--margine) var(--s9);
+  }
+  h1 {
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    line-height: 0.92;
+    margin-bottom: var(--s4);
+  }
+  .intro {
+    font-size: var(--t1);
+    max-width: 46rem;
+  }
+  .scomparsa :global(.archivio > .intro) {
+    display: none;
+  }
+</style>

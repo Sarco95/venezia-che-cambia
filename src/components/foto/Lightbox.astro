@@ -11,9 +11,15 @@
     <img class="visore__img" alt="" />
     <div class="visore__testo" aria-live="polite"></div>
   </div>
-  <button type="button" class="visore__btn visore__prec" aria-label="Fotografia precedente">‹</button>
-  <button type="button" class="visore__btn visore__succ" aria-label="Fotografia successiva">›</button>
-  <button type="button" class="visore__btn visore__chiudi" aria-label="Chiudi">×</button>
+  <button type="button" class="visore__btn visore__prec" aria-label="Fotografia precedente">
+    ‹
+  </button>
+  <button type="button" class="visore__btn visore__succ" aria-label="Fotografia successiva">
+    ›
+  </button>
+  <button type="button" class="visore__btn visore__chiudi" aria-label="Chiudi">
+    ×
+  </button>
 </dialog>
 
 <style is:global>
@@ -146,7 +152,9 @@
     });
     d.addEventListener('close', () => origine?.focus());
     let x0: number | null = null;
-    d.addEventListener('touchstart', (e) => (x0 = e.touches[0]?.clientX ?? null), { passive: true });
+    d.addEventListener('touchstart', (e) => (x0 = e.touches[0]?.clientX ?? null), {
+      passive: true,
+    });
     d.addEventListener('touchend', (e) => {
       const x1 = e.changedTouches[0]?.clientX;
       if (x0 != null && x1 != null && Math.abs(x1 - x0) > 50) passa(x1 < x0 ? 1 : -1);

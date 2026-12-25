@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md
 
-Aggiornato: 25 dicembre 2026, terza sessione (nuovo stile). Leggere anche CLAUDE.md e DESIGN.md.
+Aggiornato: 25 dicembre 2026, terza sessione (nuovo stile e revisione fotografica). Leggere anche CLAUDE.md e DESIGN.md.
 
 ## Stato in breve
 Sito completo nelle funzioni previste dal brief, con dati reali e validati. Restano da decidere
@@ -32,6 +32,35 @@ revisione estetica della homepage (sezione 7 del brief, troncata).
 - **Da fare dopo il 4 gennaio**: rilanciare la pipeline (`stage=publish`) per generare i ritagli
   ampi e verticali dell'apertura (`sat_*_ampia.webp`, `sat_*_verticale.webp`); fino ad allora la
   homepage usa le immagini dell'intero Comune ingrandite.
+
+## Revisione editoriale e fotografica (25/12/2026)
+Brief «Revisione editoriale, visiva e funzionale»: prima mostrare, poi raccontare, poi dimostrare.
+- **Catalogo fotografico** (`scripts/etl/foto.py`, workflow `foto.yml`, modo `acquisisci`):
+  61 luoghi in tutte le municipalità e in laguna, categorie Commons esatte in
+  `data/manifests/foto-categorie.json`, più le immagini storiche geolocalizzate entro 300 m.
+  Licenza, autore, data e pagina letti dalla API per ogni file; WebP 1400 e 560 px.
+- **Revisione visiva**: 123 immagini scartate (fuori tema, dipinti nei musei, luoghi
+  sbagliati, doppioni) in `data/manifests/foto-escluse.json`; il sito le ignora e la pipeline
+  non le riacquisisce. Pubblicate: 394 fotografie, 55 anteriori al 1990.
+  Ogni nuova acquisizione va rivista con i fogli di provini prima di pubblicarla.
+- **Confronti curati**: 10 in `src/content/confronti.ts`, scritti guardando le immagini e con
+  fatti verificati; indicati per titolo del file su Commons, che la pipeline mantiene nel
+  catalogo. Nessun cursore: le inquadrature non coincidono, quindi affiancati.
+- **Nuova homepage**: apertura con il confronto del campanile (1902/2019), «Prima e dopo»,
+  mappa dei luoghi, macchina del tempo, storie, Venezia scomparsa, per zona, accesso ai dati.
+- **Nuove pagine**: `/luoghi/` (mappa ed elenco per zona), `/luoghi/<id>/` (confronti, sequenza
+  nel tempo, informazioni, luoghi vicini, visore a schermo intero), `/scomparsa/`.
+- Fonti verificate e scartate: Archivio Giacomelli e Cartoteca IUAV (nessuna licenza, solo
+  riproduzione su richiesta), Europeana (serve una chiave API gratuita della proprietaria).
+
+### Obiettivi del brief non ancora raggiunti (senza inventare nulla)
+- Confronti 10 su 50, sequenze ~25 (luoghi con almeno 3 foto datate), storie 6 su 30.
+  Servono altre immagini storiche dello stesso punto di vista: Fortepan e Paolo Monti/BEIC per
+  categoria, e accordi con Giacomelli, IUAV, Regione (aerofototeca).
+- Luoghi senza immagini utilizzabili: Ospedale al Mare, Parco Bissuola, Umberto I, Petrolchimico,
+  barene e valli, Fusina, Manifattura Tabacchi, Stazione Marittima, Gran Viale del Lido; La
+  Fenice e l'aeroporto Marco Polo ne hanno una sola dopo la revisione.
+- Punti fotografici nella macchina del tempo (livello con collegamento alle schede).
 
 ## Seconda sessione (5/12/2026)
 - Macchina del tempo satellitare (Landsat 1990–2026, Sentinel-2 2017–2026) con sensore, data, ora,

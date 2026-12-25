@@ -1,0 +1,497 @@
+{
+ "_nota": "Immagini scartate dopo la revisione visiva: non entrano nel sito e non vengono riacquisite.",
+ "escluse": {
+  "File:Ciao, Venezia (7187052701).jpg": {
+   "luogo": "sant-elena",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:RIO DI SANT ELENA pte del Stadio.jpg": {
+   "luogo": "sant-elena",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Sailing out of Venice as seen from the 19th deck (1359763031).jpg": {
+   "luogo": "sacca-fisola",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Sacca fisola , canale della giudecca - panoramio.jpg": {
+   "luogo": "sacca-fisola",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:FMIB 36897 Lagune de Venise - Vue Generale de la Ville et des Jardins Publics.jpeg": {
+   "luogo": "giudecca",
+   "motivo": "mostra i Giardini, non la Giudecca"
+  },
+  "File:Paolo Monti - Servizio fotografico (Venezia, 1982) - BEIC 6354245.jpg": {
+   "luogo": "giudecca",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Le photographe américain Lewis Hine à la Casa dei Tre Oci (Venise) (15229875911).jpg": {
+   "luogo": "junghans",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica - BEIC 6343067.jpg": {
+   "luogo": "junghans",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica - BEIC 6343050.jpg": {
+   "luogo": "junghans",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6335354.jpg": {
+   "luogo": "junghans",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica - BEIC 6343056.jpg": {
+   "luogo": "molino-stucky",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:People Mover railway.JPG": {
+   "luogo": "tronchetto",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Basilica di Santa Maria della Salute (8766956108).jpg": {
+   "luogo": "piazzale-roma",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Venice (8764297939).jpg": {
+   "luogo": "ponte-della-costituzione",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Venedig (8111986255).jpg": {
+   "luogo": "piazzale-roma",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Kanal i Venedig (8111984980).jpg": {
+   "luogo": "ponte-della-costituzione",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6336916.jpg": {
+   "luogo": "piazzale-roma",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico (Venezia, 1968) - BEIC 6353640.jpg": {
+   "luogo": "stazione-santa-lucia",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6343119.jpg": {
+   "luogo": "ponte-degli-scalzi",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6342868.jpg": {
+   "luogo": "ponte-della-costituzione",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Venezia Santa Lucia Railway Station (5986662471).jpg": {
+   "luogo": "stazione-santa-lucia",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venezia - Batteria del Ponte - 2024-09-26 18-05-53 001.jpg": {
+   "luogo": "ponte-della-liberta",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Hopital Cevile (8764227255).jpg": {
+   "luogo": "ponte-della-costituzione",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Kanal i Venedig (8111982830).jpg": {
+   "luogo": "ponte-della-costituzione",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Velence 1933. Canal Grande, a Santa Lucia vasútállomásnál. Fortepan 28620.jpg": {
+   "luogo": "ponte-degli-scalzi",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6355639 (cropped).jpg": {
+   "luogo": "ponte-degli-scalzi",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6343027.jpg": {
+   "luogo": "ponte-accademia",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6359464.jpg": {
+   "luogo": "ponte-accademia",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6359463.jpg": {
+   "luogo": "ponte-accademia",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6359470.jpg": {
+   "luogo": "ponte-accademia",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Children in Venice.jpg": {
+   "luogo": "ponte-accademia",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Ad Astra (adastrabeingsele00dantrich), 034 - Inferno Canto XXI.jpg": {
+   "luogo": "arsenale",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico (Venezia, 1968) - BEIC 6353641.jpg": {
+   "luogo": "arsenale",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico (Venezia, 1979) - BEIC 6353670.jpg": {
+   "luogo": "arsenale",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6332939.jpg": {
+   "luogo": "arsenale",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Vue depuis Chiesa di San Giorgio Maggiore 1.jpg": {
+   "luogo": "arsenale",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:(Venice) Insegna dell'arte dei Calafati d'Arsenale - Correr Museum.jpg": {
+   "luogo": "arsenale",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Glaspalast München 1890 153.jpg": {
+   "luogo": "santa-marta",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Virginia and Constantin D. Tușinschi Tuschinski Venice 1939.jpg": {
+   "luogo": "fenice",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Igor Strawinsky. The Rake's progress. La Biennale di Venezia. XIV festival internazionale di musica contemporanea. Prima esecuzione mondiale dell' opera diretta dall'autore e presentata dal complesso del teatro alla... - btv1b53221601f.jpg": {
+   "luogo": "fenice",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Giorgio Tozzi come Creonte in Medea, Teatro La Fenice, 1954 - collezione Tino Barindelli (cropped).tiff": {
+   "luogo": "fenice",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Photo Superintendent of the La Fenice Theater in Venice 1962 - Touring Club Italiano 11 5180.jpg": {
+   "luogo": "fenice",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica (Venezia, 1969) - BEIC 6331369.jpg": {
+   "luogo": "fenice",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Venezia - La Fenice - Luigi Zandomeneghi (1778-1850), Monumento a Carlo Goldoni -1830- - 04 - Foto Giovanni Dall'Orto, 12-Aug-2007.jpg": {
+   "luogo": "fenice",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venice - Teatro La Fenice - outside 08.JPG": {
+   "luogo": "fenice",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Curtain Call Kraus.jpg": {
+   "luogo": "fenice",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Villa Condulmer 20250531 171610.jpg": {
+   "luogo": "fenice",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:William Callow - The Rialto - B1975.4.1054 - Yale Center for British Art.jpg": {
+   "luogo": "rialto-mercato",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico (Venezia, 1968) - BEIC 6330484.jpg": {
+   "luogo": "rialto-mercato",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico (Venezia, 1969) - BEIC 6330572.jpg": {
+   "luogo": "rialto-mercato",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Ernani Costantini 1987 rialto.jpg": {
+   "luogo": "rialto-mercato",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venice (Italy, October 2019) - 129 (50571807208).jpg": {
+   "luogo": "rialto-mercato",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Canaletto - San Cristoforo, San Michele, and Murano from the Fondamenta Nuove, Venice - 1984.51.FA - Dallas Museum of Art.jpg": {
+   "luogo": "murano",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venedig - Murano - Friedhof - 2004 08 11 - 1.jpg": {
+   "luogo": "murano",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Giacomo guardi, veduta dell'isola di san crsitoforo di murano, 1790-1810 ca..JPG": {
+   "luogo": "murano",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venezia - Museo parrocchiale S. Pietro martire - 2026-10-03 17-13-50 001.jpg": {
+   "luogo": "murano",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Burano (Paolo Buoncompagni).jpg": {
+   "luogo": "burano",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Lovelocks in Burano.JPG": {
+   "luogo": "burano",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Textiles on the Island of Burano with a motive from Venezia, Italy.jpg": {
+   "luogo": "burano",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venecia, islas (1984) 01.jpg": {
+   "luogo": "torcello",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venezia san michele margherita 2 baby thanatos DSC 4085.jpg": {
+   "luogo": "san-michele",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico - BEIC 6342949.jpg": {
+   "luogo": "san-michele",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico (Venezia, 1977) - BEIC 6349298.jpg": {
+   "luogo": "san-michele",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Venise hdsr S5is IMG 5508.jpg": {
+   "luogo": "sant-erasmo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venetian Lagoon, Murano, Burano islands, Isola Sant'Erasmo, La Certosa, Lido - Venezia aerial view (cropped).jpg": {
+   "luogo": "sant-erasmo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Plague inscription found on Poveglia.jpg": {
+   "luogo": "poveglia",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:View through a rusted cylindrical tank toward a graffiti wall on Poveglia (2024).jpg": {
+   "luogo": "poveglia",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Lazzaretto Vecchio portale.jpg": {
+   "luogo": "lazzaretto-vecchio",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:2020-10-20 Lazzaretto Nuovo08.jpg": {
+   "luogo": "lazzaretto-nuovo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:2020-10-20 Lazzaretto Nuovo Lagune02.jpg": {
+   "luogo": "lazzaretto-nuovo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Guardi Lazzaretto Novo.jpg": {
+   "luogo": "lazzaretto-nuovo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico (Venezia, 1977) - BEIC 6349245.jpg": {
+   "luogo": "san-clemente",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Paolo Monti - Servizio fotografico (Venezia, 1977) - BEIC 6349246.jpg": {
+   "luogo": "san-clemente",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Laguna di venezia 1.jpg": {
+   "luogo": "sacca-sessola",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Isola le Vignole and La Certosa (Venice) as seen from the air.jpg": {
+   "luogo": "certosa",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica (Italia, 1950) - BEIC 6340827.jpg": {
+   "luogo": "alberoni",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica - BEIC 6342487.jpg": {
+   "luogo": "alberoni",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica - BEIC 6342489.jpg": {
+   "luogo": "alberoni",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica - BEIC 6342490.jpg": {
+   "luogo": "alberoni",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Lido, Venedig.jpg": {
+   "luogo": "hotel-excelsior",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica - BEIC 6343190.jpg": {
+   "luogo": "malamocco",
+   "motivo": "scelta per vicinanza geografica ma non mostra il luogo"
+  },
+  "File:Malamocco (Paolo Boncompagni).jpg": {
+   "luogo": "malamocco",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Madonna di marina IMG 3157.jpg": {
+   "luogo": "malamocco",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica - BEIC 6343075.jpg": {
+   "luogo": "pellestrina",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica - BEIC 6341352.jpg": {
+   "luogo": "pellestrina",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paratoia di vigo in funzione 01.jpg": {
+   "luogo": "mose-bocca-di-lido",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Chioggia and Chioggia inlet aerial.jpg": {
+   "luogo": "mose-bocca-di-lido",
+   "motivo": "mostra la bocca di porto di Chioggia, non quella di Lido"
+  },
+  "File:Airport network Venice-Europe (2010).jpg": {
+   "luogo": "aeroporto-marco-polo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Aeroporto di Venezia.jpg": {
+   "luogo": "aeroporto-marco-polo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Bucchero moderno.jpg": {
+   "luogo": "favaro-veneto",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:CippoCampalto.JPG": {
+   "luogo": "campalto",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:IT-VE-Venezia008.jpg": {
+   "luogo": "campalto",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Sede PD Campalto (Venice).jpg": {
+   "luogo": "campalto",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Sede PD Campalto (Venice) 0.jpg": {
+   "luogo": "campalto",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Sede PD Campalto (Venice) 2.jpg": {
+   "luogo": "campalto",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venice, near the airport - last sunset in Italy - do you think this is some sort of sign?? (11059370926).jpg": {
+   "luogo": "tessera",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Tessera, 30173 Venezia, Italy - panoramio (9).jpg": {
+   "luogo": "tessera",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:New Year's Eve in Piazza Ferretto.jpg": {
+   "luogo": "piazza-ferretto",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venezia Mestre - treni in partenza (2006).jpg": {
+   "luogo": "stazione-mestre",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Trains in Italy, Aug 2023 12 46 28 432000.jpeg": {
+   "luogo": "stazione-mestre",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Irisbus IVECO 491E.12.27 CityClass ACTV n.163M.jpg": {
+   "luogo": "ospedale-dell-angelo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:10° Salone Nautico di Venezia.JPG": {
+   "luogo": "parco-san-giuliano",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:M9 Museum (logo).png": {
+   "luogo": "m9",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Évènements historiques (Musée M9, Mestre, Vénétie).jpg": {
+   "luogo": "m9",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:L'industrialisation de la lagune de Venise (Musée M9, Mestre, Vénétie).jpg": {
+   "luogo": "m9",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Les dialectes en Italie (Musée M9, Mestre, Vénétie).jpg": {
+   "luogo": "m9",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:La transformation des modes de vie (Musée M9, Mestre, Vénétie).jpg": {
+   "luogo": "m9",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:La transformation de la cuisine au XXè siècle (Musée M9, Mestre, Vénétie).jpg": {
+   "luogo": "m9",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:La robotisation de l'industrie automobile (Musée M9, Mestre, Vénétie).jpg": {
+   "luogo": "m9",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Plaque in Carpenedo, Mestre, Venice.jpg": {
+   "luogo": "carpenedo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Plaque in Carpenedo, Venice.jpg": {
+   "luogo": "carpenedo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paliaactv.jpg": {
+   "luogo": "carpenedo",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Teatro.toniolo.JPG": {
+   "luogo": "teatro-toniolo",
+   "motivo": "doppione di un'altra fotografia"
+  },
+  "File:Via Forte Gazzera.jpg": {
+   "luogo": "chirignago",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Ippolito Caffi - Bombardment of Marghera on the Night of May 24, 1849 - WGA03741.jpg": {
+   "luogo": "marghera-citta-giardino",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Venezia nel 48 Al Forte di Marghera (xilografia).jpg": {
+   "luogo": "marghera-citta-giardino",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Marghera, 1975.jpg": {
+   "luogo": "marghera-citta-giardino",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Porto Marghera, 30175 Venezia, Italy - panoramio.jpg": {
+   "luogo": "marghera-citta-giardino",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Mural at Piazza Sant'Antonio, Marghera, Venice, Italy.jpg": {
+   "luogo": "marghera-citta-giardino",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Menù del Gipsy Bar & Grill.jpg": {
+   "luogo": "marghera-citta-giardino",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:Paolo Monti - Serie fotografica - BEIC 6342892.jpg": {
+   "luogo": "malcontenta",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:ISS053-E-127453 - View of Italy.jpg": {
+   "luogo": "canale-dei-petroli",
+   "motivo": "non pertinente: non mostra il luogo"
+  },
+  "File:L00 339 Seekanal Malamoco.jpg": {
+   "luogo": "canale-dei-petroli",
+   "motivo": "non pertinente: non mostra il luogo"
+  }
+ }
+}

@@ -1,0 +1,101 @@
+---
+/**
+ * Confronto fotografico tra due epoche dello stesso luogo, affiancato: due fotografie con
+ * punti di vista diversi non si sovrappongono (nessuno slider su prospettive non allineate).
+ * Il testo che spiega che cosa è cambiato è scritto a mano dopo aver guardato le due immagini.
+ */
+import Foto from './Foto.astro';
+import { annoFoto, type Foto as TFoto, type Luogo } from '../../lib/data/catalogo';
+
+interface Props {
+  prima: TFoto;
+  dopo: TFoto;
+  luogo?: Luogo | undefined;
+  testo: string;
+  titolo?: string;
+  gruppo?: string;
+  intestazione?: 'h2' | 'h3';
+}
+const {
+  prima,
+  dopo,
+  luogo,
+  testo,
+  titolo,
+  gruppo = 'confronti',
+  intestazione = 'h3',
+} = Astro.props;
+const H = intestazione;
+---
+
+<section class="confronto" aria-label={titolo ?? `Confronto: ${luogo?.nome ?? ''}`}>
+  {titolo && (
+    <H class="confronto__titolo">
+      {luogo ? <a href={`/luoghi/${luogo.id}/`}>{titolo}</a> : titolo}
+    </H>
+  )}
+  <div class="confronto__coppia">
+    <div class="confronto__lato">
+      <p class="confronto__anno num" aria-hidden="true">
+        {annoFoto(prima)}
+      </p>
+      <Foto f={prima} luogo={luogo} gruppo={gruppo} sizes="(max-width: 52rem) 100vw, 45vw" />
+    </div>
+    <div class="confronto__lato">
+      <p class="confronto__anno num" aria-hidden="true">
+        {annoFoto(dopo)}
+      </p>
+      <Foto f={dopo} luogo={luogo} gruppo={gruppo} sizes="(max-width: 52rem) 100vw, 45vw" />
+    </div>
+  </div>
+  <p class="confronto__testo">{testo}</p>
+</section>
+
+<style>
+  .confronto {
+    display: grid;
+    gap: var(--s4);
+  }
+  .confronto__titolo {
+    font-size: var(--t2);
+    line-height: 1.05;
+  }
+  .confronto__titolo a {
+    text-decoration: none;
+  }
+  .confronto__titolo a:hover {
+    text-decoration: underline;
+  }
+  .confronto__coppia {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s4);
+    align-items: end;
+  }
+  .confronto__lato {
+    display: grid;
+    gap: var(--s2);
+  }
+  .confronto__anno {
+    margin: 0;
+    font-stretch: var(--stretto);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 5vw, 4.4rem);
+    line-height: 0.8;
+    color: var(--ocra);
+  }
+  .confronto__lato:first-child .confronto__anno {
+    color: var(--inchiostro-2);
+  }
+  .confronto__testo {
+    font-size: var(--t1);
+    line-height: 1.4;
+    max-width: 44rem;
+    margin: 0;
+  }
+  @media (max-width: 40rem) {
+    .confronto__coppia {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

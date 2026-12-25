@@ -77,6 +77,15 @@ checksum SHA-256, è in `data/manifests/sources.json`.
   percorso alternativo `/server/rest/` e Geocortex; anche il recupero web di Anthropic riceve un
   errore. Licenza non leggibile. Stato: non raggiungibile. Fallback: Istat ASC 2021 e 2011.
 
+## Catalogo fotografico dei luoghi (dicembre 2026)
+Wikimedia Commons, per categoria del luogo e per vicinanza geografica (API `geosearch`, 300 m),
+con revisione visiva di ogni immagine. Licenze dei 394 file pubblicati:
+CC BY-SA 4.0 140, CC BY-SA 3.0 58, Public domain 57, CC BY 2.0 40, CC0 40, CC BY 3.0 35, CC BY 4.0 10, CC BY-SA 2.0 8, CC BY 3.0 it 2, CC BY 2.5 2, CC BY-SA 2.5 ca 1, CC BY-SA 2.5 1.
+Tra le fonti originarie dei file: Fortepan (CC BY-SA 3.0), Paolo Monti / Fondo BEIC (CC BY-SA 4.0),
+ETH-Bibliothek Zürich (pubblico dominio), Rijksmuseum, NARA, Library of Congress.
+Autore, licenza, data e pagina di origine di ogni immagine sono in
+`public/images/catalogo/indice.json` e nella didascalia sul sito.
+
 ## Fonti non utilizzabili
 | Fonte | Motivo |
 |---|---|
@@ -85,6 +94,9 @@ checksum SHA-256, è in `data/manifests/sources.json`.
 | Google Maps / Google Earth | Non redistribuibili |
 | Copernicus CLMS (CORINE, Urban Atlas, HRL) | Download con account (EU Login/CDSE); da valutare con la proprietaria |
 | USGS Landsat su AWS | Bucket a pagamento per il richiedente (requester-pays) |
+| Archivio Giacomelli | Nessuna licenza dichiarata; riproduzioni solo su richiesta |
+| Cartoteca e fototeca IUAV | Fotogrammi richiesti uno per volta via posta elettronica; nessuna licenza |
+| Europeana | Richiede una chiave API (gratuita) intestata alla proprietaria |
 
 ## Acquisite nella seconda sessione
 - Landsat Collection 2 L2 (Planetary Computer) e Sentinel-2 L2A (Earth Search): acquisite, scene

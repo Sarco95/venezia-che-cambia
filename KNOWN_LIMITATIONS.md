@@ -32,3 +32,13 @@
   il browser lo supporta, altrimenti WebM.
 - Prestazioni misurate solo con WebGL software (PERFORMANCE_REPORT.md).
 - Le graduazioni delle coordinate si nascondono quando la mappa è ruotata.
+
+## Fotografie dei luoghi (dicembre 2026)
+- Le immagini vengono quasi tutte da Wikimedia Commons: molti luoghi hanno solo fotografie
+  recenti, e le poche storiche raramente riprendono lo stesso punto di vista. Per questo i
+  confronti sono affiancati e non sovrapposti con un cursore.
+- Le date sono quelle dichiarate nella pagina del file; «circa» indica un anno stimato dalla
+  categoria o dal titolo. Una data di scansione può sfuggire: segnalare gli errori.
+- Le immagini trovate per vicinanza geografica sono indicate come «nei dintorni»: mostrano la
+  zona, non necessariamente l'edificio.
+- Dipinti e incisioni sono documenti iconografici, non fotografie: le didascalie lo dicono.

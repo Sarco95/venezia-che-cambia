@@ -1,5 +1,16 @@
 # CHANGELOG.md
 
+## 0.3.0 — 25 dicembre 2026
+### Sito
+- Nuovo stile (Archivo, colori di laguna) e homepage riordinata: prima le immagini, poi i dati.
+- Pagine dei luoghi (`/luoghi/`), Venezia scomparsa (`/scomparsa/`), visore a schermo intero.
+- 10 confronti fotografici curati con testo verificato.
+### Dati
+- Catalogo fotografico: 394 immagini con licenza verificata per 61 luoghi, dopo la revisione visiva.
+- Controllo di regressione: la pipeline non pubblica più un manifest con livelli mancanti.
+### Test
+- 54 end-to-end (desktop e mobile) con axe anche sulle nuove pagine; 28 unitari; 10 pipeline.
+
 ## 0.2.0 — 5 dicembre 2026
 ### Dati
 - Macchina del tempo satellitare: Landsat 1990–2026 (30 m) e Sentinel-2 2017–2026 (10 m).

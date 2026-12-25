@@ -10,10 +10,16 @@ const erroriConsole = (page: Page) => {
   return errori;
 };
 
-test('homepage: scansione satellitare, Comune a ettari, navigazione', async ({ page }) => {
+test('homepage: apertura fotografica, scansione satellitare, Comune a ettari', async ({ page }) => {
   const errori = erroriConsole(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1, name: 'Venezia che cambia' })).toBeVisible();
+  // le sezioni nell'ordine del brief: prima le immagini, poi i dati
+  const titoli = await page.locator('main h2').allTextContents();
+  const pos = (s: string) => titoli.findIndex((t) => t.includes(s));
+  expect(pos('Prima e dopo')).toBeGreaterThanOrEqual(0);
+  expect(pos('Prima e dopo')).toBeLessThan(pos('La macchina del tempo'));
+  expect(pos('La macchina del tempo')).toBeLessThan(pos('Venezia scomparsa'));
   // la linea tra le due immagini si sposta da tastiera
   const cursore = page.getByRole('slider', { name: /Confine tra l'immagine/ });
   await cursore.focus();
@@ -141,6 +147,9 @@ for (const percorso of [
   '/trasformazioni/la-citta-scomparsa/',
   '/storie/',
   '/storie/porto-marghera/',
+  '/luoghi/',
+  '/luoghi/molino-stucky/',
+  '/scomparsa/',
 ]) {
   test(`accessibilità ${percorso}`, async ({ page }) => {
     await page.goto(percorso);
@@ -246,6 +255,9 @@ test('nessun overflow orizzontale', async ({ page }) => {
     '/trasformazioni/la-terra-che-scompare/',
     '/trasformazioni/la-citta-scomparsa/',
     '/storie/i-vuoti-della-citta/',
+    '/luoghi/',
+    '/luoghi/burano/',
+    '/scomparsa/',
   ]) {
     await page.goto(p);
     const over = await page.evaluate(
@@ -253,4 +265,28 @@ test('nessun overflow orizzontale', async ({ page }) => {
     );
     expect(over, p).toBeLessThanOrEqual(1);
   }
+});
+
+test('luoghi: scheda con fotografie, crediti e visore a schermo intero', async ({ page }) => {
+  const errori = erroriConsole(page);
+  await page.goto('/luoghi/');
+  await page
+    .getByRole('link', { name: /Molino Stucky/ })
+    .first()
+    .click();
+  await expect(page.getByRole('heading', { level: 1, name: /Molino Stucky/ })).toBeVisible();
+  // ogni fotografia dichiara licenza e fonte
+  const prima = page.locator('figure.foto:has(figcaption a[href*="commons.wikimedia.org"])').first();
+  await expect(prima).toBeVisible();
+  await expect(prima.locator('figcaption')).toContainText(/CC|Public domain|pubblico dominio/i);
+  // il visore si apre, scorre con le frecce e si chiude restituendo il fuoco
+  const apri = prima.getByRole('button', { name: /Apri a schermo intero/ });
+  await apri.click();
+  const visore = page.getByRole('dialog');
+  await expect(visore).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Escape');
+  await expect(visore).toBeHidden();
+  await expect(apri).toBeFocused();
+  expect(errori).toEqual([]);
 });

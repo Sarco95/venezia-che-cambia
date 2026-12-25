@@ -23,6 +23,8 @@ export interface Foto {
   categoria: string;
   lat: number | null;
   lng: number | null;
+  /** immagine trovata per vicinanza geografica, non per categoria: raggio in metri */
+  vicinanza_m?: number;
   file: string;
   file_piccolo: string;
   w: number;
@@ -53,10 +55,41 @@ export interface Catalogo {
 
 let cache: Promise<Catalogo | null> | null = null;
 
+/**
+ * Il catalogo come lo pubblica la pipeline, meno le immagini scartate dalla revisione visiva
+ * (data/manifests/foto-escluse.json): fuori tema, doppioni, luoghi sbagliati.
+ */
 export function getCatalogo(): Promise<Catalogo | null> {
-  cache ??= readFile(join(process.cwd(), 'public', 'images', 'catalogo', 'indice.json'), 'utf8')
-    .then((t) => JSON.parse(t) as Catalogo)
-    .catch(() => null);
+  cache ??= (async () => {
+    try {
+      const radice = process.cwd();
+      const c = JSON.parse(
+        await readFile(join(radice, 'public', 'images', 'catalogo', 'indice.json'), 'utf8'),
+      ) as Catalogo;
+      let escluse = new Set<string>();
+      try {
+        const e = JSON.parse(
+          await readFile(join(radice, 'data', 'manifests', 'foto-escluse.json'), 'utf8'),
+        ) as { escluse: Record<string, unknown> };
+        escluse = new Set(Object.keys(e.escluse));
+      } catch {
+        /* nessuna esclusione registrata */
+      }
+      const foto = Object.fromEntries(
+        Object.entries(c.foto).filter(([, f]) => !escluse.has(f.titolo)),
+      );
+      const luoghi = c.luoghi.map((l) => {
+        const ids = l.foto.filter((id) => id in foto);
+        const anni = [
+          ...new Set(ids.map((id) => foto[id]?.anno).filter((a): a is number => a != null)),
+        ].sort((a, b) => a - b);
+        return { ...l, foto: ids, anni };
+      });
+      return { ...c, foto, luoghi };
+    } catch {
+      return null;
+    }
+  })();
   return cache;
 }
 
@@ -85,4 +118,19 @@ export function altFoto(f: Foto, luogo?: Luogo): string {
 
 export function fotoDi(c: Catalogo, l: Luogo): Foto[] {
   return l.foto.map((id) => c.foto[id]).filter((f): f is Foto => !!f);
+}
+
+/** Fotografia per titolo del file su Commons (identificativo stabile tra un'acquisizione e l'altra). */
+export function fotoPerTitolo(c: Catalogo, titolo: string): Foto | undefined {
+  const t = titolo.startsWith('File:') ? titolo : `File:${titolo}`;
+  return Object.values(c.foto).find((f) => f.titolo === t);
+}
+
+/** Autore leggibile: toglie le ripetizioni dei metadati di Commons e traduce «Unknown author». */
+export function autoreFoto(f: Foto, max = 70): string {
+  let a = f.autore.replace(/\s+/g, ' ').trim();
+  const meta = a.length / 2;
+  if (a.length % 2 === 0 && a.slice(0, meta) === a.slice(meta)) a = a.slice(0, meta);
+  if (/^(unknown|anonymous|unbekannt)( author| photographer)?$/i.test(a)) a = 'autore sconosciuto';
+  return a.length > max ? `${a.slice(0, max - 1)}…` : a;
 }

@@ -1,0 +1,207 @@
+---
+/**
+ * Tutti i luoghi documentati con fotografie: mappa (facoltativa) ed elenco per municipalità.
+ */
+import Base from '../../layouts/Base.astro';
+import MappaLuoghi, { type PuntoLuogo } from '../../features/luoghi/MappaLuoghi';
+import { MUNICIPALITA, annoFoto, getCatalogo } from '../../lib/data/catalogo';
+import { getManifest } from '../../lib/data/manifest';
+
+const c = await getCatalogo();
+const m = await getManifest();
+const luoghi = (c?.luoghi ?? []).filter((l) => l.foto.length > 0);
+const totaleFoto = luoghi.reduce((s, l) => s + l.foto.length, 0);
+const punti: PuntoLuogo[] = luoghi.map((l) => {
+  const f = c?.foto[l.foto[l.foto.length - 1] ?? ''];
+  return {
+    id: l.id,
+    nome: l.nome,
+    municipalita: l.municipalita,
+    lng: l.lng,
+    lat: l.lat,
+    miniatura: f?.file_piccolo ?? null,
+    anni: l.anni.length ? `${l.anni[0]}–${l.anni[l.anni.length - 1]}` : '',
+  };
+});
+const gruppi = Object.keys(MUNICIPALITA)
+  .map((k) => ({ k, nome: MUNICIPALITA[k], luoghi: luoghi.filter((l) => l.municipalita === k) }))
+  .filter((g) => g.luoghi.length > 0);
+---
+
+<Base
+  title="I luoghi"
+  description="Luoghi del Comune di Venezia raccontati con fotografie di epoche diverse, con autore e licenza di ogni immagine."
+  corrente="luoghi"
+>
+  <header class="testa">
+    <h1>I luoghi</h1>
+    <p>
+      {luoghi.length} luoghi e {totaleFoto} fotografie, dalla città storica alla terraferma, dai
+      lidi alla laguna. Ogni immagine viene da Wikimedia Commons con licenza libera e porta autore,
+      data e origine.
+    </p>
+    <nav class="filtri" aria-label="Municipalità">
+      {gruppi.map((g) => (
+        <a href={`#${g.k}`}>{g.nome}</a>
+      ))}
+    </nav>
+  </header>
+  {punti.length > 0 && (
+    <MappaLuoghi
+      client:visible
+      punti={punti}
+      basemap={m?.basemap?.sorgente ?? null}
+      territori={m?.territori ?? null}
+    />
+  )}
+  {gruppi.map((g) => (
+    <section class="gruppo" id={g.k} aria-labelledby={`t-${g.k}`}>
+      <h2 id={`t-${g.k}`}>{g.nome}</h2>
+      <ul>
+        {g.luoghi.map((l) => {
+          const ff = l.foto.map((id) => c?.foto[id]).filter((f) => !!f);
+          const scelte =
+            ff.length > 3 ? [ff[0], ff[Math.floor(ff.length / 2)], ff[ff.length - 1]] : ff;
+          return (
+            <li>
+              <a href={`/luoghi/${l.id}/`}>
+                <span class="nome">{l.nome}</span>
+                <span class="anni num">
+                  {l.foto.length} foto
+                  {l.anni.length ? `, ${l.anni[0]}–${l.anni[l.anni.length - 1]}` : ''}
+                </span>
+                <span class="striscia" aria-hidden="true">
+                  {scelte.map(
+                    (f) =>
+                      f && (
+                        <span class="mini">
+                          <img
+                            src={f.file_piccolo}
+                            alt=""
+                            width={f.wp}
+                            height={f.hp}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <small class="num">{annoFoto(f)}</small>
+                        </span>
+                      ),
+                  )}
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+  {luoghi.length === 0 && (
+    <p class="testa">Il catalogo fotografico non è ancora stato pubblicato.</p>
+  )}
+</Base>
+
+<style>
+  .testa {
+    padding: var(--s8) var(--margine) var(--s6);
+    max-width: 60rem;
+  }
+  h1 {
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    line-height: 0.92;
+    margin-bottom: var(--s4);
+  }
+  .testa p {
+    font-size: var(--t1);
+  }
+  .filtri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin-top: var(--s5);
+  }
+  .filtri a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s4);
+    border: 1px solid var(--inchiostro);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .filtri a:hover {
+    background: var(--inchiostro);
+    color: var(--carta);
+  }
+  .gruppo {
+    padding: var(--s8) var(--margine) 0;
+    scroll-margin-top: var(--s4);
+  }
+  .gruppo h2 {
+    font-size: clamp(1.8rem, 3.6vw, 3rem);
+    margin-bottom: var(--s4);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li a {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) auto;
+    grid-template-areas: 'nome striscia' 'anni striscia';
+    align-content: center;
+    gap: var(--s1) var(--s5);
+    padding: var(--s4) 0;
+    border-top: 1px solid var(--riga-carta);
+    text-decoration: none;
+  }
+  .nome {
+    grid-area: nome;
+    align-self: end;
+    font-stretch: var(--largo);
+    font-weight: 760;
+    font-size: var(--t2);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .anni {
+    grid-area: anni;
+    align-self: start;
+    color: var(--inchiostro-2);
+    font-size: 0.9rem;
+  }
+  .striscia {
+    grid-area: striscia;
+    display: flex;
+    gap: var(--s2);
+  }
+  .mini {
+    display: grid;
+    gap: 2px;
+  }
+  .mini img {
+    width: 9rem;
+    height: 6.5rem;
+    object-fit: cover;
+    display: block;
+  }
+  .mini small {
+    font-size: 0.75rem;
+    color: var(--inchiostro-2);
+  }
+  li a:hover .nome {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  @media (max-width: 52rem) {
+    li a {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'nome' 'anni' 'striscia';
+    }
+    .mini img {
+      width: 28vw;
+      height: 20vw;
+    }
+  }
+</style>

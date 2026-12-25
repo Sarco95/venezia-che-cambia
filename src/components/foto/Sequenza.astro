@@ -1,0 +1,72 @@
+---
+/**
+ * Le fotografie di un luogo in ordine di tempo, su una striscia che si scorre (dito, rotella,
+ * tastiera). Le date incerte sono dichiarate; quelle sconosciute vanno in fondo.
+ */
+import Foto from './Foto.astro';
+import { annoFoto, type Foto as TFoto, type Luogo } from '../../lib/data/catalogo';
+
+interface Props {
+  foto: TFoto[];
+  luogo?: Luogo | undefined;
+  gruppo?: string;
+  etichetta?: string;
+}
+const {
+  foto,
+  luogo,
+  gruppo = 'sequenza',
+  etichetta = 'Fotografie in ordine di tempo',
+} = Astro.props;
+const ordinate = [...foto].sort((a, b) => (a.anno ?? 9999) - (b.anno ?? 9999));
+---
+
+<div class="sequenza" role="region" aria-label={etichetta} tabindex="0">
+  <ol>
+    {ordinate.map((f) => (
+      <li>
+        <p class="sequenza__anno num" aria-hidden="true">
+          {annoFoto(f)}
+        </p>
+        <Foto f={f} luogo={luogo} gruppo={gruppo} sizes="(max-width: 52rem) 80vw, 30rem" />
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .sequenza {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-bottom: var(--s3);
+    margin-inline: calc(-1 * var(--margine));
+    padding-inline: var(--margine);
+    scrollbar-width: thin;
+  }
+  .sequenza:focus-visible {
+    outline: none;
+    box-shadow: inset var(--focus);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--s5);
+    align-items: end;
+  }
+  li {
+    flex: 0 0 auto;
+    width: min(80vw, 28rem);
+    scroll-snap-align: start;
+    border-top: 2px solid var(--inchiostro);
+    padding-top: var(--s2);
+  }
+  .sequenza__anno {
+    margin: 0 0 var(--s2);
+    font-stretch: var(--stretto);
+    font-weight: 800;
+    font-size: 2rem;
+    line-height: 0.9;
+  }
+</style>

@@ -3,7 +3,7 @@
  * Una fotografia del catalogo con didascalia: anno (con il grado di certezza), autore, licenza e
  * pagina di origine. Toccandola si apre a schermo intero (Lightbox.astro) dentro il suo gruppo.
  */
-import { altFoto, annoFoto, type Foto, type Luogo } from '../../lib/data/catalogo';
+import { altFoto, annoFoto, autoreFoto, type Foto, type Luogo } from '../../lib/data/catalogo';
 
 interface Props {
   f: Foto;
@@ -23,7 +23,7 @@ const {
   didascalia = 'completa',
   class: cls,
 } = Astro.props;
-const autore = f.autore.length > 70 ? `${f.autore.slice(0, 67)}…` : f.autore;
+const autore = autoreFoto(f);
 const anno = annoFoto(f);
 ---
 
@@ -47,29 +47,27 @@ const anno = annoFoto(f);
       decoding="async"
     />
   </button>
-  {
-    didascalia !== 'nessuna' && (
-      <figcaption>
-        <span class="foto__anno num">{anno}</span>
-        {didascalia === 'completa' && (
-          <span class="foto__credito">
-            {autore},{' '}
-            {f.url_licenza ? (
-              <a href={f.url_licenza} rel="license noopener">
-                {f.licenza}
-              </a>
-            ) : (
-              f.licenza
-            )}
-            ,{' '}
-            <a href={f.pagina} rel="noopener">
-              Wikimedia Commons
+  {didascalia !== 'nessuna' && (
+    <figcaption>
+      <span class="foto__anno num">{anno}</span>
+      {didascalia === 'completa' && (
+        <span class="foto__credito">
+          {autore},{' '}
+          {f.url_licenza ? (
+            <a href={f.url_licenza} rel="license noopener">
+              {f.licenza}
             </a>
-          </span>
-        )}
-      </figcaption>
-    )
-  }
+          ) : (
+            f.licenza
+          )}
+          ,{' '}
+          <a href={f.pagina} rel="noopener">
+            Wikimedia Commons
+          </a>
+        </span>
+      )}
+    </figcaption>
+  )}
 </figure>
 
 <style>

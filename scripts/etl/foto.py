@@ -192,6 +192,24 @@ def wikidata(qid: str | None) -> dict:
     }
 
 
+def escluse() -> set[str]:
+    """Immagini scartate dalla revisione visiva (data/manifests/foto-escluse.json)."""
+    f = RADICE / "data/manifests/foto-escluse.json"
+    return set(json.loads(f.read_text())["escluse"]) if f.exists() else set()
+
+
+def fissate_dai_confronti() -> dict[str, list[str]]:
+    """Le immagini usate nei confronti curati (src/content/confronti.ts) restano nel catalogo."""
+    src = RADICE / "src/content/confronti.ts"
+    if not src.exists():
+        return {}
+    out: dict[str, list[str]] = {}
+    for m in re.finditer(r"luogo:\s*'([^']+)'(.*?)(?=luogo:|\Z)", src.read_text(), re.S):
+        trovati = re.findall(r"'(File:[^']+)'|\"(File:[^\"]+)\"", m.group(2))
+        out.setdefault(m.group(1), []).extend(a or b for a, b in trovati)
+    return out
+
+
 def acquisisci(luoghi: list[dict], scelta: dict, dest: Path, per_luogo: int) -> int:
     from PIL import Image, ImageOps
 
@@ -233,7 +251,14 @@ def acquisisci(luoghi: list[dict], scelta: dict, dest: Path, per_luogo: int) -> 
                     raccolte.setdefault(f["titolo"], f)
         except Exception as e:  # noqa: BLE001 — la ricerca geografica è un'aggiunta, non un requisito
             print("  ricerca geografica non riuscita:", e)
-        fisse = set(scelta.get("_fisse", {}).get(l["id"], []))
+        fisse = set(scelta.get("_fisse", {}).get(l["id"], [])) | set(fissate_dai_confronti().get(l["id"], []))
+        mancanti = [x for x in fisse if x not in raccolte]
+        for f in metadati(mancanti) if mancanti else []:
+            f["anno"], f["datazione"] = datazione(f, "")
+            f["categoria"] = "scelta per un confronto curato"
+            raccolte.setdefault(f["titolo"], f)
+        for x in escluse():
+            raccolte.pop(x, None)
         tutte = list(raccolte.values())
         vecchie = [f for f in tutte if f["anno"] and f["anno"] < 1990 and f["titolo"] not in fisse]
         recenti = [f for f in tutte if f not in vecchie and f["titolo"] not in fisse]

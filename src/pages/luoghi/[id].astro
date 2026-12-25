@@ -1,0 +1,267 @@
+---
+/**
+ * Scheda di un luogo: prima le immagini (confronti e sequenza nel tempo), poi le informazioni,
+ * infine i collegamenti a mappa e dati. Ogni fotografia porta autore, licenza e origine.
+ */
+import Base from '../../layouts/Base.astro';
+import Foto from '../../components/foto/Foto.astro';
+import Confronto from '../../components/foto/Confronto.astro';
+import Sequenza from '../../components/foto/Sequenza.astro';
+import Lightbox from '../../components/foto/Lightbox.astro';
+import { CONFRONTI } from '../../content/confronti';
+import {
+  MUNICIPALITA,
+  annoFoto,
+  fotoDi,
+  getCatalogo,
+  fotoPerTitolo,
+  type Foto as TFoto,
+  type Luogo,
+} from '../../lib/data/catalogo';
+
+export async function getStaticPaths() {
+  const c = await getCatalogo();
+  if (!c) return [];
+  return c.luoghi
+    .filter((l) => l.foto.length > 0)
+    .map((l) => ({ params: { id: l.id }, props: { l } }));
+}
+interface Props {
+  l: Luogo;
+}
+const { l } = Astro.props;
+const c = await getCatalogo();
+const foto = c ? fotoDi(c, l) : [];
+const confronti = CONFRONTI.filter((x) => x.luogo === l.id)
+  .map((x) => ({
+    ...x,
+    a: c ? fotoPerTitolo(c, x.prima) : undefined,
+    b: c ? fotoPerTitolo(c, x.dopo) : undefined,
+  }))
+  .filter((x): x is typeof x & { a: TFoto; b: TFoto } => !!x.a && !!x.b);
+const datate = foto.filter((f) => f.anno != null).sort((a, b) => (a.anno ?? 0) - (b.anno ?? 0));
+const copertina = datate[datate.length - 1] ?? foto[0];
+const anni = l.anni.length ? `${l.anni[0]}–${l.anni[l.anni.length - 1]}` : null;
+const vicini = (c?.luoghi ?? [])
+  .filter((x) => x.id !== l.id && x.municipalita === l.municipalita && x.foto.length > 0)
+  .slice(0, 6);
+---
+
+<Base
+  title={l.nome}
+  description={`${l.nome}: fotografie e trasformazioni nel tempo${anni ? `, ${anni}` : ''}.`}
+  corrente="luoghi"
+>
+  <article class="luogo">
+    <header class="luogo__testa">
+      {copertina && (
+        <div class="luogo__copertina">
+          <Foto
+            f={copertina}
+            luogo={l}
+            gruppo="tutte"
+            carica="eager"
+            sizes="100vw"
+            didascalia="breve"
+          />
+        </div>
+      )}
+      <div class="luogo__titoli">
+        <p class="luogo__dove">
+          <a href={`/luoghi/#${l.municipalita}`}>
+            {MUNICIPALITA[l.municipalita] ?? l.municipalita}
+          </a>
+        </p>
+        <h1>{l.nome}</h1>
+        {l.descrizione_wikidata && <p class="luogo__desc">{l.descrizione_wikidata}</p>}
+        <p class="luogo__conta num">
+          {foto.length} fotografie{anni ? `, dal ${l.anni[0]} al ${l.anni[l.anni.length - 1]}` : ''}
+        </p>
+      </div>
+    </header>
+
+    {confronti.length > 0 && (
+      <section class="luogo__blocco" aria-labelledby="t-confronti">
+        <h2 id="t-confronti">Che cosa è cambiato</h2>
+        <div class="luogo__confronti">
+          {confronti.map((x) => (
+            <Confronto prima={x.a} dopo={x.b} luogo={l} testo={x.testo} gruppo="confronti" />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="luogo__blocco" aria-labelledby="t-tempo">
+      <h2 id="t-tempo">Nel tempo</h2>
+      <p class="nota">
+        Le fotografie sono ordinate per anno. «Circa» indica un anno stimato dalla catalogazione,
+        non dalla data di scatto.
+      </p>
+      <Sequenza
+        foto={foto}
+        luogo={l}
+        gruppo="tutte"
+        etichetta={`Fotografie di ${l.nome} in ordine di tempo`}
+      />
+    </section>
+
+    <section class="luogo__blocco luogo__info" aria-labelledby="t-info">
+      <h2 id="t-info">Sul luogo</h2>
+      <ul>
+        <li>
+          <a
+            href={`/atlante/#l=sentinel-2&a=2026&v=${l.lng.toFixed(4)},${l.lat.toFixed(4)},15.00,0`}
+          >
+            Guardalo dal satellite nella macchina del tempo
+          </a>
+        </li>
+        <li>
+          Posizione: {l.coordinate_da === 'Wikidata' ? 'da Wikidata' : 'indicativa'} (
+          <a
+            href={`https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lng}#map=17/${l.lat}/${l.lng}`}
+            rel="noopener"
+          >
+            OpenStreetMap
+          </a>
+          )
+        </li>
+        <li>
+          Fotografie da Wikimedia Commons, categorie:{' '}
+          {l.categorie.map((cat, k) => (
+            <>
+              {k > 0 && ', '}
+              <a
+                href={`https://commons.wikimedia.org/wiki/${encodeURIComponent(cat.replace(/ /g, '_'))}`}
+                rel="noopener"
+              >
+                {cat.replace('Category:', '')}
+              </a>
+            </>
+          ))}
+          . Ogni immagine riporta autore e licenza.
+        </li>
+      </ul>
+      <p class="nota">
+        Le date vengono dalla pagina di ciascuna fotografia:{' '}
+        {foto.filter((f) => f.datazione.startsWith('data di scatto')).length} su {foto.length} hanno
+        la data di scatto indicata dall'autore, le altre un anno stimato o nessuna data.
+      </p>
+    </section>
+
+    {vicini.length > 0 && (
+      <nav class="luogo__blocco" aria-labelledby="t-vicini">
+        <h2 id="t-vicini">Nella stessa zona</h2>
+        <ul class="vicini">
+          {vicini.map((v) => {
+            const f = c?.foto[v.foto[v.foto.length - 1] ?? ''];
+            return (
+              <li>
+                <a href={`/luoghi/${v.id}/`}>
+                  {f && (
+                    <img src={f.file_piccolo} alt="" width={f.wp} height={f.hp} loading="lazy" />
+                  )}
+                  <span>{v.nome}</span>
+                  {f && <small class="num">{annoFoto(f)}</small>}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    )}
+  </article>
+  <Lightbox />
+</Base>
+
+<style>
+  .luogo__testa {
+    position: relative;
+    display: grid;
+    background: var(--antracite);
+    color: var(--carta);
+  }
+  .luogo__copertina :global(.foto__apri) {
+    max-height: 78svh;
+    background: var(--antracite);
+  }
+  .luogo__copertina :global(.foto__apri img) {
+    max-height: 78svh;
+    object-fit: cover;
+  }
+  .luogo__copertina :global(figcaption) {
+    position: absolute;
+    right: var(--margine);
+    top: var(--s3);
+    color: #fff;
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.7);
+  }
+  .luogo__copertina :global(.foto__anno) {
+    color: #fff;
+  }
+  .luogo__titoli {
+    padding: var(--s6) var(--margine) var(--s6);
+  }
+  .luogo__dove {
+    margin: 0 0 var(--s2);
+    font-weight: 600;
+    color: var(--verde-barena);
+  }
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 6rem);
+    line-height: 0.92;
+  }
+  .luogo__desc {
+    font-size: var(--t1);
+    margin: var(--s3) 0 0;
+  }
+  .luogo__conta {
+    margin: var(--s3) 0 0;
+    color: var(--grafite);
+  }
+  .luogo__blocco {
+    padding: var(--s8) var(--margine) 0;
+  }
+  .luogo__blocco h2 {
+    font-size: clamp(1.8rem, 3.6vw, 3rem);
+    margin-bottom: var(--s5);
+  }
+  .luogo__confronti {
+    display: grid;
+    gap: var(--s8);
+  }
+  .nota {
+    color: var(--inchiostro-2);
+    font-size: 0.9rem;
+  }
+  .luogo__info ul {
+    padding-left: 1.1rem;
+    max-width: 50rem;
+  }
+  .luogo__info li {
+    margin-bottom: var(--s2);
+  }
+  .vicini {
+    list-style: none;
+    padding: 0 0 var(--s8);
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--s5);
+  }
+  .vicini a {
+    display: grid;
+    gap: var(--s1);
+    text-decoration: none;
+  }
+  .vicini img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .vicini span {
+    font-weight: 700;
+  }
+  .vicini small {
+    color: var(--inchiostro-2);
+  }
+</style>
