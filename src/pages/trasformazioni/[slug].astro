@@ -120,7 +120,11 @@ const INQUADRA: Record<string, string> = {
           <img
             src={`/data/${scena.file_ampia ?? scena.file}`}
             alt=""
-            style={`object-position: ${scena.file_ampia ? (INQUADRA[c.slug] ?? '50% 50%') : '45% 40%'}`}
+            style={
+              scena.file_ampia
+                ? `object-position: ${INQUADRA[c.slug] ?? '50% 50%'}`
+                : 'transform: scale(1.7); transform-origin: 50% 40%'
+            }
             decoding="async"
           />
           <figcaption>
