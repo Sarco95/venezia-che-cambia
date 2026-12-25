@@ -1,0 +1,58 @@
+{
+ "_nota": "Carte topografiche di pubblico dominio (US Army Map Service, 1943–44, da rilievi IGM aggiornati con foto aeree del 1943) georeferenziate da scripts/etl/georef_carta.py. Longitudini dal meridiano di Roma come stampate sulla carta.",
+ "carte": [
+  {
+   "id": "ams-1944-51-ii",
+   "file": "ams51ii.jpg",
+   "titolo": "Venezia, foglio 51-II, 1:50.000",
+   "edizione": "First Edition AMS 1, 1944; rilievi IGM 1:25.000 con revisione da foto aeree 1943",
+   "fonte": "U.S. Army Map Service, serie 4229 (Italy 1:50.000); Perry-Castañeda Library, University of Texas",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Map_by_the_US_Army_Map_Service_-_Venezia_-_italy_50k_-_txu-pclmaps-oclc-6540719-venezia-51-ii.jpg",
+   "licenza": "Pubblico dominio (opera del governo degli Stati Uniti)",
+   "meridiano_roma_dms": [
+    12,
+    27,
+    7.1
+   ],
+   "ovest_dms": [
+    0,
+    15,
+    0
+   ],
+   "est_dms": [
+    0,
+    0,
+    0
+   ],
+   "nord_dms": [
+    45,
+    30,
+    0
+   ],
+   "sud_dms": [
+    45,
+    20,
+    0
+   ],
+   "cornice_px": {
+    "_nota": "posizioni approssimative dei lati agli estremi: alto/basso [sinistra, destra], sinistra/destra [alto, basso]",
+    "alto": [
+     498,
+     514
+    ],
+    "basso": [
+     3573,
+     3590
+    ],
+    "sinistra": [
+     533,
+     522
+    ],
+    "destra": [
+     3762,
+     3769
+    ]
+   }
+  }
+ ]
+}
