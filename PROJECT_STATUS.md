@@ -33,6 +33,36 @@ revisione estetica della homepage (sezione 7 del brief, troncata).
   ampi e verticali dell'apertura (`sat_*_ampia.webp`, `sat_*_verticale.webp`); fino ad allora la
   homepage usa le immagini dell'intero Comune ingrandite.
 
+## Riprogettazione radicale: prototipo in approvazione (25/12/2026)
+Brief «museo digitale»: prima mostrare, poi raccontare, infine documentare. Su richiesta della
+proprietaria si realizzano prima tre elementi da approvare, su un ramo con anteprima Netlify
+(non in produzione): homepage essenziale, macchina del tempo territoriale, scheda esemplare.
+- **Carta topografica 1944** (U.S. Army Map Service 1:50.000, fogli 51-II Venezia e 51-I Treviso,
+  pubblico dominio): georeferenziata con `scripts/etl/georef_carta.py` dalla cornice trapezoidale e
+  dalle coordinate stampate (longitudine da Roma), spostamento del datum misurato sulle acque JRC
+  (56 m est). Verifica visiva su Venezia, San Michele, Alberoni: scarto entro 30 m. Configurazione
+  in `data/manifests/carte-storiche.json`. Foglio 51-IV escluso (cornice non misurabile), 51-III
+  non presente su Commons: manca la parte di Chirignago a ovest di 12,20° E.
+- **Acqua e terra 1984–2021**: JRC Global Surface Water «transitions», letto per finestra da
+  GitHub Actions (`scripts/ricerca/acqua_gsw.py`), ritagliato sui confini Istat e misurato con area
+  ellissoidica esatta (`scripts/etl/territorio.py`). Nel Comune: 221 ha di acqua permanente diventati
+  terra, 326 ha di terra diventati acqua permanente.
+- **/territorio/**: due date allineate con linea trascinabile, zoom sincronizzato, riproduzione,
+  tre cambiamenti distinti (superficie edificata GHSL, acqua e terra JRC, copertura del suolo
+  regionale), percorso di dieci tappe con fonti (`src/content/territorio.ts`). Senza WebGL la stessa
+  pagina funziona su canvas 2D (`mappaSemplice.ts`) con immagini e cambiamenti raster.
+- **Homepage**: carta 1944 e Sentinel-2 2026 allineati al pixel (`scripts/etl/ritagli_territorio.py`),
+  una sola animazione d'ingresso, tre percorsi. Menu: Il territorio che cambia, La città scomparsa,
+  Ieri e oggi, Dati.
+- **Scheda esemplare** `/scomparsa/ponte-in-ferro-degli-scalzi/`: foto storica, foto di oggi dalla
+  stessa riva, due documenti del passaggio (1934, ante 1923), cronologia con fonti, il luogo sulla
+  carta 1944 e sul satellite, collegamento alla macchina del tempo.
+- Strumento di ricerca: workflow `ricerca.yml` esegue script di `scripts/ricerca/` con rete e salva
+  i risultati sul ramo `probe-results`.
+- Da fare dopo l'approvazione: estendere il design a /scomparsa/ (archivio per categorie),
+  /luoghi/ come «Ieri e oggi» (filtri per luogo, zona, periodo, tipo), area Dati; integrare i livelli
+  /territorio/ nella pipeline principale dopo il ritorno del server GHSL (4 gennaio).
+
 ## Revisione editoriale e fotografica (25/12/2026)
 Brief «Revisione editoriale, visiva e funzionale»: prima mostrare, poi raccontare, poi dimostrare.
 - **Catalogo fotografico** (`scripts/etl/foto.py`, workflow `foto.yml`, modo `acquisisci`):

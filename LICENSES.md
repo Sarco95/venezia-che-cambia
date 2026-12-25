@@ -14,6 +14,8 @@ repository pubblico non concede diritti di riuso del codice oltre a quelli di le
 | Consumo di suolo ISPRA/SNPA 2026 | CC BY 4.0 | © Report ambientali SNPA, 50/2026 – ISBN 978-88-448-0443-5 |
 | Carta di copertura del suolo, Regione del Veneto | IODL 2.0 | Regione del Veneto – L.R. n. 28/76 – Formazione della Carta Tecnica Regionale |
 | Confini e basi territoriali Istat | CC BY 4.0 | Fonte: Istat |
+| Carte U.S. Army Map Service 1:50.000 (1944), fogli 51-I e 51-II | Pubblico dominio (governo USA) | Scansione Perry-Castañeda Library, University of Texas |
+| JRC Global Surface Water v1.4 (transitions) | uso libero con citazione (Copernicus) | Pekel et al., Nature 540, 2016 |
 | OpenStreetMap (base cartografica) | ODbL 1.0 | © OpenStreetMap contributors — il database derivato resta ODbL |
 | Serie demografiche Comune di Venezia (quando caricate) | riproduzione con citazione | Comune di Venezia - Servizio Elettorale e Leva Militare, Statistica |
 

@@ -77,6 +77,14 @@ checksum SHA-256, è in `data/manifests/sources.json`.
   percorso alternativo `/server/rest/` e Geocortex; anche il recupero web di Anthropic riceve un
   errore. Licenza non leggibile. Stato: non raggiungibile. Fallback: Istat ASC 2021 e 2011.
 
+## Macchina del tempo territoriale (dicembre 2026)
+- U.S. Army Map Service, Italy 1:50.000 serie 4229, fogli 51-II «Venezia» (1ª ed. 1944) e 51-I
+  «Treviso» (2ª ed. 1944), compilati da carte IGM 1:25.000 e revisionati con foto aeree 1943.
+  Scansioni Perry-Castañeda Library (University of Texas) su Wikimedia Commons. Pubblico dominio.
+- JRC Global Surface Water v1.4, livello «transitions» 1984–2021 (Pekel et al., Nature 540, 2016).
+- Fotografie della scheda del ponte in ferro degli Scalzi: Wikimedia Commons (CC0, CC BY-SA 3.0,
+  pubblico dominio Brooklyn Museum), crediti nella pagina.
+
 ## Catalogo fotografico dei luoghi (dicembre 2026)
 Wikimedia Commons, per categoria del luogo e per vicinanza geografica (API `geosearch`, 300 m),
 con revisione visiva di ogni immagine. Licenze dei 394 file pubblicati:
