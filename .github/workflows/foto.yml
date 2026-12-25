@@ -1,0 +1,51 @@
+name: Catalogo fotografico
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'scopri (categorie candidate) o acquisisci (scarica e pubblica)'
+        default: 'scopri'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-pipeline
+  cancel-in-progress: false
+
+jobs:
+  foto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - name: Scoperta delle categorie su Wikimedia Commons
+        if: inputs.modo == 'scopri'
+        run: python3 -u scripts/etl/foto.py scopri foto-out
+      - name: Salva la scoperta sul ramo probe-results
+        if: inputs.modo == 'scopri'
+        run: |
+          git config user.name "venezia-che-cambia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin probe-results
+          git worktree add /tmp/pr origin/probe-results
+          mkdir -p /tmp/pr/research/foto && cp foto-out/* /tmp/pr/research/foto/
+          cd /tmp/pr && git add -A && git commit -qm "Scoperta fotografie: run ${{ github.run_id }}" && git push origin HEAD:refs/heads/probe-results
+      - name: Acquisizione con licenze verificate
+        if: inputs.modo == 'acquisisci'
+        run: python3 -u scripts/etl/foto.py acquisisci
+      - name: Commit del catalogo su main
+        if: inputs.modo == 'acquisisci'
+        run: |
+          git config user.name "venezia-che-cambia-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/images/catalogo
+          if git diff --cached --quiet; then echo "catalogo invariato"; exit 0; fi
+          git commit -qm "Catalogo fotografico: licenze verificate (run ${{ github.run_id }})"
+          git pull --rebase origin main
+          git push origin HEAD:main

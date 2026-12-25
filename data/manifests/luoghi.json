@@ -1,0 +1,641 @@
+[
+ {
+  "id": "piazza-san-marco",
+  "nome": "Piazza San Marco",
+  "municipalita": "m1",
+  "lng": 12.3385,
+  "lat": 45.4341,
+  "termini": "Piazza San Marco Venice",
+  "tema": "citta"
+ },
+ {
+  "id": "sant-elena",
+  "nome": "Sant'Elena",
+  "municipalita": "m1",
+  "lng": 12.364,
+  "lat": 45.4285,
+  "termini": "Sant'Elena Venice",
+  "tema": "quartieri"
+ },
+ {
+  "id": "sacca-fisola",
+  "nome": "Sacca Fisola",
+  "municipalita": "m1",
+  "lng": 12.315,
+  "lat": 45.427,
+  "termini": "Sacca Fisola",
+  "tema": "quartieri"
+ },
+ {
+  "id": "giudecca",
+  "nome": "Giudecca",
+  "municipalita": "m1",
+  "lng": 12.33,
+  "lat": 45.426,
+  "termini": "Giudecca Venice",
+  "tema": "quartieri"
+ },
+ {
+  "id": "junghans",
+  "nome": "Ex Junghans",
+  "municipalita": "m1",
+  "lng": 12.337,
+  "lat": 45.4255,
+  "termini": "Junghans Giudecca",
+  "tema": "lavoro"
+ },
+ {
+  "id": "molino-stucky",
+  "nome": "Molino Stucky",
+  "municipalita": "m1",
+  "lng": 12.32,
+  "lat": 45.428,
+  "termini": "Molino Stucky",
+  "tema": "lavoro"
+ },
+ {
+  "id": "tronchetto",
+  "nome": "Tronchetto",
+  "municipalita": "m1",
+  "lng": 12.305,
+  "lat": 45.44,
+  "termini": "Tronchetto Venice",
+  "tema": "infrastrutture"
+ },
+ {
+  "id": "piazzale-roma",
+  "nome": "Piazzale Roma",
+  "municipalita": "m1",
+  "lng": 12.317,
+  "lat": 45.4385,
+  "termini": "Piazzale Roma",
+  "tema": "infrastrutture"
+ },
+ {
+  "id": "stazione-santa-lucia",
+  "nome": "Stazione di Santa Lucia",
+  "municipalita": "m1",
+  "lng": 12.321,
+  "lat": 45.441,
+  "termini": "Venezia Santa Lucia railway station",
+  "tema": "infrastrutture"
+ },
+ {
+  "id": "ponte-della-liberta",
+  "nome": "Ponte della Libertà",
+  "municipalita": "m1",
+  "lng": 12.29,
+  "lat": 45.456,
+  "termini": "Ponte della Libertà Venice",
+  "tema": "infrastrutture"
+ },
+ {
+  "id": "ponte-della-costituzione",
+  "nome": "Ponte della Costituzione",
+  "municipalita": "m1",
+  "lng": 12.3195,
+  "lat": 45.4395,
+  "termini": "Ponte della Costituzione",
+  "tema": "infrastrutture"
+ },
+ {
+  "id": "ponte-degli-scalzi",
+  "nome": "Ponte degli Scalzi",
+  "municipalita": "m1",
+  "lng": 12.3225,
+  "lat": 45.4413,
+  "termini": "Ponte degli Scalzi",
+  "tema": "infrastrutture"
+ },
+ {
+  "id": "ponte-accademia",
+  "nome": "Ponte dell'Accademia",
+  "municipalita": "m1",
+  "lng": 12.3285,
+  "lat": 45.432,
+  "termini": "Ponte dell'Accademia",
+  "tema": "infrastrutture"
+ },
+ {
+  "id": "stazione-marittima",
+  "nome": "Stazione Marittima",
+  "municipalita": "m1",
+  "lng": 12.311,
+  "lat": 45.435,
+  "termini": "Stazione Marittima Venice",
+  "tema": "porto"
+ },
+ {
+  "id": "arsenale",
+  "nome": "Arsenale",
+  "municipalita": "m1",
+  "lng": 12.35,
+  "lat": 45.435,
+  "termini": "Arsenale di Venezia",
+  "tema": "lavoro"
+ },
+ {
+  "id": "sacca-san-biagio",
+  "nome": "Sacca San Biagio",
+  "municipalita": "m1",
+  "lng": 12.307,
+  "lat": 45.429,
+  "termini": "Sacca San Biagio",
+  "tema": "laguna"
+ },
+ {
+  "id": "santa-marta",
+  "nome": "Santa Marta",
+  "municipalita": "m1",
+  "lng": 12.311,
+  "lat": 45.432,
+  "termini": "Santa Marta Venice",
+  "tema": "quartieri"
+ },
+ {
+  "id": "manifattura-tabacchi",
+  "nome": "Manifattura Tabacchi",
+  "municipalita": "m1",
+  "lng": 12.317,
+  "lat": 45.436,
+  "termini": "Manifattura Tabacchi Venezia",
+  "tema": "lavoro"
+ },
+ {
+  "id": "fenice",
+  "nome": "Teatro La Fenice",
+  "municipalita": "m1",
+  "lng": 12.334,
+  "lat": 45.434,
+  "termini": "Teatro La Fenice",
+  "tema": "cultura"
+ },
+ {
+  "id": "rialto-mercato",
+  "nome": "Mercato di Rialto",
+  "municipalita": "m1",
+  "lng": 12.335,
+  "lat": 45.439,
+  "termini": "Rialto market",
+  "tema": "commercio"
+ },
+ {
+  "id": "murano",
+  "nome": "Murano",
+  "municipalita": "m1",
+  "lng": 12.353,
+  "lat": 45.458,
+  "termini": "Murano",
+  "tema": "isole"
+ },
+ {
+  "id": "burano",
+  "nome": "Burano",
+  "municipalita": "m1",
+  "lng": 12.417,
+  "lat": 45.485,
+  "termini": "Burano",
+  "tema": "isole"
+ },
+ {
+  "id": "torcello",
+  "nome": "Torcello",
+  "municipalita": "m1",
+  "lng": 12.418,
+  "lat": 45.498,
+  "termini": "Torcello",
+  "tema": "isole"
+ },
+ {
+  "id": "san-michele",
+  "nome": "Isola di San Michele",
+  "municipalita": "m1",
+  "lng": 12.346,
+  "lat": 45.448,
+  "termini": "Isola di San Michele",
+  "tema": "isole"
+ },
+ {
+  "id": "sant-erasmo",
+  "nome": "Sant'Erasmo",
+  "municipalita": "m1",
+  "lng": 12.41,
+  "lat": 45.45,
+  "termini": "Sant'Erasmo",
+  "tema": "isole"
+ },
+ {
+  "id": "poveglia",
+  "nome": "Poveglia",
+  "municipalita": "m2",
+  "lng": 12.331,
+  "lat": 45.382,
+  "termini": "Poveglia",
+  "tema": "isole"
+ },
+ {
+  "id": "lazzaretto-vecchio",
+  "nome": "Lazzaretto Vecchio",
+  "municipalita": "m2",
+  "lng": 12.346,
+  "lat": 45.394,
+  "termini": "Lazzaretto Vecchio",
+  "tema": "isole"
+ },
+ {
+  "id": "lazzaretto-nuovo",
+  "nome": "Lazzaretto Nuovo",
+  "municipalita": "m1",
+  "lng": 12.383,
+  "lat": 45.458,
+  "termini": "Lazzaretto Nuovo",
+  "tema": "isole"
+ },
+ {
+  "id": "san-clemente",
+  "nome": "San Clemente",
+  "municipalita": "m1",
+  "lng": 12.336,
+  "lat": 45.412,
+  "termini": "San Clemente island Venice",
+  "tema": "isole"
+ },
+ {
+  "id": "sacca-sessola",
+  "nome": "Sacca Sessola",
+  "municipalita": "m1",
+  "lng": 12.315,
+  "lat": 45.404,
+  "termini": "Sacca Sessola",
+  "tema": "isole"
+ },
+ {
+  "id": "certosa",
+  "nome": "La Certosa",
+  "municipalita": "m1",
+  "lng": 12.372,
+  "lat": 45.433,
+  "termini": "Certosa island Venice",
+  "tema": "isole"
+ },
+ {
+  "id": "ospedale-al-mare",
+  "nome": "Ospedale al Mare",
+  "municipalita": "m2",
+  "lng": 12.378,
+  "lat": 45.418,
+  "termini": "Ospedale al Mare Lido",
+  "tema": "sanita"
+ },
+ {
+  "id": "aeroporto-nicelli",
+  "nome": "Aeroporto Nicelli",
+  "municipalita": "m2",
+  "lng": 12.388,
+  "lat": 45.428,
+  "termini": "Aeroporto Nicelli",
+  "tema": "infrastrutture"
+ },
+ {
+  "id": "alberoni",
+  "nome": "Alberoni",
+  "municipalita": "m2",
+  "lng": 12.33,
+  "lat": 45.354,
+  "termini": "Alberoni Lido",
+  "tema": "costa"
+ },
+ {
+  "id": "murazzi",
+  "nome": "Murazzi",
+  "municipalita": "m2",
+  "lng": 12.315,
+  "lat": 45.33,
+  "termini": "Murazzi Venice",
+  "tema": "costa"
+ },
+ {
+  "id": "lido-gran-viale",
+  "nome": "Gran Viale Santa Maria Elisabetta",
+  "municipalita": "m2",
+  "lng": 12.369,
+  "lat": 45.417,
+  "termini": "Gran Viale Lido Venezia",
+  "tema": "citta"
+ },
+ {
+  "id": "palazzo-del-cinema",
+  "nome": "Palazzo del Cinema",
+  "municipalita": "m2",
+  "lng": 12.368,
+  "lat": 45.405,
+  "termini": "Palazzo del Cinema Lido",
+  "tema": "cultura"
+ },
+ {
+  "id": "hotel-excelsior",
+  "nome": "Hotel Excelsior e spiagge",
+  "municipalita": "m2",
+  "lng": 12.37,
+  "lat": 45.403,
+  "termini": "Hotel Excelsior Lido",
+  "tema": "costa"
+ },
+ {
+  "id": "malamocco",
+  "nome": "Malamocco",
+  "municipalita": "m2",
+  "lng": 12.342,
+  "lat": 45.37,
+  "termini": "Malamocco",
+  "tema": "citta"
+ },
+ {
+  "id": "pellestrina",
+  "nome": "Pellestrina",
+  "municipalita": "m2",
+  "lng": 12.303,
+  "lat": 45.283,
+  "termini": "Pellestrina",
+  "tema": "isole"
+ },
+ {
+  "id": "mose-bocca-di-lido",
+  "nome": "MOSE, bocca di Lido",
+  "municipalita": "m2",
+  "lng": 12.427,
+  "lat": 45.421,
+  "termini": "MOSE Venice",
+  "tema": "laguna"
+ },
+ {
+  "id": "aeroporto-marco-polo",
+  "nome": "Aeroporto Marco Polo",
+  "municipalita": "m3",
+  "lng": 12.352,
+  "lat": 45.505,
+  "termini": "Venice Marco Polo Airport",
+  "tema": "infrastrutture"
+ },
+ {
+  "id": "favaro-veneto",
+  "nome": "Favaro Veneto",
+  "municipalita": "m3",
+  "lng": 12.285,
+  "lat": 45.505,
+  "termini": "Favaro Veneto",
+  "tema": "citta"
+ },
+ {
+  "id": "campalto",
+  "nome": "Campalto",
+  "municipalita": "m3",
+  "lng": 12.295,
+  "lat": 45.48,
+  "termini": "Campalto",
+  "tema": "citta"
+ },
+ {
+  "id": "tessera",
+  "nome": "Tessera",
+  "municipalita": "m3",
+  "lng": 12.33,
+  "lat": 45.507,
+  "termini": "Tessera Venezia",
+  "tema": "citta"
+ },
+ {
+  "id": "piazza-ferretto",
+  "nome": "Piazza Ferretto",
+  "municipalita": "m4",
+  "lng": 12.242,
+  "lat": 45.493,
+  "termini": "Piazza Ferretto Mestre",
+  "tema": "citta"
+ },
+ {
+  "id": "torre-di-mestre",
+  "nome": "Torre civica di Mestre",
+  "municipalita": "m4",
+  "lng": 12.2425,
+  "lat": 45.494,
+  "termini": "Torre civica Mestre",
+  "tema": "citta"
+ },
+ {
+  "id": "via-piave",
+  "nome": "Via Piave",
+  "municipalita": "m4",
+  "lng": 12.233,
+  "lat": 45.486,
+  "termini": "Via Piave Mestre",
+  "tema": "citta"
+ },
+ {
+  "id": "corso-del-popolo",
+  "nome": "Corso del Popolo",
+  "municipalita": "m4",
+  "lng": 12.247,
+  "lat": 45.487,
+  "termini": "Corso del Popolo Mestre",
+  "tema": "citta"
+ },
+ {
+  "id": "stazione-mestre",
+  "nome": "Stazione di Mestre",
+  "municipalita": "m4",
+  "lng": 12.232,
+  "lat": 45.482,
+  "termini": "Venezia Mestre railway station",
+  "tema": "infrastrutture"
+ },
+ {
+  "id": "parco-bissuola",
+  "nome": "Parco Albanese (Bissuola)",
+  "municipalita": "m4",
+  "lng": 12.255,
+  "lat": 45.497,
+  "termini": "Parco Bissuola",
+  "tema": "verde"
+ },
+ {
+  "id": "ospedale-umberto-primo",
+  "nome": "Ex ospedale Umberto I",
+  "municipalita": "m4",
+  "lng": 12.2378,
+  "lat": 45.4954,
+  "termini": "Ospedale Umberto I Mestre",
+  "tema": "sanita"
+ },
+ {
+  "id": "ospedale-dell-angelo",
+  "nome": "Ospedale dell'Angelo",
+  "municipalita": "m4",
+  "lng": 12.229,
+  "lat": 45.512,
+  "termini": "Ospedale dell'Angelo",
+  "tema": "sanita"
+ },
+ {
+  "id": "forte-marghera",
+  "nome": "Forte Marghera",
+  "municipalita": "m4",
+  "lng": 12.263,
+  "lat": 45.474,
+  "termini": "Forte Marghera",
+  "tema": "verde"
+ },
+ {
+  "id": "parco-san-giuliano",
+  "nome": "Parco San Giuliano",
+  "municipalita": "m4",
+  "lng": 12.277,
+  "lat": 45.473,
+  "termini": "Parco San Giuliano Mestre",
+  "tema": "verde"
+ },
+ {
+  "id": "m9",
+  "nome": "M9 Museo del Novecento",
+  "municipalita": "m4",
+  "lng": 12.241,
+  "lat": 45.4925,
+  "termini": "M9 Mestre museum",
+  "tema": "cultura"
+ },
+ {
+  "id": "carpenedo",
+  "nome": "Carpenedo",
+  "municipalita": "m4",
+  "lng": 12.255,
+  "lat": 45.505,
+  "termini": "Carpenedo",
+  "tema": "citta"
+ },
+ {
+  "id": "teatro-toniolo",
+  "nome": "Teatro Toniolo",
+  "municipalita": "m4",
+  "lng": 12.24,
+  "lat": 45.492,
+  "termini": "Teatro Toniolo",
+  "tema": "cultura"
+ },
+ {
+  "id": "chirignago",
+  "nome": "Chirignago",
+  "municipalita": "m5",
+  "lng": 12.2,
+  "lat": 45.48,
+  "termini": "Chirignago",
+  "tema": "citta"
+ },
+ {
+  "id": "zelarino",
+  "nome": "Zelarino",
+  "municipalita": "m5",
+  "lng": 12.21,
+  "lat": 45.515,
+  "termini": "Zelarino",
+  "tema": "citta"
+ },
+ {
+  "id": "gazzera",
+  "nome": "Gazzera",
+  "municipalita": "m5",
+  "lng": 12.21,
+  "lat": 45.5,
+  "termini": "Gazzera Mestre",
+  "tema": "citta"
+ },
+ {
+  "id": "forte-gazzera",
+  "nome": "Forte Gazzera",
+  "municipalita": "m5",
+  "lng": 12.205,
+  "lat": 45.502,
+  "termini": "Forte Gazzera",
+  "tema": "verde"
+ },
+ {
+  "id": "porto-marghera",
+  "nome": "Porto Marghera",
+  "municipalita": "m6",
+  "lng": 12.24,
+  "lat": 45.45,
+  "termini": "Porto Marghera",
+  "tema": "lavoro"
+ },
+ {
+  "id": "petrolchimico",
+  "nome": "Petrolchimico di Porto Marghera",
+  "municipalita": "m6",
+  "lng": 12.215,
+  "lat": 45.444,
+  "termini": "Petrolchimico Marghera",
+  "tema": "lavoro"
+ },
+ {
+  "id": "marghera-citta-giardino",
+  "nome": "Marghera città giardino",
+  "municipalita": "m6",
+  "lng": 12.226,
+  "lat": 45.479,
+  "termini": "Marghera",
+  "tema": "quartieri"
+ },
+ {
+  "id": "vega",
+  "nome": "Parco scientifico VEGA",
+  "municipalita": "m6",
+  "lng": 12.248,
+  "lat": 45.472,
+  "termini": "VEGA Marghera",
+  "tema": "lavoro"
+ },
+ {
+  "id": "fusina",
+  "nome": "Fusina",
+  "municipalita": "m6",
+  "lng": 12.253,
+  "lat": 45.419,
+  "termini": "Fusina",
+  "tema": "porto"
+ },
+ {
+  "id": "malcontenta",
+  "nome": "Malcontenta",
+  "municipalita": "m6",
+  "lng": 12.205,
+  "lat": 45.44,
+  "termini": "Malcontenta",
+  "tema": "citta"
+ },
+ {
+  "id": "canale-dei-petroli",
+  "nome": "Canale Malamocco–Marghera",
+  "municipalita": "laguna",
+  "lng": 12.297,
+  "lat": 45.341,
+  "termini": "Canale dei Petroli",
+  "tema": "laguna"
+ },
+ {
+  "id": "barene",
+  "nome": "Barene della laguna",
+  "municipalita": "laguna",
+  "lng": 12.3,
+  "lat": 45.4,
+  "termini": "Barene laguna di Venezia",
+  "tema": "laguna"
+ },
+ {
+  "id": "valli-da-pesca",
+  "nome": "Valli da pesca",
+  "municipalita": "laguna",
+  "lng": 12.22,
+  "lat": 45.35,
+  "termini": "Valle da pesca laguna Venezia",
+  "tema": "laguna"
+ }
+]
