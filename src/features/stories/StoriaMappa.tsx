@@ -88,7 +88,7 @@ export default function StoriaMappa({ passi, layers, basemap, territori }: Props
   const layer = p?.layer ? layers.find((l) => l.id === p.layer) : undefined;
   const ist = layer?.istanti.find((i) => i.anno === p?.anno);
   return (
-    <div className="storia-mappa" aria-hidden="true">
+    <div className="storia-mappa" aria-hidden="true" inert>
       <div ref={cont} className="storia-mappa__canvas" />
       {layer && ist && (
         <p className="storia-mappa__cartiglio">
