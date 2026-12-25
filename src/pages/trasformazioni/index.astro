@@ -17,7 +17,9 @@ import { CAPITOLI } from '../../content/capitoli';
     <ol>
       {CAPITOLI.map((c) => (
         <li class:list={{ attesa: !c.pronto }}>
-          <span class="num n">{c.numero}</span>
+          <span class="num n" aria-hidden="true">
+            {Number(c.numero)}
+          </span>
           <div>
             {c.pronto ? (
               <a href={`/trasformazioni/${c.slug}/`}>{c.titolo}</a>
@@ -62,15 +64,24 @@ import { CAPITOLI } from '../../content/capitoli';
     border-top: 1px solid var(--riga-carta);
   }
   .n {
-    font-family: var(--serif);
-    font-size: var(--t3);
-    color: var(--inchiostro-2);
+    font-stretch: var(--stretto);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    line-height: 0.8;
+    color: var(--ocra);
   }
   li a,
   li > div > span {
-    font-weight: 620;
-    font-family: var(--serif);
+    font-stretch: var(--largo);
+    font-weight: 760;
+    letter-spacing: -0.02em;
     font-size: var(--t3);
+    line-height: 1.05;
+    text-decoration: none;
+  }
+  li a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
   li p {
     margin: var(--s2) 0 0;

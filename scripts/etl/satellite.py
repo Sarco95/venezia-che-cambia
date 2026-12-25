@@ -302,7 +302,7 @@ def tile(src: Path, dst: Path, maxzoom: int) -> None:
 # Inquadrature delle immagini statiche (lon_min, lat_min, lon_max, lat_max, larghezza, altezza)
 INQUADRATURE = {
     "": (12.16, 45.20, 12.62, 45.58, 1600, 1200),          # intero Comune
-    "_ampia": (12.17, 45.355, 12.50, 45.53, 2400, 1500),    # apertura su schermi larghi
+    "_ampia": (12.195, 45.355, 12.525, 45.53, 2400, 1500),    # apertura su schermi larghi
     "_verticale": (12.215, 45.30, 12.45, 45.53, 1200, 1800),  # apertura su telefono
 }
 

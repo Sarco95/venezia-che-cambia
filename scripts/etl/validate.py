@@ -8,10 +8,39 @@ from __future__ import annotations
 import json
 import sys
 
-from config import STAGING, VALIDATION
+from config import PUBLIC_DATA, STAGING, VALIDATION
 
 MAX_FILE = 95 * 1024 * 1024  # sotto il limite di 100 MB per file di GitHub
 MAX_TOTALE = 900 * 1024 * 1024
+
+
+def regressioni(nuovo: dict, radice_nuova, precedente: dict | None, radice_prec) -> list[str]:
+    """Il nuovo dataset non può perdere ciò che l'ultimo dataset valido conteneva.
+
+    Un download fallito (fonte irraggiungibile, cache scaduta) fa mancare livelli o indicatori:
+    in quel caso la pubblicazione si ferma e resta online l'ultima versione valida.
+    """
+    if not precedente:
+        return []
+    errori: list[str] = []
+    prima = {l["id"] for l in precedente.get("layers", [])}
+    dopo = {l["id"] for l in nuovo.get("layers", [])}
+    for mancante in sorted(prima - dopo):
+        errori.append(f"regressione: il livello {mancante} era pubblicato e ora manca")
+    for chiave in ("indicatori", "territori", "cambiamenti", "griglia_ghsl"):
+        if precedente.get(chiave) and not nuovo.get(chiave):
+            errori.append(f"regressione: {chiave} era pubblicato e ora manca")
+    if precedente.get("indicatori") and nuovo.get("indicatori"):
+        try:
+            a = json.loads((radice_prec / precedente["indicatori"]).read_text())
+            b = json.loads((radice_nuova / nuovo["indicatori"]).read_text())
+        except (OSError, ValueError):
+            return errori
+        for tid, v in a.items():
+            for campo in v:
+                if campo not in b.get(tid, {}):
+                    errori.append(f"regressione: indicatori {tid}.{campo} spariti")
+    return errori
 
 
 def controlla() -> list[str]:
@@ -78,6 +107,9 @@ def controlla() -> list[str]:
     for rel in ("indicatori", "territori"):
         if m.get(rel) and not (radice / m[rel]).exists():
             errori.append(f"{rel}: file {m[rel]} mancante")
+    prec_path = PUBLIC_DATA / "manifest.json"
+    precedente = json.loads(prec_path.read_text()) if prec_path.exists() else None
+    errori += regressioni(m, radice, precedente, PUBLIC_DATA)
     return errori
 
 

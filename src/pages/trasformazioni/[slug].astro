@@ -7,7 +7,7 @@ import Laguna from '../../components/capitoli/Laguna.astro';
 import Archivio from '../../components/capitoli/Archivio.astro';
 import { CAPITOLI, type Capitolo } from '../../content/capitoli';
 import { getIndicatori, CLASSI_CCS, NOTE_CCS } from '../../lib/data/territori';
-import { getManifest } from '../../lib/data/manifest';
+import { getManifest, leggiJsonDati } from '../../lib/data/manifest';
 import {
   formatDecimale,
   formatEttari,
@@ -92,14 +92,52 @@ const ZONE = [
 const confrontoOss = oss
   .filter((x) => P(x.anno))
   .map((x) => ({ anno: x.anno, ed: x.edificato_m2, res: P(x.anno)!.totale }));
+// immagine satellitare più recente per la testata del capitolo (inquadratura per tema)
+interface Scena {
+  anno: number;
+  sensore: string;
+  data: string;
+  file: string;
+  file_ampia?: string;
+}
+const scene = (await leggiJsonDati<Scena[]>('home/sequenza_satellite.json')) ?? [];
+const scena = scene[scene.length - 1];
+const INQUADRA: Record<string, string> = {
+  'la-citta-costruita': '21% 24%',
+  'la-terra-che-scompare': '30% 30%',
+  'la-citta-delle-persone': '50% 52%',
+  'la-citta-che-produce': '20% 46%',
+  'la-laguna-che-cambia': '36% 84%',
+  'la-citta-scomparsa': '50% 50%',
+};
 ---
 
 <Base title={c.titolo} description={c.domanda} corrente="trasformazioni">
   <article class="capitolo">
     <header class="capitolo__testa">
-      <p class="capitolo__num num">Capitolo {c.numero}</p>
-      <h1>{c.titolo}</h1>
-      <p class="capitolo__domanda">{c.domanda}</p>
+      {scena && (
+        <figure class="capitolo__immagine">
+          <img
+            src={`/data/${scena.file_ampia ?? scena.file}`}
+            alt=""
+            style={`object-position: ${scena.file_ampia ? (INQUADRA[c.slug] ?? '50% 50%') : '45% 40%'}`}
+            decoding="async"
+          />
+          <figcaption>
+            {scena.sensore}, {scena.data.split('-').reverse().join('/')}
+          </figcaption>
+        </figure>
+      )}
+      <p class="capitolo__num num" aria-hidden="true">
+        {Number(c.numero)}
+      </p>
+      <div class="capitolo__titoli">
+        <p class="capitolo__etichetta">
+          Capitolo {c.numero} di {CAPITOLI.length}
+        </p>
+        <h1>{c.titolo}</h1>
+        <p class="capitolo__domanda">{c.domanda}</p>
+      </div>
     </header>
 
     {c.slug === 'la-citta-costruita' && comune && g0 && g1 && (
@@ -391,23 +429,78 @@ const confrontoOss = oss
     padding: var(--s7) var(--margine) var(--s9);
   }
   .capitolo__testa {
-    max-width: 60rem;
-    padding-bottom: var(--s6);
-    border-bottom: 1px solid var(--inchiostro);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: var(--s5);
+    margin: calc(-1 * var(--s7)) calc(-1 * var(--margine)) 0;
+    padding: var(--s9) var(--margine) var(--s7);
+    min-height: min(68svh, 40rem);
+    background: var(--antracite);
+    color: var(--carta);
+    overflow: hidden;
+  }
+  .capitolo__immagine {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    z-index: -1;
+  }
+  .capitolo__immagine img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    /* il ritaglio ampio ha una fascia senza dati sul bordo ovest */
+    transform: scale(1.12);
+    transform-origin: 85% 50%;
+  }
+  .capitolo__immagine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(10 42 48 / 0.95) 8%, rgb(10 42 48 / 0.15) 70%);
+  }
+  .capitolo__immagine figcaption {
+    position: absolute;
+    right: var(--margine);
+    top: var(--s4);
+    z-index: 1;
+    font-size: 0.75rem;
+    color: var(--carta);
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.6);
   }
   .capitolo__num {
-    color: var(--inchiostro-2);
+    margin: 0;
+    font-stretch: var(--stretto);
+    font-weight: 800;
+    font-size: clamp(7rem, 20vw, 17rem);
+    line-height: 0.74;
+    color: var(--segnale-chiaro);
+  }
+  .capitolo__etichetta {
+    margin: 0 0 var(--s3);
+    font-weight: 600;
+    color: var(--verde-barena);
   }
   h1 {
-    font-size: clamp(2.8rem, 7vw, 5.6rem);
+    font-size: clamp(2.6rem, 6.4vw, 5.4rem);
     line-height: 0.95;
   }
   .capitolo__domanda {
-    font-weight: 620;
-    font-family: var(--serif);
-    font-style: italic;
+    font-weight: 500;
     font-size: var(--t2);
-    margin-top: var(--s4);
+    margin: var(--s4) 0 0;
+    max-width: 34rem;
+    line-height: 1.2;
+  }
+  @media (max-width: 40rem) {
+    .capitolo__testa {
+      grid-template-columns: 1fr;
+      gap: var(--s2);
+    }
   }
   .corpo {
     max-width: 46rem;

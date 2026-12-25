@@ -81,3 +81,20 @@ def test_ispra_stock_coerenti_con_flussi():
     for f in isp["flussi"]:
         if f["voce"] == "Incremento netto" and f["da"] in stock and f["a"] in stock:
             assert abs((stock[f["a"]] - stock[f["da"]]) - f["ettari"]) < 0.02
+
+
+def test_regressione_blocca_livelli_spariti(tmp_path):
+    """Un dataset nuovo senza livelli già pubblicati non deve passare la validazione."""
+    from validate import regressioni
+
+    prec, nuovo = tmp_path / "prec", tmp_path / "nuovo"
+    for d in (prec, nuovo):
+        d.mkdir()
+    (prec / "ind.json").write_text(json.dumps({"comune": {"ghsl": [1], "ccs": [2]}}))
+    (nuovo / "ind.json").write_text(json.dumps({"comune": {"ccs": [2]}}))
+    vecchio = {"layers": [{"id": "edificato-ghsl"}, {"id": "landsat"}], "indicatori": "ind.json"}
+    m = {"layers": [{"id": "landsat"}], "indicatori": "ind.json"}
+    errori = regressioni(m, nuovo, vecchio, prec)
+    assert any("edificato-ghsl" in e for e in errori)
+    assert any("comune.ghsl" in e for e in errori)
+    assert regressioni(vecchio, prec, vecchio, prec) == []

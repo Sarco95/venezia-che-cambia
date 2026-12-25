@@ -1,0 +1,5 @@
+# Verifica del server GHSL (JRC) dopo il fallimento del 25/12/2026
+ghsl-zip	https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip
+ghsl-dir	https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E1975_GLOBE_R2023A_54009_100/V1-0/tiles/
+ghsl-root	https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/
+ghsl-portale	https://human-settlement.emergency.copernicus.eu/download.php?ds=bu

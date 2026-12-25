@@ -342,6 +342,9 @@ const NATURA_BREVE: Record<string, string> = {
     height: 100%;
     object-fit: cover;
     object-position: 50% 45%;
+    /* il ritaglio ampio ha una fascia senza dati sul bordo ovest */
+    transform: scale(1.1);
+    transform-origin: 82% 45%;
   }
   .scansione__img--intera {
     /* immagine dell'intero Comune: lo zoom nasconde i bordi senza dati */
